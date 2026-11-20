@@ -1,0 +1,14 @@
+{
+  "name": "tech5-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tailwind CSS v4 build setup for Tech5 US WordPress theme",
+  "scripts": {
+    "dev": "tailwindcss -i ./assets/src/css/main.css -o ./assets/dist/css/main.css --watch",
+    "build": "tailwindcss -i ./assets/src/css/main.css -o ./assets/dist/css/main.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

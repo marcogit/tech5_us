@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+wp-content/themes/tech5/node_modules/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local environment & Docker DB data
+.env
+.env.local
+.docker-data/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+wp-content/debug.log
