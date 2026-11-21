@@ -9,6 +9,8 @@ Proyecto web WordPress para **Tech5 US**, construido de menos a más con un tema
 - Tema personalizado en `wp-content/themes/tech5/` con Tailwind CSS v4.
 - Plantilla base (`index.php`) que documenta en vivo el sistema de diseño de Figma: colores, escala tipográfica, botones (variantes y estados), espaciados, radios, sombras y grid.
 - Documentación completa de tokens en [docs/FIGMA-DESIGN-SYSTEM.md](docs/FIGMA-DESIGN-SYSTEM.md).
+- Auditoría de inconsistencias detectadas en Figma (para revisión con gestión de proyecto/diseño) en [docs/FIGMA-AUDIT-INCONSISTENCIES.md](docs/FIGMA-AUDIT-INCONSISTENCIES.md).
+- Inventario y plan de assets en [docs/ASSETS-INVENTORY.md](docs/ASSETS-INVENTORY.md).
 
 ## Desarrollo local
 

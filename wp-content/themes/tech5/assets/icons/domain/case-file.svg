@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="280 24 40 40" fill="none"><g id="Type=Case File">
+<rect id="folder" x="286.75" y="36.75" width="26.5" height="20.5" rx="1.25" stroke-width="1.5" stroke="#334155" />
+<mask id="stroke2_0_1" fill="white">
+<path d="M286 33C286 32.4477 286.448 32 287 32H297C297.552 32 298 32.4477 298 33V36C298 36.5523 297.552 37 297 37H287C286.448 37 286 36.5523 286 36V33Z" />
+</mask>
+<rect id="tab" x="286" y="32" width="12" height="5" rx="1" stroke-width="3" stroke="#334155" mask="url(#stroke2_0_1)" />
+</g>
+</svg>

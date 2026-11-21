@@ -2,8 +2,9 @@
 @source "../../../**/*.php";
 
 /* ==========================================================================
-   Tech5 US — Figma Design System Tokens (Tech5-Website2026)
-   Source: 01 Foundations, 02 Variables, 03 Components (Button), 07 Developer Handoff
+   Tech5 US — Audited Figma Production Tokens (Tech5-Website2026)
+   Source of truth: 00 Source Website (HOME / LE-* / T5_*) + 0:1 Graphic Design System
+   Cross-checked against 01 Foundations & 07 Developer Handoff
    ========================================================================== */
 @theme {
   /* Colors: Primary */
@@ -12,7 +13,7 @@
   --color-primary-light: #173A67;
   --color-primary-50: #DDE7F2;
 
-  /* Colors: Secondary */
+  /* Colors: Secondary (Brand Navy & Teal) */
   --color-secondary: #006767;
   --color-secondary-dark: #003148;
   --color-secondary-light: #00A6A6;
@@ -56,7 +57,8 @@
   --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-button: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-button: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-utility: "Roboto", ui-sans-serif, system-ui, sans-serif;
 
   /* Border Radius */
   --radius-xs: 2px;
@@ -77,10 +79,10 @@
   --shadow-lg: 0 4px 40px rgba(0, 0, 0, 0.08);
   --shadow-xl: 0 8px 64px rgba(0, 0, 0, 0.15);
 
-  /* Breakpoints (Figma 07 Developer Handoff) */
+  /* Audited Production Breakpoints (00 Source Website: 390 / 768 / 1280) */
   --breakpoint-mobile: 390px;
-  --breakpoint-tablet: 1024px;
-  --breakpoint-desktop: 1440px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1280px;
 
   /* Container Max Width */
   --container-tech5: 1280px;
@@ -102,40 +104,65 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Production default body: Montserrat Regular 16px / 1.5 */
   body {
     font-family: var(--font-body);
-    font-size: 18px;
-    line-height: 1.6;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
     color: var(--color-text-primary);
     background-color: var(--color-surface);
   }
 }
 
 /* ==========================================================================
-   Layout Container (Figma: max-width 1280px; padding 20px / 32px / 60px)
+   Layout Containers (Audited against 00 Source Website HOME)
+   - Mobile (390px):  padding-inline 24px -> 342px inner width
+   - Tablet (768px):  padding-inline 32px -> 704px inner width
+   - Desktop (1280px): max-width 1280px, padding-inline 48px -> 1184px inner width
    ========================================================================== */
 @layer components {
   .tech5-container {
     width: 100%;
     max-width: 1280px;
     margin-inline: auto;
-    padding-inline: 20px;
+    padding-inline: 24px;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .tech5-container {
       padding-inline: 32px;
     }
   }
 
-  @media (min-width: 1440px) {
+  @media (min-width: 1280px) {
     .tech5-container {
+      padding-inline: 48px;
+    }
+  }
+
+  /* Footer desktop container: 60px side padding -> 1160px inner width (Figma 765:5484) */
+  .tech5-container-footer {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .tech5-container-footer {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .tech5-container-footer {
       padding-inline: 60px;
     }
   }
 
   /* ========================================================================
-     Typography Scale (Figma 01 Foundations & 07 Developer Handoff)
+     Typography Scale (Audited against 00 Source Website + 01 Foundations)
      ======================================================================== */
   .display-xl {
     font-family: var(--font-display);
@@ -161,7 +188,16 @@
     letter-spacing: -0.01em;
   }
 
+  /* Production Heading/H1: Montserrat Bold 40px / 1.2 */
   .h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.2;
+  }
+
+  /* CTA / Hero Emphasis Heading: Montserrat ExtraBold 40px / 1.2 */
+  .h1-extrabold {
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 40px;
@@ -183,10 +219,10 @@
   }
 
   .h4 {
-    font-family: var(--font-button);
-    font-weight: 800;
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: 22px;
-    line-height: 1.5;
+    line-height: 1.4;
   }
 
   .h5 {
@@ -203,13 +239,15 @@
     line-height: 1.4;
   }
 
+  /* Production Subheader: Montserrat Regular 20px / 1.5 */
   .body-lg {
     font-family: var(--font-body);
     font-weight: 400;
     font-size: 20px;
-    line-height: 1.6;
+    line-height: 1.5;
   }
 
+  /* Production Titles / Lead: Montserrat Regular 18px / 1.6 */
   .body {
     font-family: var(--font-body);
     font-weight: 400;
@@ -217,6 +255,7 @@
     line-height: 1.6;
   }
 
+  /* Production Text default: Montserrat Regular 16px / 1.5 */
   .body-sm {
     font-family: var(--font-body);
     font-weight: 400;
@@ -225,7 +264,7 @@
   }
 
   .caption {
-    font-family: var(--font-button);
+    font-family: var(--font-body);
     font-weight: 400;
     font-size: 14px;
     line-height: 1.5;
@@ -242,13 +281,14 @@
 
   .btn-text {
     font-family: var(--font-button);
-    font-weight: 500;
+    font-weight: 700;
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.25;
   }
 
   /* ========================================================================
-     Buttons (Figma 03 Components / Button — node 363:11194)
+     Buttons (Audited against 0:1 Button 3:70 & 00 Source Website Header 724:4072)
+     - Radius: 8px (rounded-md), height: 40px, font: Montserrat 16px
      ======================================================================== */
   .btn {
     display: inline-flex;
@@ -257,11 +297,11 @@
     gap: 8px;
     min-height: 40px;
     padding: 8px 24px;
-    border-radius: var(--radius-default);
+    border-radius: var(--radius-md);
     font-family: var(--font-button);
-    font-weight: 500;
+    font-weight: 700;
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.25;
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
@@ -280,7 +320,7 @@
     pointer-events: none;
   }
 
-  /* Primary */
+  /* Primary (Orange CTA — #FF6A13) */
   .btn-primary {
     background-color: var(--color-accent);
     color: var(--color-text-inverse);
@@ -296,18 +336,18 @@
   .btn-primary:focus-visible,
   .btn-primary.is-focus {
     background-color: var(--color-accent);
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-secondary-dark);
     outline-offset: -2px;
   }
 
-  /* Secondary */
+  /* Secondary (Brand Navy — #003148, from 3:70 Primary/CTA) */
   .btn-secondary {
-    background-color: var(--color-primary);
+    background-color: var(--color-secondary-dark);
     color: var(--color-text-inverse);
   }
   .btn-secondary:hover,
   .btn-secondary.is-hover {
-    background-color: var(--color-primary-light);
+    background-color: var(--color-primary);
   }
   .btn-secondary:active,
   .btn-secondary.is-pressed {
@@ -315,15 +355,102 @@
   }
   .btn-secondary:focus-visible,
   .btn-secondary.is-focus {
-    background-color: var(--color-primary);
+    background-color: var(--color-secondary-dark);
     outline: 2px solid var(--color-accent);
     outline-offset: -2px;
+  }
+
+  /* Header Outline on Dark (Figma 724:4072 — Montserrat Regular 16px, 1px white border, 8px radius) */
+  .btn-header-outline {
+    background-color: transparent;
+    color: var(--color-text-inverse);
+    border-color: var(--color-text-inverse);
+    font-weight: 400;
+    padding: 8px 16px;
+  }
+  .btn-header-outline:hover,
+  .btn-header-outline.is-hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--color-text-inverse);
+  }
+  .btn-header-outline:active,
+  .btn-header-outline.is-pressed {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: var(--color-text-inverse);
+  }
+  .btn-header-outline:focus-visible,
+  .btn-header-outline.is-focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Outline Navy (from 3:70 Secondary) */
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-secondary-dark);
+    border-color: var(--color-secondary-dark);
+  }
+  .btn-outline:hover,
+  .btn-outline.is-hover {
+    background-color: var(--color-surface-tertiary);
+    border-color: var(--color-secondary-dark);
+  }
+  .btn-outline:active,
+  .btn-outline.is-pressed {
+    background-color: var(--color-primary-50);
+    border-color: var(--color-secondary-dark);
+  }
+  .btn-outline:focus-visible,
+  .btn-outline.is-focus {
+    outline: 2px solid var(--color-secondary-dark);
+    outline-offset: -2px;
+  }
+
+  /* Outline Orange (from 3:70 suborange) */
+  .btn-outline-orange {
+    background-color: transparent;
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .btn-outline-orange:hover,
+  .btn-outline-orange.is-hover {
+    background-color: rgba(255, 106, 19, 0.08);
+    border-color: var(--color-accent-dark);
+  }
+  .btn-outline-orange:active,
+  .btn-outline-orange.is-pressed {
+    background-color: rgba(255, 106, 19, 0.16);
+    border-color: var(--color-accent-pressed);
+  }
+  .btn-outline-orange:focus-visible,
+  .btn-outline-orange.is-focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* White Solid (from 3:70 white — for dark hero/sections) */
+  .btn-white {
+    background-color: var(--color-surface);
+    color: var(--color-secondary-dark);
+  }
+  .btn-white:hover,
+  .btn-white.is-hover {
+    background-color: var(--color-surface-tertiary);
+  }
+  .btn-white:active,
+  .btn-white.is-pressed {
+    background-color: var(--color-primary-50);
+  }
+  .btn-white:focus-visible,
+  .btn-white.is-focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 
   /* Ghost */
   .btn-ghost {
     background-color: transparent;
-    color: var(--color-primary);
+    color: var(--color-secondary-dark);
   }
   .btn-ghost:hover,
   .btn-ghost.is-hover {
@@ -335,34 +462,12 @@
   }
   .btn-ghost:focus-visible,
   .btn-ghost.is-focus {
-    outline: 2px solid var(--color-primary);
-    outline-offset: -2px;
-  }
-
-  /* Outline */
-  .btn-outline {
-    background-color: transparent;
-    color: var(--color-primary);
-    border-color: var(--color-primary);
-  }
-  .btn-outline:hover,
-  .btn-outline.is-hover {
-    background-color: var(--color-surface-tertiary);
-    border-color: var(--color-primary);
-  }
-  .btn-outline:active,
-  .btn-outline.is-pressed {
-    background-color: var(--color-primary-50);
-    border-color: var(--color-primary);
-  }
-  .btn-outline:focus-visible,
-  .btn-outline.is-focus {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-secondary-dark);
     outline-offset: -2px;
   }
 
   /* ========================================================================
-     Navigation Link (Figma 03 Components / Navigation/Link — node 363:11228)
+     Navigation Link (Montserrat Bold 16px)
      ======================================================================== */
   .nav-link {
     font-family: var(--font-display);
@@ -380,6 +485,22 @@
 
   .nav-link.is-active,
   .nav-link[aria-current="page"] {
+    color: var(--color-accent);
+  }
+
+  .nav-link-inverse {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: normal;
+    color: var(--color-text-inverse);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .nav-link-inverse:hover,
+  .nav-link-inverse.is-active,
+  .nav-link-inverse[aria-current="page"] {
     color: var(--color-accent);
   }
 }

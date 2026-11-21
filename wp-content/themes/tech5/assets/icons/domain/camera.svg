@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="152 64 40 40" fill="none"><g id="Type=Camera">
+<rect id="body_3" x="158.75" y="78.75" width="26.5" height="16.5" rx="2.25" stroke-width="1.5" stroke="#334155" />
+<circle id="lens_3" cx="172" cy="87" r="5.25" stroke-width="1.5" stroke="#334155" />
+<mask id="stroke12_0_1" fill="white">
+<path d="M167 75C167 74.4477 167.448 74 168 74H176C176.552 74 177 74.4477 177 75V78C177 78.5523 176.552 79 176 79H168C167.448 79 167 78.5523 167 78V75Z" />
+</mask>
+<rect id="viewfinder" x="167" y="74" width="10" height="5" rx="1" stroke-width="3" stroke="#334155" mask="url(#stroke12_0_1)" />
+</g>
+</svg>

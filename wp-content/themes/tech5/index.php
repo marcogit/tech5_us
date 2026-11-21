@@ -64,40 +64,63 @@ $typography_scale = array(
 	array( 'name' => 'Display XL', 'class' => 'display-xl', 'spec' => 'Montserrat · 800 · 56px / 1.2 · -0.02em', 'sample' => 'The quick brown fox' ),
 	array( 'name' => 'Display Large', 'class' => 'display-lg', 'spec' => 'Montserrat · 800 · 48px / 1.2 · -0.015em', 'sample' => 'The quick brown fox' ),
 	array( 'name' => 'Display Medium', 'class' => 'display-md', 'spec' => 'Montserrat · 700 · 44px / 1.2 · -0.01em', 'sample' => 'The quick brown fox' ),
-	array( 'name' => 'Heading 1', 'class' => 'h1', 'spec' => 'Montserrat · 800 · 40px / 1.2', 'sample' => 'The quick brown fox' ),
+	array( 'name' => 'Heading 1 (Production)', 'class' => 'h1', 'spec' => 'Montserrat · 700 · 40px / 1.2', 'sample' => 'The quick brown fox' ),
+	array( 'name' => 'Heading 1 ExtraBold (CTA)', 'class' => 'h1-extrabold', 'spec' => 'Montserrat · 800 · 40px / 1.2', 'sample' => 'The quick brown fox' ),
 	array( 'name' => 'Heading 2', 'class' => 'h2', 'spec' => 'Montserrat · 700 · 36px / 1.3', 'sample' => 'The quick brown fox' ),
 	array( 'name' => 'Heading 3', 'class' => 'h3', 'spec' => 'Inter · 800 · 32px / 1.3', 'sample' => 'The quick brown fox' ),
-	array( 'name' => 'Heading 4', 'class' => 'h4', 'spec' => 'Roboto · 800 · 22px / 1.5', 'sample' => 'The quick brown fox' ),
+	array( 'name' => 'Heading 4', 'class' => 'h4', 'spec' => 'Montserrat · 700 · 22px / 1.4', 'sample' => 'The quick brown fox' ),
 	array( 'name' => 'Heading 5', 'class' => 'h5', 'spec' => 'Montserrat · 700 · 18px / 1.4', 'sample' => 'The quick brown fox' ),
 	array( 'name' => 'Heading 6', 'class' => 'h6', 'spec' => 'Montserrat · 600 · 16px / 1.4', 'sample' => 'The quick brown fox' ),
-	array( 'name' => 'Body Large', 'class' => 'body-lg', 'spec' => 'Montserrat · 400 · 20px / 1.6', 'sample' => 'The quick brown fox jumps over the lazy dog.' ),
-	array( 'name' => 'Body', 'class' => 'body', 'spec' => 'Montserrat · 400 · 18px / 1.6', 'sample' => 'The quick brown fox jumps over the lazy dog.' ),
-	array( 'name' => 'Body Small', 'class' => 'body-sm', 'spec' => 'Montserrat · 400 · 16px / 1.5', 'sample' => 'The quick brown fox jumps over the lazy dog.' ),
-	array( 'name' => 'Caption', 'class' => 'caption', 'spec' => 'Roboto · 400 · 14px / 1.5', 'sample' => 'The quick brown fox jumps over the lazy dog.' ),
-	array( 'name' => 'Button', 'class' => 'btn-text', 'spec' => 'Roboto · 500 · 16px / 1.5', 'sample' => 'Button Label' ),
+	array( 'name' => 'Subheader / Body Large', 'class' => 'body-lg', 'spec' => 'Montserrat · 400 · 20px / 1.5', 'sample' => 'The quick brown fox jumps over the lazy dog.' ),
+	array( 'name' => 'Titles / Body Lead', 'class' => 'body', 'spec' => 'Montserrat · 400 · 18px / 1.6', 'sample' => 'The quick brown fox jumps over the lazy dog.' ),
+	array( 'name' => 'Body Default (Text)', 'class' => 'body-sm', 'spec' => 'Montserrat · 400 · 16px / 1.5', 'sample' => 'The quick brown fox jumps over the lazy dog.' ),
+	array( 'name' => 'Caption', 'class' => 'caption', 'spec' => 'Montserrat · 400 · 14px / 1.5', 'sample' => 'The quick brown fox jumps over the lazy dog.' ),
+	array( 'name' => 'Button', 'class' => 'btn-text', 'spec' => 'Montserrat · 700 · 16px / 1.25 (Header outline: 400)', 'sample' => 'Button Label' ),
 	array( 'name' => 'Overline', 'class' => 'overline', 'spec' => 'Montserrat · 800 · 12px / 1.4 · +0.05em · UPPERCASE', 'sample' => 'Overline text' ),
 );
 
 $button_variants = array(
 	array(
-		'name'  => 'Primary',
+		'name'  => 'Primary (Orange)',
 		'class' => 'btn-primary',
-		'notes' => 'Default #FF6A13 · Hover #F26522 · Pressed #CB673A · Focus ring #1B3A6A · Disabled 40%',
+		'dark'  => false,
+		'notes' => 'Montserrat Bold 16px · Radius 8px · Default #FF6A13 · Hover #F26522 · Pressed #CB673A',
 	),
 	array(
-		'name'  => 'Secondary',
+		'name'  => 'Secondary (Navy)',
 		'class' => 'btn-secondary',
-		'notes' => 'Default #1B3A6A · Hover #173A67 · Pressed #0F172A · Focus ring #FF6A13 · Disabled 40%',
+		'dark'  => false,
+		'notes' => 'Montserrat Bold 16px · Radius 8px · Default #003148 · Hover #1B3A6A · Pressed #0F172A',
+	),
+	array(
+		'name'  => 'Outline Navy',
+		'class' => 'btn-outline',
+		'dark'  => false,
+		'notes' => 'Montserrat Bold 16px · Radius 8px · Border 1px #003148 · Hover #F6F8FA · Pressed #DDE7F2',
+	),
+	array(
+		'name'  => 'Outline Orange',
+		'class' => 'btn-outline-orange',
+		'dark'  => false,
+		'notes' => 'Montserrat Bold 16px · Radius 8px · Border 1px #FF6A13 (suborange en Figma 3:70)',
+	),
+	array(
+		'name'  => 'Header Outline (Dark)',
+		'class' => 'btn-header-outline',
+		'dark'  => true,
+		'notes' => 'Montserrat Regular 16px · Radius 8px · Border 1px #FFFFFF · Usado en Header 724:4072',
+	),
+	array(
+		'name'  => 'White Solid (Dark)',
+		'class' => 'btn-white',
+		'dark'  => true,
+		'notes' => 'Montserrat Bold 16px · Radius 8px · Fondo #FFFFFF · Texto #003148 (Figma 3:70 white)',
 	),
 	array(
 		'name'  => 'Ghost',
 		'class' => 'btn-ghost',
-		'notes' => 'Default transparent (#1B3A6A) · Hover #F6F8FA · Pressed #DDE7F2 · Disabled 40%',
-	),
-	array(
-		'name'  => 'Outline',
-		'class' => 'btn-outline',
-		'notes' => 'Default border 1px #1B3A6A · Hover #F6F8FA · Pressed #DDE7F2 · Disabled 40%',
+		'dark'  => false,
+		'notes' => 'Montserrat Bold 16px · Transparente (#003148) · Hover #F6F8FA · Pressed #DDE7F2',
 	),
 );
 
@@ -203,7 +226,7 @@ $shadow_scale = array(
 				<p class="overline text-secondary mb-2">03 · Buttons</p>
 				<h2 class="h1 text-primary">Botones</h2>
 				<p class="body-sm text-text-secondary mt-2">
-					Base <code>.btn</code>: <code>padding: 8px 24px</code>, <code>min-height: 40px</code>, <code>border-radius: 6px</code>, <code>Roboto Medium 16px / 1.5</code>, transición <code>150ms ease-in-out</code>.
+					Base <code>.btn</code>: <code>padding: 8px 24px</code>, <code>min-height: 40px</code>, <code>border-radius: 8px</code>, <code>Montserrat Bold 16px / 1.25</code> (<code>Montserrat Regular 16px</code> en botones outline de cabecera), transición <code>150ms ease-in-out</code>.
 				</p>
 			</div>
 
@@ -213,41 +236,47 @@ $shadow_scale = array(
 				<div class="flex flex-wrap items-center gap-4">
 					<button type="button" class="btn btn-primary">Primary Button</button>
 					<button type="button" class="btn btn-secondary">Secondary Button</button>
+					<button type="button" class="btn btn-outline">Outline Navy</button>
+					<button type="button" class="btn btn-outline-orange">Outline Orange</button>
 					<button type="button" class="btn btn-ghost">Ghost Button</button>
-					<button type="button" class="btn btn-outline">Outline Button</button>
+				</div>
+				<div class="flex flex-wrap items-center gap-4 rounded-md bg-primary-dark p-4">
+					<button type="button" class="btn btn-header-outline">Contact Sales</button>
+					<button type="button" class="btn btn-white">White Solid</button>
 				</div>
 			</div>
 
 			<!-- Full Figma state matrix -->
 			<div class="space-y-6">
 				<?php foreach ( $button_variants as $variant ) : ?>
-					<div class="rounded-lg border border-border bg-surface p-6 space-y-4">
+					<?php $is_dark = ! empty( $variant['dark'] ); ?>
+					<div class="rounded-lg border <?php echo $is_dark ? 'border-primary-dark bg-primary-dark text-white' : 'border-border bg-surface'; ?> p-6 space-y-4">
 						<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-							<p class="h5 text-primary">
+							<p class="h5 <?php echo $is_dark ? 'text-white' : 'text-primary'; ?>">
 								<?php echo esc_html( $variant['name'] ); ?>
-								<code class="ml-2 rounded-sm bg-surface-tertiary px-2 py-0.5 text-xs font-mono text-text-secondary">.btn .<?php echo esc_html( $variant['class'] ); ?></code>
+								<code class="ml-2 rounded-sm <?php echo $is_dark ? 'bg-white/10 text-white/90' : 'bg-surface-tertiary text-text-secondary'; ?> px-2 py-0.5 text-xs font-mono">.btn .<?php echo esc_html( $variant['class'] ); ?></code>
 							</p>
-							<p class="caption text-text-disabled"><?php echo esc_html( $variant['notes'] ); ?></p>
+							<p class="caption <?php echo $is_dark ? 'text-white/70' : 'text-text-disabled'; ?>"><?php echo esc_html( $variant['notes'] ); ?></p>
 						</div>
 						<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
 							<div class="space-y-2">
-								<span class="caption text-text-disabled block">Default</span>
+								<span class="caption <?php echo $is_dark ? 'text-white/60' : 'text-text-disabled'; ?> block">Default</span>
 								<button type="button" class="btn <?php echo esc_attr( $variant['class'] ); ?>">Button Label</button>
 							</div>
 							<div class="space-y-2">
-								<span class="caption text-text-disabled block">Hover</span>
+								<span class="caption <?php echo $is_dark ? 'text-white/60' : 'text-text-disabled'; ?> block">Hover</span>
 								<button type="button" class="btn <?php echo esc_attr( $variant['class'] ); ?> is-hover">Button Label</button>
 							</div>
 							<div class="space-y-2">
-								<span class="caption text-text-disabled block">Pressed</span>
+								<span class="caption <?php echo $is_dark ? 'text-white/60' : 'text-text-disabled'; ?> block">Pressed</span>
 								<button type="button" class="btn <?php echo esc_attr( $variant['class'] ); ?> is-pressed">Button Label</button>
 							</div>
 							<div class="space-y-2">
-								<span class="caption text-text-disabled block">Focus</span>
+								<span class="caption <?php echo $is_dark ? 'text-white/60' : 'text-text-disabled'; ?> block">Focus</span>
 								<button type="button" class="btn <?php echo esc_attr( $variant['class'] ); ?> is-focus">Button Label</button>
 							</div>
 							<div class="space-y-2">
-								<span class="caption text-text-disabled block">Disabled</span>
+								<span class="caption <?php echo $is_dark ? 'text-white/60' : 'text-text-disabled'; ?> block">Disabled</span>
 								<button type="button" class="btn <?php echo esc_attr( $variant['class'] ); ?> is-disabled" disabled>Button Label</button>
 							</div>
 						</div>
@@ -317,18 +346,76 @@ $shadow_scale = array(
 				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 					<div class="rounded-lg border border-border bg-surface-secondary p-6 space-y-2">
 						<p class="h5 text-primary">Mobile · 390px</p>
-						<p class="body-sm text-text-secondary">4 columnas · gutter 16px · padding contenedor 20px.</p>
+						<p class="body-sm text-text-secondary">4 columnas · padding lateral <code>24px</code> · ancho útil <code>342px</code>.</p>
 					</div>
 					<div class="rounded-lg border border-border bg-surface-secondary p-6 space-y-2">
-						<p class="h5 text-primary">Tablet · 1024px</p>
-						<p class="body-sm text-text-secondary">8 columnas · gutter 16px · padding contenedor 32px.</p>
+						<p class="h5 text-primary">Tablet · 768px</p>
+						<p class="body-sm text-text-secondary">8 columnas · padding lateral <code>32px</code> · ancho útil <code>704px</code>.</p>
 					</div>
 					<div class="rounded-lg border border-border bg-surface-secondary p-6 space-y-2">
-						<p class="h5 text-primary">Desktop · 1440px</p>
-						<p class="body-sm text-text-secondary">12 columnas · gutter 16px · max-width 1280px · padding 60px.</p>
+						<p class="h5 text-primary">Desktop · 1280px</p>
+						<p class="body-sm text-text-secondary">12 columnas · <code>max-width: 1280px</code> · padding <code>48px</code> (<code>1184px</code> útil; footer <code>60px</code> → <code>1160px</code>).</p>
 					</div>
 				</div>
 			</div>
+		</section>
+
+		<!-- 6. Icon Library (Phase A) -->
+		<?php
+		$icon_sets = array(
+			'domain' => array(
+				'title' => 'Domain Icons (Law Enforcement · 40×40)',
+				'desc'  => 'Exportados de Figma 0:1 Graphic Design System → 11 — Icons. Uso: tech5_icon(\'domain/slug\').',
+				'size'  => 'w-10 h-10',
+			),
+			'ui'     => array(
+				'title' => 'UI Icons (Lucide · currentColor)',
+				'desc'  => 'Todos los iconos lucide/* usados en 00 Source Website. Heredan color Tailwind (text-primary, text-accent...).',
+				'size'  => 'w-6 h-6 text-primary',
+			),
+			'social' => array(
+				'title' => 'Social Icons (Footer · 40×40)',
+				'desc'  => 'Iconos circulares oficiales del footer. Uso: tech5_icon(\'social/slug\').',
+				'size'  => 'w-10 h-10',
+			),
+		);
+		?>
+		<section id="icons" class="scroll-mt-24 space-y-10 border-t border-border pt-16">
+			<div>
+				<p class="overline text-secondary mb-2">08 · Icon Library (Fase A)</p>
+				<h2 class="h1 text-primary">Catálogo de Iconos</h2>
+				<p class="body-sm text-text-secondary mt-2">
+					Iconos SVG locales listos para usar con <code>tech5_icon( 'grupo/nombre', 'clases-tailwind' )</code>.
+				</p>
+			</div>
+
+			<?php foreach ( $icon_sets as $folder => $meta ) : ?>
+				<?php
+				$files = glob( get_template_directory() . '/assets/icons/' . $folder . '/*.svg' );
+				sort( $files );
+				?>
+				<div class="space-y-4">
+					<div>
+						<h3 class="h5 text-primary">
+							<?php echo esc_html( $meta['title'] ); ?>
+							<span class="ml-2 caption text-text-disabled font-normal">(<?php echo count( $files ); ?>)</span>
+						</h3>
+						<p class="caption text-text-secondary mt-1"><?php echo esc_html( $meta['desc'] ); ?></p>
+					</div>
+
+					<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-3">
+						<?php foreach ( $files as $file ) : ?>
+							<?php $slug = basename( $file, '.svg' ); ?>
+							<div class="flex flex-col items-center justify-center gap-2 rounded-md border border-border bg-surface p-3 text-center hover:border-primary transition-colors">
+								<div class="flex h-10 w-10 items-center justify-center">
+									<?php echo tech5_icon( $folder . '/' . $slug, $meta['size'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</div>
+								<code class="text-[11px] leading-tight font-mono text-text-secondary break-all"><?php echo esc_html( $folder . '/' . $slug ); ?></code>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			<?php endforeach; ?>
 		</section>
 
 	</div>

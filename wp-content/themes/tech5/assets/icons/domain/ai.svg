@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="24 64 40 40" fill="none"><g id="Type=AI">
+<circle id="brain" cx="44" cy="84" r="12.25" stroke-width="1.5" stroke="#334155" />
+<circle id="neuron-0" cx="38" cy="78" r="1.5" fill="#2563EB" fill-opacity="0.6" />
+<circle id="neuron-1" cx="44" cy="76" r="1.5" fill="#2563EB" fill-opacity="0.6" />
+<circle id="neuron-2" cx="50" cy="80" r="1.5" fill="#2563EB" fill-opacity="0.6" />
+<circle id="neuron-3" cx="38" cy="86" r="1.5" fill="#2563EB" fill-opacity="0.6" />
+<circle id="neuron-4" cx="46" cy="88" r="1.5" fill="#2563EB" fill-opacity="0.6" />
+<circle id="neuron-5" cx="42" cy="82" r="1.5" fill="#2563EB" fill-opacity="0.6" />
+<line id="synapse-0" x1="37.9209" y1="77.7628" x2="43.9209" y2="75.7628" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.2" />
+<line id="synapse-1" x1="44.1387" y1="75.792" x2="50.1387" y2="79.792" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.2" />
+<line id="synapse-2" x1="50.1118" y1="80.2236" x2="38.1118" y2="86.2236" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.2" />
+<line id="synapse-3" x1="38.0606" y1="85.7575" x2="46.0606" y2="87.7575" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.2" />
+<line id="synapse-4" x1="45.792" y1="88.1387" x2="41.792" y2="82.1387" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.2" />
+</g>
+</svg>

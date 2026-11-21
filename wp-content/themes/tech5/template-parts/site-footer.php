@@ -20,38 +20,38 @@ $social_links = array(
 	array(
 		'label' => 'TECH5 Updates & Alerts',
 		'url'   => '#alerts',
-		'icon'  => 'icon-social-bell.svg',
+		'icon'  => 'bell.svg',
 	),
 	array(
 		'label' => 'TECH5 on YouTube',
 		'url'   => 'https://www.youtube.com/',
-		'icon'  => 'icon-social-youtube.svg',
+		'icon'  => 'youtube.svg',
 	),
 	array(
 		'label' => 'TECH5 on LinkedIn',
 		'url'   => 'https://www.linkedin.com/',
-		'icon'  => 'icon-social-linkedin.svg',
+		'icon'  => 'linkedin.svg',
 	),
 	array(
 		'label' => 'TECH5 on X',
 		'url'   => 'https://x.com/',
-		'icon'  => 'icon-social-x.svg',
+		'icon'  => 'x.svg',
 	),
 	array(
 		'label' => 'TECH5 on Facebook',
 		'url'   => 'https://www.facebook.com/',
-		'icon'  => 'icon-social-facebook.svg',
+		'icon'  => 'facebook.svg',
 	),
 );
 ?>
 
 <footer class="border-t border-border bg-surface">
-	<div class="tech5-container py-8 lg:py-16">
+	<div class="tech5-container-footer py-8 lg:py-16">
 		<!-- Top Row: Logo + Navigation Links -->
 		<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-flex shrink-0 items-center no-underline" aria-label="<?php esc_attr_e( 'TECH5 USA Home', 'tech5' ); ?>">
 				<img
-					src="<?php echo esc_url( $theme_uri . '/assets/images/logo-tech5-usa-color.png' ); ?>"
+					src="<?php echo esc_url( $theme_uri . '/assets/images/brand/logo-tech5-usa-color.png' ); ?>"
 					alt="TECH5 USA"
 					width="188"
 					height="53"
@@ -113,7 +113,7 @@ $social_links = array(
 						class="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full transition-opacity hover:opacity-80"
 					>
 						<img
-							src="<?php echo esc_url( $theme_uri . '/assets/images/' . $social['icon'] ); ?>"
+							src="<?php echo esc_url( $theme_uri . '/assets/icons/social/' . $social['icon'] ); ?>"
 							alt=""
 							width="40"
 							height="40"

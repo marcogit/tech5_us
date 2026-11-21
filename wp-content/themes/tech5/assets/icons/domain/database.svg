@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="344 24 40 40" fill="none"><g id="Type=Database Icon">
+<rect id="body_2" x="352.75" y="34.75" width="22.5" height="20.5" rx="2.25" stroke-width="1.5" stroke="#334155" />
+<mask id="stroke3_0_1" fill="white">
+<path d="M376 35C376 37.2091 370.627 39 364 39C357.373 39 352 37.2091 352 35C352 32.7909 357.373 31 364 31C370.627 31 376 32.7909 376 35Z" />
+</mask>
+<ellipse id="disk-top" cx="364" cy="35" rx="12" ry="4" stroke-width="3" stroke="#334155" mask="url(#stroke3_0_1)" />
+<line id="divider-0" x1="352" y1="41.625" x2="376" y2="41.625" stroke-width="0.75" stroke="#334155" stroke-opacity="0.4" />
+<line id="divider-1" x1="352" y1="48.625" x2="376" y2="48.625" stroke-width="0.75" stroke="#334155" stroke-opacity="0.4" />
+</g>
+</svg>

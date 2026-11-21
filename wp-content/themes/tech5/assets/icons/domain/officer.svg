@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="24 24 40 40" fill="none"><g id="Type=Officer">
+<rect id="badge-body" x="32.75" y="38.75" width="22.5" height="18.5" rx="3.25" stroke-width="1.5" stroke="#334155" />
+<mask id="stroke0_0_1" fill="white">
+<path d="M44 42L45.1226 45.4549H48.7553L45.8164 47.5902L46.9389 51.0451L44 48.9098L41.0611 51.0451L42.1836 47.5902L39.2447 45.4549H42.8774L44 42Z" />
+</mask>
+<path id="star" d="M44 42L45.1226 45.4549H48.7553L45.8164 47.5902L46.9389 51.0451L44 48.9098L41.0611 51.0451L42.1836 47.5902L39.2447 45.4549H42.8774L44 42Z" stroke-width="2.4" stroke="#334155" mask="url(#stroke0_0_1)" />
+<mask id="stroke1_0_1" fill="white">
+<path d="M44 31L49.1962 37H38.8038L44 31Z" />
+</mask>
+<path id="badge-top" d="M44 31L49.1962 37H38.8038L44 31Z" stroke-width="3" stroke="#334155" mask="url(#stroke1_0_1)" />
+</g>
+</svg>

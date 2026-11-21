@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="88 24 40 40" fill="none"><g id="Type=Police Vehicle">
+<rect id="body" x="93.75" y="40.75" width="28.5" height="12.5" rx="2.25" stroke-width="1.5" stroke="#334155" />
+<rect id="roof" x="99.75" y="34.75" width="16.5" height="6.5" rx="1.25" stroke-width="1.5" stroke="#334155" />
+<circle id="light-l" cx="104" cy="33" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="light-r" cx="112" cy="33" r="2" fill="#FF6A13" fill-opacity="0.5" />
+<circle id="wheel" cx="101" cy="54" r="2.25" stroke-width="1.5" stroke="#334155" />
+<circle id="wheel_2" cx="117" cy="54" r="2.25" stroke-width="1.5" stroke="#334155" />
+</g>
+</svg>

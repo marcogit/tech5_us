@@ -52,7 +52,7 @@ add_action( 'after_setup_theme', 'tech5_setup' );
 function tech5_enqueue_assets() {
 	wp_enqueue_style(
 		'tech5-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700;800&family=Roboto:wght@400;500;700;800&display=swap',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;800&display=swap',
 		array(),
 		null
 	);
@@ -84,3 +84,47 @@ function tech5_enqueue_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'tech5_enqueue_assets' );
+
+/**
+ * Render an inline SVG icon from wp-content/themes/tech5/assets/icons/.
+ *
+ * Example: echo tech5_icon( 'ui/shield-check', 'w-6 h-6 text-accent' );
+ *
+ * @param string $name  Relative icon path without .svg extension (e.g. 'ui/search', 'domain/officer', 'social/linkedin').
+ * @param string $class Optional Tailwind CSS classes added to the <svg> element.
+ * @param array  $attrs Optional extra HTML attributes (e.g. array( 'aria-label' => 'Search' )).
+ * @return string Inline SVG markup or empty string if not found.
+ */
+function tech5_icon( $name, $class = 'w-6 h-6', $attrs = array() ) {
+	$clean_name = preg_replace( '/[^a-zA-Z0-9\/_-]/', '', (string) $name );
+	$clean_name = ltrim( str_replace( '..', '', $clean_name ), '/' );
+	$icon_path  = get_template_directory() . '/assets/icons/' . $clean_name . '.svg';
+
+	if ( ! file_exists( $icon_path ) ) {
+		return '';
+	}
+
+	$svg = file_get_contents( $icon_path );
+	if ( ! $svg ) {
+		return '';
+	}
+
+	// Strip XML declaration and comments if present.
+	$svg = preg_replace( '/<\?xml[^>]*\?>|<!--[\s\S]*?-->/', '', $svg );
+
+	$extra_attrs = '';
+	if ( ! empty( $class ) ) {
+		$extra_attrs .= ' class="' . esc_attr( $class ) . '"';
+	}
+	if ( ! isset( $attrs['aria-label'] ) && ! isset( $attrs['aria-hidden'] ) ) {
+		$attrs['aria-hidden'] = 'true';
+	}
+	foreach ( $attrs as $key => $value ) {
+		$extra_attrs .= ' ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"';
+	}
+
+	// Inject classes and attributes onto the root <svg> tag.
+	$svg = preg_replace( '/<svg\b([^>]*)>/i', '<svg$1' . $extra_attrs . '>', $svg, 1 );
+
+	return trim( $svg );
+}
