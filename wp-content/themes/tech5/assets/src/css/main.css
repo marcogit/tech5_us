@@ -360,6 +360,28 @@
     outline: 2px solid var(--color-primary);
     outline-offset: -2px;
   }
+
+  /* ========================================================================
+     Navigation Link (Figma 03 Components / Navigation/Link — node 363:11228)
+     ======================================================================== */
+  .nav-link {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: normal;
+    color: var(--color-secondary-dark);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  .nav-link.is-active,
+  .nav-link[aria-current="page"] {
+    color: var(--color-accent);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

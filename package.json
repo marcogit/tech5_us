@@ -7,6 +7,6 @@
     "theme:install": "npm --prefix wp-content/themes/tech5 install",
     "theme:dev": "npm --prefix wp-content/themes/tech5 run dev",
     "theme:build": "npm --prefix wp-content/themes/tech5 run build",
-    "playground": "npx @wp-playground/cli server --auto-mount --blueprint=./blueprint.json"
+    "playground": "npx -y @wp-playground/cli server --auto-mount --blueprint=./blueprint.json"
   }
 }
