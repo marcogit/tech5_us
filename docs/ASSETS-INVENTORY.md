@@ -38,17 +38,17 @@ Exportados desde `0:1 Graphic Design System` → `11 — Icons / Law Enforcement
 
 ---
 
-## Fase B — Pendiente (recordar al empezar a construir contenido y secciones) ⏳
+## Fase B — Completada ✅ (33 gráficos vectoriales SVG)
 
-> **Acuerdo:** Cuando empecemos a construir bloques y secciones de contenido (por ejemplo `HOME`), revisar y descargar en `assets/graphics/` los recursos reutilizables de `0:1 Graphic Design System` que se necesiten:
+Exportados desde `0:1 Graphic Design System` en `wp-content/themes/tech5/assets/graphics/`, disponibles mediante `tech5_graphic( 'grupo/slug', 'clases-tailwind' )` o directamente como bloque `core/image`:
 
-- **`assets/graphics/biometrics/`** (`04 — Biometrics`, 12 símbolos):
+- **`assets/graphics/biometrics/`** (`04 — Biometrics`, 12 SVGs):
   `fingerprint`, `face-mesh`, `iris`, `voice-wave`, `palm`, `dna`, `camera-capture`, `face-bounding-box`, `document-scan`, `database`, `identity-card`, `fingerprint-card`.
-- **`assets/graphics/hero/`** (`12 — Hero Graphics`, 6 símbolos):
+- **`assets/graphics/hero/`** (`12 — Hero Graphics`, 6 SVGs):
   `ai-core-workflow`, `network-visualization`, `data-flow-ai`, `biometric-ecosystem`, `radar-visualization`, `circular-workflow`.
-- **`assets/graphics/backgrounds/`** (`09 — Backgrounds`, 5 símbolos):
-  `dot-grid`, `blueprint-grid`, `particle-field`, `gradient-mesh`, `data-flow`.
-- **`assets/graphics/infographics/`** (`13 — Infographics`, 9 símbolos):
+- **`assets/graphics/backgrounds/`** (`09 — Backgrounds`, 6 SVGs):
+  `dot-grid`, `blueprint-grid`, `network-nodes`, `particle-field`, `gradient-mesh`, `data-flow`.
+- **`assets/graphics/infographics/`** (`13 — Infographics`, 9 SVGs):
   `database-scale`, `ai-performance`, `identification-accuracy`, `matching-speed`, `workflow-efficiency`, `platform-architecture`, `operational-metrics`, `case-resolution`, `investigation-pipeline`.
 
 ---

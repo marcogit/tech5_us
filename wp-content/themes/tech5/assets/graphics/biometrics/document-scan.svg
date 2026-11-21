@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="528 32 160 110" fill="none"><defs>
+<filter id="filter0_d_0_1" x="34" y="236" width="196" height="126" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="2" />
+<feGaussianBlur stdDeviation="4" />
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape" />
+</filter>
+</defs>
+<g id="Type=Document Scan">
+<rect id="document" x="538.5" y="42.5" width="139" height="89" rx="3.5" stroke="#2563EB" stroke-opacity="0.3" />
+<rect id="text-line-0" x="548" y="54" width="60" height="3" rx="1.5" fill="#DDE7F2" fill-opacity="0.5" />
+<rect id="text-line-1" x="548" y="68" width="85.4461" height="3" rx="1.5" fill="#DDE7F2" fill-opacity="0.5" />
+<rect id="text-line-2" x="548" y="82" width="83.8098" height="3" rx="1.5" fill="#DDE7F2" fill-opacity="0.5" />
+<rect id="text-line-3" x="548" y="96" width="105.621" height="3" rx="1.5" fill="#DDE7F2" fill-opacity="0.5" />
+<rect id="photo-area" x="643.25" y="52.25" width="23.5" height="29.5" rx="1.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.2" />
+<line id="scan-line" x1="543" y1="86.5" x2="673" y2="86.5" stroke="#00A6A6" stroke-opacity="0.4" />
+</g>
+</svg>

@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="24 424 600 400" fill="none"><defs>
+<radialGradient id="paint0_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(124 924) scale(400)">
+<stop stop-color="#2563EB" stop-opacity="0.06" />
+<stop offset="1" stop-color="#2563EB" stop-opacity="0" />
+</radialGradient>
+<radialGradient id="paint1_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(424 904) scale(500)">
+<stop stop-color="#00A6A6" stop-opacity="0.06" />
+<stop offset="1" stop-color="#00A6A6" stop-opacity="0" />
+</radialGradient>
+<radialGradient id="paint2_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(274 1124) scale(360)">
+<stop stop-color="#1F4A8A" stop-opacity="0.06" />
+<stop offset="1" stop-color="#1F4A8A" stop-opacity="0" />
+</radialGradient>
+<radialGradient id="paint3_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(524 1104) scale(440)">
+<stop stop-color="#2563EB" stop-opacity="0.06" />
+<stop offset="1" stop-color="#2563EB" stop-opacity="0" />
+</radialGradient>
+<clipPath id="clip0_0_1">
+<rect width="600" height="400" fill="white" transform="translate(648 24)" />
+</clipPath>
+<clipPath id="clip1_0_1">
+<rect width="600" height="400" fill="white" transform="translate(24 824)" />
+</clipPath>
+</defs>
+<g id="Type=Network Nodes">
+<rect width="600" height="400" transform="translate(24 424)" fill="white" />
+<line id="edge" x1="74.117" y1="453.779" x2="159.117" y2="498.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_2" x1="74.0076" y1="453.75" x2="107.008" y2="454.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_3" x1="74.0908" y1="453.767" x2="192.091" y2="499.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_4" x1="74.0076" y1="453.75" x2="140.008" y2="455.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_5" x1="74.0076" y1="453.75" x2="173.008" y2="456.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_6" x1="210.839" y1="543.191" x2="158.839" y2="499.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_7" x1="211.117" y1="542.779" x2="296.117" y2="587.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_8" x1="211.008" y1="542.75" x2="244.008" y2="543.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_9" x1="210.771" y1="543.101" x2="191.771" y2="500.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_10" x1="211.091" y1="542.767" x2="329.091" y2="588.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_11" x1="210.806" y1="543.158" x2="139.806" y2="456.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_12" x1="211.008" y1="542.75" x2="277.008" y2="544.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_13" x1="210.763" y1="542.921" x2="224.763" y2="500.921" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_14" x1="210.771" y1="543.101" x2="172.771" y2="457.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_15" x1="211.008" y1="542.75" x2="310.008" y2="545.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_16" x1="347.839" y1="632.191" x2="295.839" y2="588.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_17" x1="348.117" y1="631.779" x2="433.117" y2="676.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_18" x1="348.008" y1="631.75" x2="381.008" y2="632.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_19" x1="347.771" y1="632.101" x2="328.771" y2="589.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_20" x1="348.091" y1="631.767" x2="466.091" y2="677.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_21" x1="347.806" y1="632.158" x2="276.806" y2="545.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_22" x1="348.008" y1="631.75" x2="414.008" y2="633.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_23" x1="347.763" y1="631.921" x2="361.763" y2="589.921" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_24" x1="347.771" y1="632.101" x2="309.771" y2="546.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_25" x1="348.008" y1="631.75" x2="447.008" y2="634.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_26" x1="484.839" y1="721.191" x2="432.839" y2="677.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_27" x1="485.117" y1="720.779" x2="570.117" y2="765.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_28" x1="485.008" y1="720.75" x2="518.008" y2="721.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_29" x1="484.771" y1="721.101" x2="465.771" y2="678.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_30" x1="485.091" y1="720.767" x2="603.091" y2="766.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_31" x1="484.806" y1="721.158" x2="413.806" y2="634.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_32" x1="485.008" y1="720.75" x2="551.008" y2="722.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_33" x1="484.763" y1="720.921" x2="498.763" y2="678.921" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_34" x1="484.771" y1="721.101" x2="446.771" y2="635.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_35" x1="621.839" y1="810.191" x2="569.839" y2="766.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_36" x1="621.771" y1="810.101" x2="602.771" y2="767.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_37" x1="621.806" y1="810.158" x2="550.806" y2="723.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_38" x1="158.839" y1="499.191" x2="106.839" y2="455.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_39" x1="159.117" y1="498.779" x2="244.117" y2="543.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_40" x1="159.008" y1="498.75" x2="192.008" y2="499.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_41" x1="158.771" y1="499.101" x2="139.771" y2="456.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_42" x1="159.091" y1="498.767" x2="277.091" y2="544.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_43" x1="159.008" y1="498.75" x2="225.008" y2="500.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_44" x1="158.763" y1="498.921" x2="172.763" y2="456.921" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_45" x1="295.839" y1="588.191" x2="243.839" y2="544.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_46" x1="296.117" y1="587.779" x2="381.117" y2="632.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_47" x1="296.008" y1="587.75" x2="329.008" y2="588.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_48" x1="295.771" y1="588.101" x2="276.771" y2="545.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_49" x1="296.091" y1="587.767" x2="414.091" y2="633.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_50" x1="295.806" y1="588.158" x2="224.806" y2="501.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_51" x1="296.008" y1="587.75" x2="362.008" y2="589.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_52" x1="295.763" y1="587.921" x2="309.763" y2="545.921" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_53" x1="432.839" y1="677.191" x2="380.839" y2="633.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_54" x1="433.117" y1="676.779" x2="518.117" y2="721.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_55" x1="433.008" y1="676.75" x2="466.008" y2="677.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_56" x1="432.771" y1="677.101" x2="413.771" y2="634.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_57" x1="433.091" y1="676.767" x2="551.091" y2="722.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_58" x1="432.806" y1="677.158" x2="361.806" y2="590.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_59" x1="433.008" y1="676.75" x2="499.008" y2="678.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_60" x1="432.763" y1="676.921" x2="446.763" y2="634.921" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_61" x1="569.839" y1="766.191" x2="517.839" y2="722.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_62" x1="570.008" y1="765.75" x2="603.008" y2="766.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_63" x1="569.771" y1="766.101" x2="550.771" y2="723.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_64" x1="569.806" y1="766.158" x2="498.806" y2="679.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_65" x1="107.117" y1="454.779" x2="192.117" y2="499.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_66" x1="107.008" y1="454.75" x2="140.008" y2="455.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_67" x1="107.091" y1="454.767" x2="225.091" y2="500.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_68" x1="107.008" y1="454.75" x2="173.008" y2="456.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_69" x1="243.839" y1="544.191" x2="191.839" y2="500.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_70" x1="244.117" y1="543.779" x2="329.117" y2="588.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_71" x1="244.008" y1="543.75" x2="277.008" y2="544.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_72" x1="243.771" y1="544.101" x2="224.771" y2="501.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_73" x1="244.091" y1="543.767" x2="362.091" y2="589.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_74" x1="243.806" y1="544.158" x2="172.806" y2="457.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_75" x1="244.008" y1="543.75" x2="310.008" y2="545.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_76" x1="380.839" y1="633.191" x2="328.839" y2="589.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_77" x1="381.117" y1="632.779" x2="466.117" y2="677.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_78" x1="381.008" y1="632.75" x2="414.008" y2="633.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_79" x1="380.771" y1="633.101" x2="361.771" y2="590.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_80" x1="381.091" y1="632.767" x2="499.091" y2="678.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_81" x1="380.806" y1="633.158" x2="309.806" y2="546.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_82" x1="381.008" y1="632.75" x2="447.008" y2="634.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_83" x1="517.839" y1="722.191" x2="465.839" y2="678.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_84" x1="518.117" y1="721.779" x2="603.117" y2="766.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_85" x1="518.008" y1="721.75" x2="551.008" y2="722.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_86" x1="517.771" y1="722.101" x2="498.771" y2="679.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_87" x1="517.806" y1="722.158" x2="446.806" y2="635.158" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_88" x1="55.0076" y1="810.75" x2="88.0076" y2="811.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_89" x1="54.7713" y1="811.101" x2="35.7713" y2="768.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_90" x1="191.839" y1="500.191" x2="139.839" y2="456.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_91" x1="192.117" y1="499.779" x2="277.117" y2="544.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_92" x1="192.008" y1="499.75" x2="225.008" y2="500.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_93" x1="191.771" y1="500.101" x2="172.771" y2="457.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_94" x1="192.091" y1="499.767" x2="310.091" y2="545.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_95" x1="328.839" y1="589.191" x2="276.839" y2="545.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_96" x1="329.117" y1="588.779" x2="414.117" y2="633.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_97" x1="329.008" y1="588.75" x2="362.008" y2="589.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_98" x1="328.771" y1="589.101" x2="309.771" y2="546.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_99" x1="329.091" y1="588.767" x2="447.091" y2="634.767" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_100" x1="465.839" y1="678.191" x2="413.839" y2="634.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_101" x1="466.117" y1="677.779" x2="551.117" y2="722.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_102" x1="466.008" y1="677.75" x2="499.008" y2="678.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_103" x1="465.771" y1="678.101" x2="446.771" y2="635.101" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_104" x1="602.839" y1="767.191" x2="550.839" y2="723.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_105" x1="140.117" y1="455.779" x2="225.117" y2="500.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_106" x1="140.008" y1="455.75" x2="173.008" y2="456.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_107" x1="276.839" y1="545.191" x2="224.839" y2="501.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_108" x1="277.117" y1="544.779" x2="362.117" y2="589.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_109" x1="277.008" y1="544.75" x2="310.008" y2="545.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_110" x1="413.839" y1="634.191" x2="361.839" y2="590.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_111" x1="414.117" y1="633.779" x2="499.117" y2="678.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_112" x1="414.008" y1="633.75" x2="447.008" y2="634.75" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_113" x1="550.839" y1="723.191" x2="498.839" y2="679.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_114" x1="87.8385" y1="812.191" x2="35.8385" y2="768.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_115" x1="224.839" y1="501.191" x2="172.839" y2="457.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_116" x1="225.117" y1="500.779" x2="310.117" y2="545.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_117" x1="361.839" y1="590.191" x2="309.839" y2="546.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_118" x1="362.117" y1="589.779" x2="447.117" y2="634.779" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<line id="edge_119" x1="498.839" y1="679.191" x2="446.839" y2="635.191" stroke-width="0.5" stroke="#2563EB" stroke-opacity="0.04" />
+<circle id="node" cx="74" cy="454" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_2" cx="211" cy="543" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_3" cx="348" cy="632" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_4" cx="485" cy="721" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_5" cx="622" cy="810" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_6" cx="159" cy="499" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_7" cx="296" cy="588" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_8" cx="433" cy="677" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_9" cx="570" cy="766" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_10" cx="107" cy="455" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_11" cx="244" cy="544" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_12" cx="381" cy="633" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_13" cx="518" cy="722" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_14" cx="55" cy="811" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_15" cx="192" cy="500" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_16" cx="329" cy="589" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_17" cx="466" cy="678" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_18" cx="603" cy="767" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_19" cx="140" cy="456" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_20" cx="277" cy="545" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_21" cx="414" cy="634" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_22" cx="551" cy="723" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_23" cx="88" cy="812" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_24" cx="225" cy="501" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_25" cx="362" cy="590" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_26" cx="499" cy="679" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_27" cx="36" cy="768" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_28" cx="173" cy="457" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_29" cx="310" cy="546" r="2" fill="#2563EB" fill-opacity="0.08" />
+<circle id="node_30" cx="447" cy="635" r="2" fill="#2563EB" fill-opacity="0.08" />
+</g>
+</svg>

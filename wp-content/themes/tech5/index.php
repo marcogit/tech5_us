@@ -160,6 +160,14 @@ $shadow_scale = array(
 				variantes y estados de botones, espaciados, radios, sombras y grid extraídos de Figma
 				(<code>Tech5-Website2026</code>), antes de introducir componentes, bloques o funcionalidad.
 			</p>
+			<div class="mt-6 flex flex-wrap items-center gap-3">
+				<?php
+				$guide_page = get_page_by_path( 'guia-bloques' );
+				$guide_url  = $guide_page ? get_permalink( $guide_page ) : home_url( '/guia-bloques/' );
+				?>
+				<a href="<?php echo esc_url( $guide_url ); ?>" class="btn btn-primary">Ver Guía de Bloques y Secciones Modulares</a>
+				<a href="#icons" class="btn btn-outline">Catálogo de Iconos (Fase A)</a>
+			</div>
 		</section>
 
 		<!-- 1. Color Palette -->
@@ -411,6 +419,64 @@ $shadow_scale = array(
 									<?php echo tech5_icon( $folder . '/' . $slug, $meta['size'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</div>
 								<code class="text-[11px] leading-tight font-mono text-text-secondary break-all"><?php echo esc_html( $folder . '/' . $slug ); ?></code>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			<?php endforeach; ?>
+		</section>
+
+		<!-- 7. Graphics Library (Phase B) -->
+		<?php
+		$graphic_sets = array(
+			'biometrics'   => array(
+				'title' => 'Biometrics (04 — Biometrics)',
+				'cols'  => 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6',
+			),
+			'hero'         => array(
+				'title' => 'Hero Graphics (12 — Hero Graphics)',
+				'cols'  => 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+			),
+			'backgrounds'  => array(
+				'title' => 'Backgrounds (09 — Backgrounds)',
+				'cols'  => 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+			),
+			'infographics' => array(
+				'title' => 'Infographics (13 — Infographics)',
+				'cols'  => 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+			),
+		);
+		?>
+		<section id="graphics" class="scroll-mt-24 space-y-10 border-t border-border pt-16">
+			<div>
+				<p class="overline text-secondary mb-2">09 · Graphics Library (Fase B)</p>
+				<h2 class="h1 text-primary">Catálogo de Gráficos Vectoriales</h2>
+				<p class="body-sm text-text-secondary mt-2">
+					33 gráficos SVG locales extraídos de <code>0:1 Graphic Design System</code>. Uso: <code>tech5_graphic_url( 'grupo/slug' )</code>.
+				</p>
+			</div>
+
+			<?php foreach ( $graphic_sets as $folder => $meta ) : ?>
+				<?php
+				$files = glob( get_template_directory() . '/assets/graphics/' . $folder . '/*.svg' );
+				sort( $files );
+				?>
+				<div class="space-y-4">
+					<h3 class="h5 text-primary">
+						<?php echo esc_html( $meta['title'] ); ?>
+						<span class="ml-2 caption text-text-disabled font-normal">(<?php echo count( $files ); ?>)</span>
+					</h3>
+					<div class="grid <?php echo esc_attr( $meta['cols'] ); ?> gap-4">
+						<?php foreach ( $files as $file ) : ?>
+							<?php
+							$slug = basename( $file, '.svg' );
+							$url  = tech5_graphic_url( $folder . '/' . $slug );
+							?>
+							<div class="flex flex-col items-center justify-between gap-3 rounded-lg border border-primary-dark bg-primary-dark p-4 text-center">
+								<div class="flex h-36 w-full items-center justify-center overflow-hidden">
+									<img src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( $slug ); ?>" loading="lazy" class="max-h-full max-w-full object-contain">
+								</div>
+								<code class="text-[11px] leading-tight font-mono text-white/80 break-all"><?php echo esc_html( $folder . '/' . $slug ); ?></code>
 							</div>
 						<?php endforeach; ?>
 					</div>

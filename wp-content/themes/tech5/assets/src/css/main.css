@@ -503,6 +503,138 @@
   .nav-link-inverse[aria-current="page"] {
     color: var(--color-accent);
   }
+
+  /* ========================================================================
+     Native WordPress Gutenberg Block Styles & Modular Components
+     ======================================================================== */
+  .entry-content > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .tech5-icon-text {
+    gap: 16px;
+  }
+
+  .tech5-icon-text figure.wp-block-image,
+  .tech5-credential-card figure.wp-block-image {
+    margin: 0;
+  }
+
+  .tech5-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 10px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-primary-50);
+  }
+
+  .tech5-icon-box-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .wp-block-group.is-style-tech5-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .wp-block-group.is-style-tech5-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .wp-block-group.is-style-tech5-card-muted {
+    background-color: var(--color-surface-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+
+  /* Corporate CTA Banner (Figma 765:5483: rounded 24px, #003148 -> #006767 gradient) */
+  .wp-block-group.is-style-tech5-cta-banner {
+    background: linear-gradient(0deg, #006767 0%, #003148 100%);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-3xl);
+    padding: 40px 28px;
+  }
+
+  @media (min-width: 768px) {
+    .wp-block-group.is-style-tech5-cta-banner {
+      padding: 56px 48px;
+    }
+  }
+
+  /* Native core/button Tech5 variants */
+  .wp-block-button.is-style-tech5-primary .wp-block-button__link {
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-md);
+    font-family: var(--font-button);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 24px;
+    transition: background-color var(--transition-fast);
+  }
+  .wp-block-button.is-style-tech5-primary .wp-block-button__link:hover {
+    background-color: var(--color-accent-dark);
+  }
+
+  .wp-block-button.is-style-tech5-secondary .wp-block-button__link {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-md);
+    font-family: var(--font-button);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 24px;
+    transition: background-color var(--transition-fast);
+  }
+  .wp-block-button.is-style-tech5-secondary .wp-block-button__link:hover {
+    background-color: var(--color-primary);
+  }
+
+  .wp-block-button.is-style-tech5-outline-navy .wp-block-button__link {
+    background-color: transparent;
+    color: var(--color-secondary-dark);
+    border: 1px solid var(--color-secondary-dark);
+    border-radius: var(--radius-md);
+    font-family: var(--font-button);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 24px;
+    transition: background-color var(--transition-fast);
+  }
+  .wp-block-button.is-style-tech5-outline-navy .wp-block-button__link:hover {
+    background-color: var(--color-surface-tertiary);
+  }
+
+  .wp-block-button.is-style-tech5-white .wp-block-button__link {
+    background-color: var(--color-surface);
+    color: var(--color-secondary-dark);
+    border-radius: var(--radius-md);
+    font-family: var(--font-button);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 24px;
+    transition: background-color var(--transition-fast);
+  }
+  .wp-block-button.is-style-tech5-white .wp-block-button__link:hover {
+    background-color: var(--color-surface-tertiary);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="130" viewBox="720 32 100 130" fill="none"><defs>
+<filter id="filter0_d_0_1" x="34" y="236" width="196" height="126" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="2" />
+<feGaussianBlur stdDeviation="4" />
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape" />
+</filter>
+</defs>
+<g id="Type=Database">
+<rect id="cylinder-0" x="735.5" y="52.5" width="69" height="29" rx="3.5" stroke="#2563EB" stroke-opacity="0.3" />
+<g id="disk-0">
+<ellipse cx="770" cy="54" rx="35" ry="7" fill="#2563EB" fill-opacity="0.05" />
+<mask id="stroke1_0_1" fill="white">
+<path d="M805 54C805 57.866 789.33 61 770 61C750.67 61 735 57.866 735 54C735 50.134 750.67 47 770 47C789.33 47 805 50.134 805 54Z" />
+</mask>
+<ellipse cx="770" cy="54" rx="35" ry="7" stroke="#2563EB" stroke-opacity="0.25" mask="url(#stroke1_0_1)" />
+</g>
+<rect id="cylinder-1" x="735.5" y="82.5" width="69" height="29" rx="3.5" stroke="#2563EB" stroke-opacity="0.25" />
+<g id="disk-1">
+<ellipse cx="770" cy="84" rx="35" ry="7" fill="#2563EB" fill-opacity="0.05" />
+<mask id="stroke2_0_1" fill="white">
+<path d="M805 84C805 87.866 789.33 91 770 91C750.67 91 735 87.866 735 84C735 80.134 750.67 77 770 77C789.33 77 805 80.134 805 84Z" />
+</mask>
+<ellipse cx="770" cy="84" rx="35" ry="7" stroke="#2563EB" stroke-opacity="0.25" mask="url(#stroke2_0_1)" />
+</g>
+<rect id="cylinder-2" x="735.5" y="112.5" width="69" height="29" rx="3.5" stroke="#2563EB" stroke-opacity="0.2" />
+<g id="disk-2">
+<ellipse cx="770" cy="114" rx="35" ry="7" fill="#2563EB" fill-opacity="0.05" />
+<mask id="stroke3_0_1" fill="white">
+<path d="M805 114C805 117.866 789.33 121 770 121C750.67 121 735 117.866 735 114C735 110.134 750.67 107 770 107C789.33 107 805 110.134 805 114Z" />
+</mask>
+<ellipse cx="770" cy="114" rx="35" ry="7" stroke="#2563EB" stroke-opacity="0.25" mask="url(#stroke3_0_1)" />
+</g>
+<path id="connector-0" d="M760.25 82V83M760.25 102V101M760.25 86V88M760.25 91V93M760.25 96V98" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<path id="connector-1" d="M760.25 112V113M760.25 132V131M760.25 116V118M760.25 121V123M760.25 126V128" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+</g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="200" viewBox="32 32 100 200" fill="none"><defs>
+<filter id="filter0_d_0_1" x="34" y="236" width="196" height="126" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="2" />
+<feGaussianBlur stdDeviation="4" />
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape" />
+</filter>
+</defs>
+<g id="Type=DNA">
+<circle id="helix-l-0" cx="82" cy="42" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-0" cx="82" cy="42" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-1" cx="96.3828" cy="51" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-1" cx="67.6172" cy="51" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-2" cx="107.244" cy="60" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-2" cx="56.7559" cy="60" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<line id="pair-2" x1="56.7559" y1="59.75" x2="107.244" y2="59.75" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<circle id="helix-l-3" cx="111.926" cy="69" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-3" cx="52.0742" cy="69" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-4" cx="109.279" cy="78" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-4" cx="54.7207" cy="78" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<line id="pair-4" x1="54.7207" y1="77.75" x2="109.279" y2="77.75" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<circle id="helix-l-5" cx="99.9551" cy="87" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-5" cx="64.0449" cy="87" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-6" cx="86.2344" cy="96" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-6" cx="77.7656" cy="96" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<line id="pair-6" x1="77.7656" y1="95.75" x2="86.2328" y2="95.75" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<circle id="helix-l-7" cx="71.4766" cy="105" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-7" cx="92.5234" cy="105" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-8" cx="59.2969" cy="114" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-8" cx="104.703" cy="114" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<line id="pair-8" x1="59.2969" y1="113.75" x2="104.705" y2="113.75" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<circle id="helix-l-9" cx="52.6738" cy="123" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-9" cx="111.326" cy="123" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-10" cx="53.2324" cy="132" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-10" cx="110.768" cy="132" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<line id="pair-10" x1="53.2324" y1="131.75" x2="110.768" y2="131.75" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<circle id="helix-l-11" cx="60.834" cy="141" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-11" cx="103.166" cy="141" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-12" cx="73.6172" cy="150" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-12" cx="90.3828" cy="150" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<line id="pair-12" x1="73.6172" y1="149.75" x2="90.3821" y2="149.75" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<circle id="helix-l-13" cx="88.4531" cy="159" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-13" cx="75.5469" cy="159" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-14" cx="101.709" cy="168" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-14" cx="62.291" cy="168" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<line id="pair-14" x1="62.291" y1="167.75" x2="101.71" y2="167.75" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<circle id="helix-l-15" cx="110.141" cy="177" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-15" cx="53.8594" cy="177" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-16" cx="111.682" cy="186" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-16" cx="52.3184" cy="186" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<line id="pair-16" x1="52.3184" y1="185.75" x2="111.68" y2="185.75" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<circle id="helix-l-17" cx="105.955" cy="195" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-17" cx="58.0449" cy="195" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<circle id="helix-l-18" cx="94.3633" cy="204" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-18" cx="69.6367" cy="204" r="2" fill="#00A6A6" fill-opacity="0.5" />
+<line id="pair-18" x1="69.6367" y1="203.75" x2="94.3638" y2="203.75" stroke-width="0.5" stroke="#DDE7F2" stroke-opacity="0.3" />
+<circle id="helix-l-19" cx="79.7461" cy="213" r="2" fill="#2563EB" fill-opacity="0.5" />
+<circle id="helix-r-19" cx="84.2539" cy="213" r="2" fill="#00A6A6" fill-opacity="0.5" />
+</g>
+</svg>

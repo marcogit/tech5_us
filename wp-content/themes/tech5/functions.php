@@ -15,6 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 function tech5_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/dist/css/main.css' );
 	add_theme_support(
 		'custom-logo',
 		array(
@@ -128,3 +132,40 @@ function tech5_icon( $name, $class = 'w-6 h-6', $attrs = array() ) {
 
 	return trim( $svg );
 }
+
+/**
+ * Return the URL of a Phase B vector graphic from wp-content/themes/tech5/assets/graphics/.
+ *
+ * Example: echo esc_url( tech5_graphic_url( 'biometrics/fingerprint' ) );
+ *
+ * @param string $name Relative graphic path without .svg extension (e.g. 'biometrics/fingerprint', 'hero/biometric-ecosystem').
+ * @return string URL or empty string if file does not exist.
+ */
+function tech5_graphic_url( $name ) {
+	$clean_name   = preg_replace( '/[^a-zA-Z0-9\/_-]/', '', (string) $name );
+	$clean_name   = ltrim( str_replace( '..', '', $clean_name ), '/' );
+	$graphic_path = get_template_directory() . '/assets/graphics/' . $clean_name . '.svg';
+
+	if ( ! file_exists( $graphic_path ) ) {
+		return '';
+	}
+
+	return get_template_directory_uri() . '/assets/graphics/' . $clean_name . '.svg';
+}
+
+/**
+ * Enqueue Google Fonts inside the Gutenberg block editor so editor typography matches frontend.
+ */
+function tech5_enqueue_editor_fonts() {
+	wp_enqueue_style(
+		'tech5-editor-google-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;800&display=swap',
+		array(),
+		null
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'tech5_enqueue_editor_fonts' );
+
+// Modular native block styles, patterns, and WordPress guide page seeder.
+require_once get_template_directory() . '/inc/block-patterns.php';
+require_once get_template_directory() . '/inc/guide-page.php';
