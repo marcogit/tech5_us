@@ -139,3 +139,91 @@ function tech5_maybe_create_modular_guide_page() {
 	}
 }
 add_action( 'init', 'tech5_maybe_create_modular_guide_page', 20 );
+
+/**
+ * Ensure SCF is active (when present in wp-content/plugins) and seed the static Home page
+ * so front-page.php renders immediately and is editable via SCF in WP Admin.
+ */
+function tech5_maybe_setup_home_and_scf() {
+	// Auto-activate Secure Custom Fields if installed and not yet active.
+	if ( ! function_exists( 'is_plugin_active' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+	$scf_plugin = 'secure-custom-fields/secure-custom-fields.php';
+	if ( file_exists( WP_PLUGIN_DIR . '/' . $scf_plugin ) && ! is_plugin_active( $scf_plugin ) ) {
+		activate_plugin( $scf_plugin );
+	}
+
+	if ( get_option( 'tech5_home_page_seeded_v1' ) ) {
+		return;
+	}
+
+	$home_page = get_page_by_path( 'home' );
+	if ( ! $home_page ) {
+		$home_id = wp_insert_post(
+			array(
+				'post_title'   => 'Home',
+				'post_name'    => 'home',
+				'post_content' => '',
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+			)
+		);
+	} else {
+		$home_id = (int) $home_page->ID;
+	}
+
+	if ( $home_id && ! is_wp_error( $home_id ) ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $home_id );
+		update_option( 'tech5_home_page_seeded_v1', $home_id );
+	}
+}
+add_action( 'init', 'tech5_maybe_setup_home_and_scf', 15 );
+
+/**
+ * Seed all 11 Figma interior pages + Design Foundations page (idempotent, runs once).
+ */
+function tech5_maybe_seed_figma_pages() {
+	if ( get_option( 'tech5_all_figma_pages_seeded_v1' ) ) {
+		return;
+	}
+
+	$pages = array(
+		array( 'slug' => 'law-enforcement', 'title' => 'Law Enforcement Solutions', 'template' => 'page-law-enforcement.php' ),
+		array( 'slug' => 't5-capture', 'title' => 'T5-Capture', 'template' => 'page-t5-capture.php' ),
+		array( 'slug' => 't5-identify', 'title' => 'T5-Identify', 'template' => 'page-t5-identify.php' ),
+		array( 'slug' => 't5-investigative', 'title' => 'T5-Investigative', 'template' => 'page-t5-investigative.php' ),
+		array( 'slug' => 'civil-applicant', 'title' => 'Civil Applicant Processing', 'template' => 'page-civil-applicant.php' ),
+		array( 'slug' => 'about-us', 'title' => 'About TECH5 USA', 'template' => 'page-about-us.php' ),
+		array( 'slug' => 'support', 'title' => 'Technical Support', 'template' => 'page-support.php' ),
+		array( 'slug' => 'careers', 'title' => 'Careers', 'template' => 'page-careers.php' ),
+		array( 'slug' => 'certifications', 'title' => 'Certifications', 'template' => 'page-certifications.php' ),
+		array( 'slug' => 'events', 'title' => 'Events', 'template' => 'page-events.php' ),
+		array( 'slug' => 'blog', 'title' => 'News and Blog', 'template' => 'page-blog.php' ),
+		array( 'slug' => 'foundations', 'title' => 'Design Foundations & Assets', 'template' => 'page-foundations.php' ),
+	);
+
+	foreach ( $pages as $spec ) {
+		$existing = get_page_by_path( $spec['slug'] );
+		if ( $existing ) {
+			$pid = (int) $existing->ID;
+		} else {
+			$pid = wp_insert_post(
+				array(
+					'post_title'   => $spec['title'],
+					'post_name'    => $spec['slug'],
+					'post_content' => '',
+					'post_status'  => 'publish',
+					'post_type'    => 'page',
+				)
+			);
+		}
+		if ( $pid && ! is_wp_error( $pid ) ) {
+			update_post_meta( $pid, '_wp_page_template', $spec['template'] );
+		}
+	}
+
+	update_option( 'tech5_all_figma_pages_seeded_v1', 1 );
+}
+add_action( 'init', 'tech5_maybe_seed_figma_pages', 25 );

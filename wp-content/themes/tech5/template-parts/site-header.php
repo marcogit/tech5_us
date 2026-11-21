@@ -16,38 +16,43 @@ $theme_uri = get_template_directory_uri();
 $default_nav_items = array(
 	array(
 		'label' => 'Law Enforcement',
-		'url'   => '#law-enforcement',
+		'url'   => tech5_page_url( 'law-enforcement', '#law-enforcement' ),
 	),
 	array(
 		'label' => 'Civil',
-		'url'   => '#civil',
+		'url'   => tech5_page_url( 'civil-applicant', '#civil' ),
 	),
 	array(
 		'label'    => 'Products',
-		'url'      => '#products',
+		'url'      => tech5_page_url( 't5-capture', '#products' ),
 		'children' => array(
-			array( 'label' => 'T5-Capture', 'url' => '#t5-capture' ),
-			array( 'label' => 'T5-Identify', 'url' => '#t5-identify' ),
-			array( 'label' => 'T5-Investigative', 'url' => '#t5-investigative' ),
+			array( 'label' => 'T5-Capture', 'url' => tech5_page_url( 't5-capture', '#t5-capture' ) ),
+			array( 'label' => 'T5-Identify', 'url' => tech5_page_url( 't5-identify', '#t5-identify' ) ),
+			array( 'label' => 'T5-Investigative', 'url' => tech5_page_url( 't5-investigative', '#t5-investigative' ) ),
 		),
 	),
 	array(
 		'label' => 'Use Cases',
-		'url'   => '#use-cases',
+		'url'   => home_url( '/#use-cases' ),
 	),
 	array(
-		'label' => 'Resources',
-		'url'   => '#resources',
+		'label'    => 'Resources',
+		'url'      => tech5_page_url( 'support', '#resources' ),
+		'children' => array(
+			array( 'label' => 'Technical Support', 'url' => tech5_page_url( 'support', '#support' ) ),
+			array( 'label' => 'Guía de Bloques', 'url' => tech5_page_url( 'guia-bloques', '#guia-bloques' ) ),
+			array( 'label' => 'Design Foundations', 'url' => tech5_page_url( 'foundations', '#foundations' ) ),
+		),
 	),
 	array(
 		'label'    => 'Company',
-		'url'      => '#company',
+		'url'      => tech5_page_url( 'about-us', '#company' ),
 		'children' => array(
-			array( 'label' => 'About TECH5 USA', 'url' => '#about' ),
-			array( 'label' => 'Certifications', 'url' => '#certifications' ),
-			array( 'label' => 'Careers', 'url' => '#careers' ),
-			array( 'label' => 'Events', 'url' => '#events' ),
-			array( 'label' => 'Blog', 'url' => '#blog' ),
+			array( 'label' => 'About TECH5 USA', 'url' => tech5_page_url( 'about-us', '#about' ) ),
+			array( 'label' => 'Certifications', 'url' => tech5_page_url( 'certifications', '#certifications' ) ),
+			array( 'label' => 'Careers', 'url' => tech5_page_url( 'careers', '#careers' ) ),
+			array( 'label' => 'Events', 'url' => tech5_page_url( 'events', '#events' ) ),
+			array( 'label' => 'Blog', 'url' => tech5_page_url( 'blog', '#blog' ) ),
 		),
 	),
 );
@@ -124,8 +129,8 @@ $default_nav_items = array(
 
 		<!-- Desktop Actions (Outline White Buttons + Search Icon, matching Figma 724:4072) -->
 		<div class="hidden xl:flex shrink-0 items-center gap-3">
-			<a href="#contact-sales" class="btn btn-header-outline min-w-[145px]">Contact Sales</a>
-			<a href="#contact-support" class="btn btn-header-outline min-w-[145px]">Contact Support</a>
+			<a href="#cta-contact" class="btn btn-header-outline min-w-[145px]">Contact Sales</a>
+			<a href="<?php echo esc_url( tech5_page_url( 'support', '#contact-support' ) ); ?>" class="btn btn-header-outline min-w-[145px]">Contact Support</a>
 			<button
 				type="button"
 				class="inline-flex h-10 w-10 items-center justify-center rounded-md text-white hover:bg-white/10 transition-colors cursor-pointer bg-transparent border-0"

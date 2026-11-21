@@ -8,12 +8,12 @@
 $theme_uri = get_template_directory_uri();
 
 $default_footer_links = array(
-	array( 'label' => 'Law Enforcement', 'url' => '#law-enforcement' ),
-	array( 'label' => 'Civil Applicant', 'url' => '#civil-applicant' ),
-	array( 'label' => 'T5-Capture', 'url' => '#t5-capture' ),
-	array( 'label' => 'T5-Identify', 'url' => '#t5-identify' ),
-	array( 'label' => 'T5-Investigative', 'url' => '#t5-investigative' ),
-	array( 'label' => 'About Us', 'url' => '#about-us' ),
+	array( 'label' => 'Law Enforcement', 'url' => tech5_page_url( 'law-enforcement', '#law-enforcement' ) ),
+	array( 'label' => 'Civil Applicant', 'url' => tech5_page_url( 'civil-applicant', '#civil-applicant' ) ),
+	array( 'label' => 'T5-Capture', 'url' => tech5_page_url( 't5-capture', '#t5-capture' ) ),
+	array( 'label' => 'T5-Identify', 'url' => tech5_page_url( 't5-identify', '#t5-identify' ) ),
+	array( 'label' => 'T5-Investigative', 'url' => tech5_page_url( 't5-investigative', '#t5-investigative' ) ),
+	array( 'label' => 'About Us', 'url' => tech5_page_url( 'about-us', '#about-us' ) ),
 );
 
 $social_links = array(

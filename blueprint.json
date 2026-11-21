@@ -14,6 +14,10 @@
     {
       "step": "activateTheme",
       "themeFolderName": "tech5"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "secure-custom-fields/secure-custom-fields.php"
     }
   ]
 }
