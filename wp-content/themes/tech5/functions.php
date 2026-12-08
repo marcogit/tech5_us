@@ -166,7 +166,8 @@ function tech5_enqueue_editor_fonts() {
 }
 add_action( 'enqueue_block_editor_assets', 'tech5_enqueue_editor_fonts' );
 
-// Modular native block styles, patterns, SCF Home & Interior fields, and WordPress page seeders.
+// Modular native block styles, patterns, SCF Home & Interior fields, private site gate, and WordPress page seeders.
+require_once get_template_directory() . '/inc/private-site.php';
 require_once get_template_directory() . '/inc/scf-home.php';
 require_once get_template_directory() . '/inc/scf-pages.php';
 require_once get_template_directory() . '/inc/block-patterns.php';

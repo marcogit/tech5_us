@@ -2,6 +2,7 @@
 .gitignore
 .env
 .env.*
+*.local.md
 node_modules
 wp-content/themes/tech5/node_modules
 wp-content/database

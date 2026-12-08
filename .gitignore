@@ -10,9 +10,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local environment & Docker DB data
+# Local environment, internal credentials & Docker DB data
 .env
 .env.local
+*.local.md
 .docker-data/
 wp-content/database/
 backups/*.sql
