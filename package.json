@@ -7,6 +7,8 @@
     "theme:install": "npm --prefix wp-content/themes/tech5 install",
     "theme:dev": "npm --prefix wp-content/themes/tech5 run dev",
     "theme:build": "npm --prefix wp-content/themes/tech5 run build",
-    "playground": "npx -y @wp-playground/cli server --auto-mount --blueprint=./blueprint.json"
+    "playground": "npx -y @wp-playground/cli server --auto-mount --blueprint=./blueprint.json",
+    "db:export": "mkdir -p backups && bash -c 'set -a && source .env && set +a && HOST=${WORDPRESS_DB_HOST%:*} && PORT=${WORDPRESS_DB_HOST#*:} && docker run --rm mariadb:11 mariadb-dump -h \"$HOST\" -P \"$PORT\" -u \"$WORDPRESS_DB_USER\" -p\"$WORDPRESS_DB_PASSWORD\" --single-transaction --routines --triggers \"$WORDPRESS_DB_NAME\" > backups/tech5_us.sql && ls -lh backups/tech5_us.sql'",
+    "db:import": "bash -c 'set -a && source .env && set +a && HOST=${WORDPRESS_DB_HOST%:*} && PORT=${WORDPRESS_DB_HOST#*:} && docker run --rm -i mariadb:11 mariadb -h \"$HOST\" -P \"$PORT\" -u \"$WORDPRESS_DB_USER\" -p\"$WORDPRESS_DB_PASSWORD\" \"$WORDPRESS_DB_NAME\" < backups/tech5_us.sql'"
   }
 }

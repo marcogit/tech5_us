@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+node_modules
+wp-content/themes/tech5/node_modules
+wp-content/database
+docker-compose.yml
+blueprint.json
+docs
+backups
+README.md
+*.log
+.DS_Store

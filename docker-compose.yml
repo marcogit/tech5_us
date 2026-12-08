@@ -1,30 +1,37 @@
 services:
-  db:
-    image: mariadb:11
-    restart: unless-stopped
-    environment:
-      MYSQL_DATABASE: ${WP_DB_NAME:-tech5_us}
-      MYSQL_USER: ${WP_DB_USER:-wordpress}
-      MYSQL_PASSWORD: ${WP_DB_PASSWORD:-wordpress}
-      MYSQL_ROOT_PASSWORD: ${WP_DB_ROOT_PASSWORD:-rootpassword}
-    volumes:
-      - db_data:/var/lib/mysql
-
   wordpress:
-    image: wordpress:php8.2-apache
-    depends_on:
-      - db
+    build:
+      context: .
+      dockerfile: Dockerfile
     restart: unless-stopped
     ports:
       - "${WP_PORT:-8080}:80"
+    env_file:
+      - path: .env
+        required: false
     environment:
-      WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_NAME: ${WP_DB_NAME:-tech5_us}
-      WORDPRESS_DB_USER: ${WP_DB_USER:-wordpress}
-      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:-wordpress}
-      WORDPRESS_DEBUG: "true"
+      WP_ENV: ${WP_ENV:-local}
+      PORT: "80"
+      WORDPRESS_DB_HOST: ${WORDPRESS_DB_HOST:-db:3306}
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-tech5_us}
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:-wordpress}
+      WORDPRESS_DEBUG: ${WORDPRESS_DEBUG:-true}
     volumes:
       - .:/var/www/html
+
+  # Optional offline local MariaDB (run with: docker compose --profile local-db up -d)
+  db:
+    image: mariadb:11
+    profiles: ["local-db"]
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${WORDPRESS_DB_NAME:-tech5_us}
+      MYSQL_USER: ${WORDPRESS_DB_USER:-wordpress}
+      MYSQL_PASSWORD: ${WORDPRESS_DB_PASSWORD:-wordpress}
+      MYSQL_ROOT_PASSWORD: ${WP_DB_ROOT_PASSWORD:-rootpassword}
+    volumes:
+      - db_data:/var/lib/mysql
 
 volumes:
   db_data:
