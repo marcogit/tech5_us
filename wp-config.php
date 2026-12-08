@@ -11,6 +11,28 @@
  */
 
 /**
+ * Load local .env file when present (local development only; .env is excluded from Git & Docker builds).
+ */
+if ( is_readable( __DIR__ . '/.env' ) ) {
+	$env_lines = file( __DIR__ . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES );
+	if ( is_array( $env_lines ) ) {
+		foreach ( $env_lines as $line ) {
+			$line = trim( $line );
+			if ( '' === $line || '#' === $line[0] || false === strpos( $line, '=' ) ) {
+				continue;
+			}
+			list( $k, $v ) = explode( '=', $line, 2 );
+			$k = trim( $k );
+			$v = trim( trim( $v ), "\"'" );
+			if ( '' !== $k && false === getenv( $k ) ) {
+				putenv( "$k=$v" );
+				$_ENV[ $k ] = $v;
+			}
+		}
+	}
+}
+
+/**
  * Helper to read environment variables from getenv() or $_ENV / $_SERVER.
  *
  * @param string $key     Env var name.
@@ -60,9 +82,15 @@ define( 'DB_HOST', tech5_env( 'WORDPRESS_DB_HOST', $default_db_host ) );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
 
-// Optional SSL for remote MySQL providers (set WORDPRESS_DB_SSL=true if required).
-if ( 'true' === strtolower( tech5_env( 'WORDPRESS_DB_SSL', 'false' ) ) ) {
-	define( 'MYSQL_CLIENT_FLAGS', MYSQLI_CLIENT_SSL );
+// SSL for remote MySQL 8 (caching_sha2_password over public TCP proxies like *.rlwy.net requires TLS).
+$db_ssl_env = strtolower( tech5_env( 'WORDPRESS_DB_SSL', 'auto' ) );
+$is_rlwy_public = strpos( DB_HOST, '.proxy.rlwy.net' ) !== false;
+if ( 'true' === $db_ssl_env || ( $is_rlwy_public && 'off' !== $db_ssl_env ) ) {
+	$ssl_flags = MYSQLI_CLIENT_SSL;
+	if ( defined( 'MYSQLI_CLIENT_SSL_DONT_VERIFY_SERVER_CERT' ) ) {
+		$ssl_flags |= MYSQLI_CLIENT_SSL_DONT_VERIFY_SERVER_CERT;
+	}
+	define( 'MYSQL_CLIENT_FLAGS', $ssl_flags );
 }
 
 // Table prefix.
