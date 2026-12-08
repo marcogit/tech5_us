@@ -6,9 +6,6 @@ services:
     restart: unless-stopped
     ports:
       - "${WP_PORT:-8080}:80"
-    env_file:
-      - path: .env
-        required: false
     environment:
       WP_ENV: ${WP_ENV:-local}
       PORT: "80"
