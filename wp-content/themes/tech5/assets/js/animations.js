@@ -1,0 +1,113 @@
+/**
+ * Tech5 US subtle scroll animations:
+ * 1. Hero Banner background gentle parallax
+ * 2. Media & Text differential image parallax
+ * 3. Staggered fade-up reveal (left-to-right, top-to-bottom) via IntersectionObserver
+ */
+(function () {
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReduced) {
+    return;
+  }
+
+  document.documentElement.classList.add('tech5-anim-ready');
+
+  // 1 & 2. Gentle GPU-composited Parallax (Hero Banner background + Media & Text images)
+  const heroBg = document.querySelector(
+    '.wp-block-cover.is-style-tech5-hero-banner > img.wp-block-cover__image-background'
+  );
+  const mediaTextBoxes = Array.from(
+    document.querySelectorAll('.wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__media')
+  );
+
+  let ticking = false;
+  const updateParallax = () => {
+    ticking = false;
+    const vh = window.innerHeight || 800;
+
+    if (heroBg) {
+      const heroRect = heroBg.parentElement.getBoundingClientRect();
+      if (heroRect.bottom > 0 && heroRect.top < vh) {
+        const offset = Math.max(-40, Math.min(90, -heroRect.top * 0.22));
+        heroBg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
+      }
+    }
+
+    if (window.innerWidth >= 768 && mediaTextBoxes.length) {
+      mediaTextBoxes.forEach((box) => {
+        const rect = box.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const centerProgress = (rect.top + rect.height / 2 - vh / 2) / vh;
+          const offset = Math.max(-28, Math.min(28, centerProgress * -36));
+          box.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        }
+      });
+    } else if (mediaTextBoxes.length) {
+      mediaTextBoxes.forEach((box) => {
+        box.style.transform = '';
+      });
+    }
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateParallax);
+    }
+  };
+
+  if (heroBg || mediaTextBoxes.length) {
+    updateParallax();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+
+  // 3. Staggered Fade-Up Reveal on Scroll
+  const revealSelectors = [
+    '.tech5-hero-credentials .tech5-credential-card',
+    '.entry-content .wp-block-columns > .wp-block-column',
+    '.tech5-timeline > .tech5-timeline-item',
+    '.tech5-icon-item',
+    '.tech5-numbered-item',
+    '.wp-block-media-text__content > *',
+    '.tech5-cta',
+    '.entry-content > .wp-block-group > p.overline',
+    '.entry-content > .wp-block-group > .wp-block-heading',
+  ];
+
+  const targets = Array.from(document.querySelectorAll(revealSelectors.join(', ')));
+  if (!targets.length || !('IntersectionObserver' in window)) {
+    return;
+  }
+
+  targets.forEach((el) => {
+    el.classList.add('tech5-reveal');
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      // Sort intersecting entries top-to-bottom, then left-to-right for natural stagger
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => {
+          const dy = a.boundingClientRect.top - b.boundingClientRect.top;
+          return Math.abs(dy) > 16 ? dy : a.boundingClientRect.left - b.boundingClientRect.left;
+        });
+
+      visible.forEach((entry, idx) => {
+        const delay = Math.min(idx * 75, 300);
+        entry.target.style.transitionDelay = `${delay}ms`;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    },
+    {
+      threshold: 0.1,
+      rootMargin: '0px 0px -32px 0px',
+    }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+})();

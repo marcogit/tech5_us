@@ -76,4 +76,14 @@
       });
     }
   });
+
+  // Add subtle dark backdrop to fixed header when scrolling past top
+  const siteHeader = document.getElementById('masthead');
+  if (siteHeader) {
+    const syncHeaderScroll = () => {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    syncHeaderScroll();
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  }
 })();

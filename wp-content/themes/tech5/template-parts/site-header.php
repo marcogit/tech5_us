@@ -16,50 +16,49 @@ $theme_uri = get_template_directory_uri();
 $default_nav_items = array(
 	array(
 		'label' => 'Law Enforcement',
-		'url'   => tech5_page_url( 'law-enforcement', '#law-enforcement' ),
+		'url'   => '#law-enforcement',
 	),
 	array(
 		'label' => 'Civil',
-		'url'   => tech5_page_url( 'civil-applicant', '#civil' ),
+		'url'   => '#civil',
 	),
 	array(
 		'label'    => 'Products',
-		'url'      => tech5_page_url( 't5-capture', '#products' ),
+		'url'      => '#products',
 		'children' => array(
-			array( 'label' => 'T5-Capture', 'url' => tech5_page_url( 't5-capture', '#t5-capture' ) ),
-			array( 'label' => 'T5-Identify', 'url' => tech5_page_url( 't5-identify', '#t5-identify' ) ),
-			array( 'label' => 'T5-Investigative', 'url' => tech5_page_url( 't5-investigative', '#t5-investigative' ) ),
+			array( 'label' => 'T5-Capture', 'url' => '#t5-capture' ),
+			array( 'label' => 'T5-Identify', 'url' => '#t5-identify' ),
+			array( 'label' => 'T5-Investigative', 'url' => '#t5-investigative' ),
 		),
 	),
 	array(
 		'label' => 'Use Cases',
-		'url'   => home_url( '/#use-cases' ),
+		'url'   => '#use-cases',
 	),
 	array(
 		'label'    => 'Resources',
-		'url'      => tech5_page_url( 'support', '#resources' ),
+		'url'      => tech5_page_url( 'guia-bloques', '#resources' ),
 		'children' => array(
-			array( 'label' => 'Technical Support', 'url' => tech5_page_url( 'support', '#support' ) ),
 			array( 'label' => 'Guía de Bloques', 'url' => tech5_page_url( 'guia-bloques', '#guia-bloques' ) ),
 			array( 'label' => 'Design Foundations', 'url' => tech5_page_url( 'foundations', '#foundations' ) ),
 		),
 	),
 	array(
 		'label'    => 'Company',
-		'url'      => tech5_page_url( 'about-us', '#company' ),
+		'url'      => '#company',
 		'children' => array(
-			array( 'label' => 'About TECH5 USA', 'url' => tech5_page_url( 'about-us', '#about' ) ),
-			array( 'label' => 'Certifications', 'url' => tech5_page_url( 'certifications', '#certifications' ) ),
-			array( 'label' => 'Careers', 'url' => tech5_page_url( 'careers', '#careers' ) ),
-			array( 'label' => 'Events', 'url' => tech5_page_url( 'events', '#events' ) ),
-			array( 'label' => 'Blog', 'url' => tech5_page_url( 'blog', '#blog' ) ),
+			array( 'label' => 'About TECH5 USA', 'url' => '#about' ),
+			array( 'label' => 'Certifications', 'url' => '#certifications' ),
+			array( 'label' => 'Careers', 'url' => '#careers' ),
+			array( 'label' => 'Events', 'url' => '#events' ),
+			array( 'label' => 'Blog', 'url' => '#blog' ),
 		),
 	),
 );
 ?>
 
-<header class="sticky top-0 z-30 bg-primary-dark text-text-inverse">
-	<div class="tech5-container flex h-20 xl:h-[120px] items-center justify-between gap-4">
+<header id="masthead" class="site-header fixed top-0 left-0 right-0 z-40 text-text-inverse">
+	<div class="tech5-container tech5-header-inner flex items-center justify-between gap-6">
 		<!-- Brand Logo (White on Dark Header) -->
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-flex shrink-0 items-center no-underline" aria-label="<?php esc_attr_e( 'TECH5 USA Home', 'tech5' ); ?>">
 			<?php if ( has_custom_logo() ) : ?>
@@ -76,7 +75,7 @@ $default_nav_items = array(
 		</a>
 
 		<!-- Desktop Navigation -->
-		<nav aria-label="<?php esc_attr_e( 'Primary Navigation', 'tech5' ); ?>" class="hidden xl:flex items-center gap-[18px]">
+		<nav aria-label="<?php esc_attr_e( 'Primary Navigation', 'tech5' ); ?>" class="hidden xl:flex items-center gap-[18px] ml-auto whitespace-nowrap">
 			<?php
 			if ( has_nav_menu( 'primary' ) ) {
 				wp_nav_menu(
@@ -129,8 +128,8 @@ $default_nav_items = array(
 
 		<!-- Desktop Actions (Outline White Buttons + Search Icon, matching Figma 724:4072) -->
 		<div class="hidden xl:flex shrink-0 items-center gap-3">
-			<a href="#cta-contact" class="btn btn-header-outline min-w-[145px]">Contact Sales</a>
-			<a href="<?php echo esc_url( tech5_page_url( 'support', '#contact-support' ) ); ?>" class="btn btn-header-outline min-w-[145px]">Contact Support</a>
+			<a href="#contact-sales" class="btn btn-header-outline min-w-[145px]">Contact Sales</a>
+			<a href="#contact-support" class="btn btn-header-outline min-w-[145px]">Contact Support</a>
 			<button
 				type="button"
 				class="inline-flex h-10 w-10 items-center justify-center rounded-md text-white hover:bg-white/10 transition-colors cursor-pointer bg-transparent border-0"

@@ -86,6 +86,21 @@ function tech5_enqueue_assets() {
 			'in_footer' => true,
 		)
 	);
+
+	$anim_rel_path = '/assets/js/animations.js';
+	$anim_abs_path = get_template_directory() . $anim_rel_path;
+	$anim_version  = file_exists( $anim_abs_path ) ? filemtime( $anim_abs_path ) : wp_get_theme()->get( 'Version' );
+
+	wp_enqueue_script(
+		'tech5-animations',
+		get_template_directory_uri() . $anim_rel_path,
+		array(),
+		$anim_version,
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'tech5_enqueue_assets' );
 
@@ -166,9 +181,22 @@ function tech5_enqueue_editor_fonts() {
 }
 add_action( 'enqueue_block_editor_assets', 'tech5_enqueue_editor_fonts' );
 
-// Modular native block styles, patterns, SCF Home & Interior fields, private site gate, and WordPress page seeders.
+/**
+ * Resolve a page permalink by slug safely (works with both Plain and Pretty permalinks).
+ *
+ * @param string $slug     Page slug (e.g. 'guia-bloques', 'foundations').
+ * @param string $fallback Fallback URL/anchor if page is not found.
+ * @return string
+ */
+function tech5_page_url( $slug, $fallback = '#' ) {
+	$page = get_page_by_path( $slug );
+	if ( $page ) {
+		return get_permalink( $page );
+	}
+	return $fallback;
+}
+
+// Modular native block styles, patterns, private site gate, and Resource page seeders.
 require_once get_template_directory() . '/inc/private-site.php';
-require_once get_template_directory() . '/inc/scf-home.php';
-require_once get_template_directory() . '/inc/scf-pages.php';
+require_once get_template_directory() . '/inc/blocks.php';
 require_once get_template_directory() . '/inc/block-patterns.php';
-require_once get_template_directory() . '/inc/guide-page.php';

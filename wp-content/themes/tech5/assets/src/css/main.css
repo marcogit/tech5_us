@@ -272,11 +272,12 @@
 
   .overline {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 12px;
+    font-weight: 700;
+    font-size: 16px;
     line-height: 1.4;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
+    text-decoration: none !important;
   }
 
   .btn-text {
@@ -505,135 +506,1454 @@
   }
 
   /* ========================================================================
-     Native WordPress Gutenberg Block Styles & Modular Components
+     Native WordPress Gutenberg Block Styles
      ======================================================================== */
   .entry-content > * + * {
     margin-top: 1.25rem;
   }
 
-  .tech5-icon-text {
-    gap: 16px;
+  /* Glass Card (Figma 07 — Glass Cards / Use-Case Card 765:8839) */
+  .wp-block-group.is-style-tech5-glass-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start !important;
+    gap: 12px;
+    background-color: #ffffff;
+    border: 1px solid rgba(221, 231, 242, 0.5);
+    border-radius: var(--radius-3xl);
+    padding: 24px;
+    box-sizing: border-box;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
   }
 
-  .tech5-icon-text figure.wp-block-image,
-  .tech5-credential-card figure.wp-block-image {
+  .wp-block-group.is-style-tech5-glass-card > * {
+    flex: 0 0 auto;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .wp-block-column:has(> .is-style-tech5-glass-card),
+  .wp-block-column:has(> .wp-block-tech5-glass-card),
+  .wp-block-column:has(> .wp-block-tech5-glass-card-link) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wp-block-column > .wp-block-group.is-style-tech5-glass-card,
+  .wp-block-column > .wp-block-tech5-glass-card,
+  .wp-block-column > .wp-block-tech5-glass-card-link {
+    flex: 1 1 auto;
+    height: auto;
+  }
+
+  .wp-block-tech5-glass-card > .block-editor-inner-blocks {
+    width: 100%;
+  }
+
+  .wp-block-tech5-glass-card > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .wp-block-group.is-style-tech5-glass-card:hover {
+    border-color: var(--color-primary-50);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+
+  .tech5-glass-card figure.wp-block-image {
+    margin: 0 !important;
+    height: 65px !important;
+    flex: 0 0 auto;
+  }
+
+  .tech5-glass-card-icon img {
+    display: block;
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .tech5-glass-card-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
     margin: 0;
   }
 
-  .tech5-icon-box {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    padding: 10px;
-    border-radius: var(--radius-lg);
-    background-color: var(--color-primary-50);
+  .tech5-glass-card-text {
+    font-family: var(--font-utility);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0;
   }
 
-  .tech5-icon-box-sm {
-    display: inline-flex;
+  /* Tech5 Icon + Text Item (Figma 765:5480 — 48x48 #1b3a6a box + 24px icon + Montserrat 16/auto) */
+  .tech5-icon-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .wp-block-tech5-icon-text-item > .block-editor-inner-blocks {
+    width: 100%;
+  }
+
+  .wp-block-tech5-icon-text-item > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .tech5-icon-item figure.wp-block-image.tech5-icon-item-icon,
+  .wp-block-tech5-icon-text-item .wp-block[data-type="core/image"] {
+    margin: 0 !important;
+    width: 48px !important;
+    min-width: 48px;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px;
+    max-height: 48px;
+    flex: 0 0 48px;
+  }
+
+  .tech5-icon-item figure.wp-block-image.tech5-icon-item-icon {
+    padding: 12px;
+    border-radius: 4px;
+    background-color: #1b3a6a;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  .tech5-icon-item figure.wp-block-image.tech5-icon-item-icon img {
+    display: block;
+    width: 24px !important;
+    height: 24px !important;
+    max-width: 24px;
+    max-height: 24px;
+    object-fit: contain;
+  }
+
+  .tech5-icon-item-text,
+  .wp-block-tech5-icon-text-item .wp-block[data-type="core/paragraph"] {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0 !important;
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: none !important;
+  }
+
+  /* Tech5 Credential Card (Figma 765:5711 desktop/tablet row, 765:5504 mobile column) */
+  .tech5-credential-card {
+    background-color: #ffffff;
     border-radius: var(--radius-md);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
-  .wp-block-group.is-style-tech5-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    box-shadow: var(--shadow-xs);
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  .wp-block-tech5-credential-card > .block-editor-inner-blocks {
+    width: 100%;
   }
 
-  .wp-block-group.is-style-tech5-card:hover {
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-sm);
+  .wp-block-tech5-credential-card > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
   }
 
-  .wp-block-group.is-style-tech5-card-muted {
-    background-color: var(--color-surface-tertiary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 24px;
+  .tech5-credential-card figure.wp-block-image.tech5-credential-icon,
+  .wp-block-tech5-credential-card .wp-block[data-type="core/image"] {
+    margin: 0 !important;
+    width: 37px !important;
+    min-width: 37px;
+    max-width: 37px !important;
+    height: 36px !important;
+    flex: 0 0 37px;
   }
 
-  /* Corporate CTA Banner (Figma 765:5483: rounded 24px, #003148 -> #006767 gradient) */
-  .wp-block-group.is-style-tech5-cta-banner {
-    background: linear-gradient(0deg, #006767 0%, #003148 100%);
-    color: var(--color-text-inverse);
-    border-radius: var(--radius-3xl);
-    padding: 40px 28px;
+  .tech5-credential-card figure.wp-block-image.tech5-credential-icon img {
+    display: block;
+    width: 37px !important;
+    height: 36px !important;
+    object-fit: contain;
+  }
+
+  .tech5-credential-copy,
+  .wp-block-tech5-credential-card .wp-block[data-type="core/group"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 1 0%;
+    min-width: 0;
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  .tech5-credential-title {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #1b3a6a !important;
+    margin: 0 !important;
+  }
+
+  .tech5-credential-subtitle {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.6px;
+    margin: 0 !important;
   }
 
   @media (min-width: 768px) {
-    .wp-block-group.is-style-tech5-cta-banner {
-      padding: 56px 48px;
+    .tech5-credential-card {
+      flex-direction: row;
+      padding: 16px;
+    }
+
+    .wp-block-tech5-credential-card > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      flex-direction: row;
+    }
+
+    .tech5-credential-card figure.wp-block-image.tech5-credential-icon,
+    .wp-block-tech5-credential-card .wp-block[data-type="core/image"] {
+      width: 49px !important;
+      min-width: 49px;
+      max-width: 49px !important;
+      height: 48px !important;
+      flex: 0 0 49px;
+    }
+
+    .tech5-credential-card figure.wp-block-image.tech5-credential-icon img {
+      width: 49px !important;
+      height: 48px !important;
     }
   }
 
-  /* Native core/button Tech5 variants */
-  .wp-block-button.is-style-tech5-primary .wp-block-button__link {
-    background-color: var(--color-accent);
-    color: var(--color-text-inverse);
-    border-radius: var(--radius-md);
-    font-family: var(--font-button);
-    font-weight: 700;
-    font-size: 16px;
-    padding: 10px 24px;
-    transition: background-color var(--transition-fast);
-  }
-  .wp-block-button.is-style-tech5-primary .wp-block-button__link:hover {
-    background-color: var(--color-accent-dark);
+  /* Tech5 Numbered + Text Item (Figma 775:6431 — 48x48 #1b3a6a number box + Bold 16px title + Regular 16px text) */
+  .tech5-numbered-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
   }
 
-  .wp-block-button.is-style-tech5-secondary .wp-block-button__link {
-    background-color: var(--color-secondary-dark);
-    color: var(--color-text-inverse);
-    border-radius: var(--radius-md);
-    font-family: var(--font-button);
-    font-weight: 700;
-    font-size: 16px;
-    padding: 10px 24px;
-    transition: background-color var(--transition-fast);
-  }
-  .wp-block-button.is-style-tech5-secondary .wp-block-button__link:hover {
-    background-color: var(--color-primary);
+  .wp-block-tech5-numbered-text-item > .block-editor-inner-blocks {
+    width: 100%;
   }
 
-  .wp-block-button.is-style-tech5-outline-navy .wp-block-button__link {
+  .wp-block-tech5-numbered-text-item > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .tech5-numbered-box,
+  .wp-block-tech5-numbered-text-item p.tech5-numbered-box {
+    margin: 0 !important;
+    width: 48px !important;
+    min-width: 48px;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px;
+    max-height: 48px;
+    flex: 0 0 48px;
+    border-radius: 4px;
+    background-color: #1b3a6a;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .tech5-numbered-copy,
+  .wp-block-tech5-numbered-text-item .wp-block[data-type="core/group"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: none !important;
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  .tech5-numbered-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0 !important;
+  }
+
+  .tech5-numbered-text {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0 !important;
+  }
+
+  /* Tech5 Glass Card + Link (Figma 775:6460 — 18px Bold title + 16px Regular text + 16px Bold accent link) */
+  .wp-block-tech5-glass-card-link > .block-editor-inner-blocks {
+    width: 100%;
+  }
+
+  .wp-block-tech5-glass-card-link > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .tech5-glass-link-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0 !important;
+  }
+
+  .tech5-glass-link-text {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0 !important;
+  }
+
+  .tech5-glass-link-action {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 !important;
+  }
+
+  .tech5-glass-link-action a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .tech5-glass-link-action a:hover {
+    text-decoration: underline;
+  }
+
+  /* Tech5 Timeline & Timeline Item (Figma 766:5822, 766:5823, 774:5985, 774:6706) */
+  .is-layout-constrained > .wp-block-tech5-timeline:not(.alignfull),
+  .editor-styles-wrapper .wp-block-tech5-timeline:not(.alignfull) {
+    max-width: var(--wp--style--global--wide-size, 1120px) !important;
+    width: 100% !important;
+  }
+
+  .tech5-timeline,
+  .wp-block-tech5-timeline > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 100%;
+  }
+
+  .editor-styles-wrapper .wp-block-tech5-timeline.tech5-timeline {
+    display: block !important;
+  }
+
+  .wp-block-tech5-timeline > .block-editor-inner-blocks {
+    width: 100%;
+  }
+
+  .tech5-timeline-item,
+  .wp-block-tech5-timeline-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    background-color: #ffffff;
+    border: 1px solid rgba(221, 231, 242, 0.5);
+    border-radius: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+
+  .wp-block-tech5-timeline-item > .block-editor-inner-blocks {
+    width: 100%;
+  }
+
+  .wp-block-tech5-timeline-item > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .tech5-timeline-item figure.wp-block-image.tech5-timeline-icon,
+  .wp-block-tech5-timeline-item .wp-block[data-type="core/image"] {
+    margin: 0 !important;
+    width: 56px !important;
+    min-width: 56px;
+    max-width: 56px !important;
+    height: 56px !important;
+    min-height: 56px;
+    max-height: 56px;
+    flex: 0 0 56px;
+  }
+
+  .tech5-timeline-item figure.wp-block-image.tech5-timeline-icon {
+    padding: 13.6px;
+    border-radius: 3.2px;
+    background-color: #1b3a6a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .tech5-timeline-item figure.wp-block-image.tech5-timeline-icon img {
+    display: block;
+    width: 28.8px !important;
+    height: 28.8px !important;
+    object-fit: contain;
+  }
+
+  .tech5-timeline-item.is-no-pretitle .tech5-timeline-pretitle,
+  .tech5-timeline-item.is-no-pretitle .wp-block[data-type="core/paragraph"]:has(.tech5-timeline-pretitle) {
+    display: none;
+  }
+
+  .tech5-timeline-pretitle {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.55;
+    margin: 0 !important;
+  }
+
+  .tech5-timeline-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.55;
+    margin: 0 !important;
+  }
+
+  .tech5-timeline-text {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    margin: 0 !important;
+  }
+
+  @media (min-width: 640px) {
+    .tech5-timeline,
+    .wp-block-tech5-timeline > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 40px;
+      row-gap: 48px;
+    }
+
+    .tech5-timeline-item {
+      background-color: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      gap: 0;
+    }
+
+    .wp-block-tech5-timeline-item > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      gap: 0;
+    }
+
+    .tech5-timeline-item figure.wp-block-image.tech5-timeline-icon,
+    .wp-block-tech5-timeline-item .wp-block[data-type="core/image"] {
+      width: 70px !important;
+      min-width: 70px;
+      max-width: 70px !important;
+      height: 70px !important;
+      min-height: 70px;
+      max-height: 70px;
+      flex: 0 0 70px;
+      margin-bottom: 16px !important;
+    }
+
+    .tech5-timeline-item figure.wp-block-image.tech5-timeline-icon {
+      padding: 17px;
+      border-radius: 4px;
+    }
+
+    .tech5-timeline-item figure.wp-block-image.tech5-timeline-icon img {
+      width: 36px !important;
+      height: 36px !important;
+    }
+
+    .tech5-timeline-pretitle {
+      line-height: 1.5;
+    }
+
+    .tech5-timeline-title {
+      font-size: 18px;
+      line-height: normal;
+      margin-bottom: 16px !important;
+    }
+
+    .tech5-timeline-text {
+      line-height: normal;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tech5-timeline.is-cols-3,
+    .wp-block-tech5-timeline.is-cols-3 > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      --tl-col-gap: 48px;
+      --tl-row-gap: 64px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--tl-col-gap);
+      row-gap: var(--tl-row-gap);
+    }
+
+    .tech5-timeline.is-cols-4,
+    .wp-block-tech5-timeline.is-cols-4 > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      --tl-col-gap: 40px;
+      --tl-row-gap: 64px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--tl-col-gap);
+      row-gap: var(--tl-row-gap);
+    }
+
+    /* Horizontal dashed connector with 8px end dots between items on the same row */
+    .tech5-timeline.is-cols-3 .tech5-timeline-item:not(:nth-child(3n)):not(:last-child):not(:has(+ .block-list-appender))::after,
+    .tech5-timeline.is-cols-4 .tech5-timeline-item:not(:nth-child(4n)):not(:last-child):not(:has(+ .block-list-appender))::after {
+      content: "";
+      position: absolute;
+      top: 31px;
+      left: 84px;
+      right: calc(-1 * var(--tl-col-gap, 48px) + 14px);
+      height: 8px;
+      background-image:
+        radial-gradient(circle at 4px 4px, #006767 3.5px, transparent 4px),
+        radial-gradient(circle at calc(100% - 4px) 4px, #006767 3.5px, transparent 4px),
+        repeating-linear-gradient(to right, #006767 0 4px, transparent 4px 8px);
+      background-size: 100% 8px, 100% 8px, calc(100% - 16px) 1.5px;
+      background-position: 0 0, 0 0, 8px 3.25px;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    /* Row-jump connector: identical 1.5px 4px/8px dash + 8px start/end circles */
+    .tech5-timeline.is-cols-3 .tech5-timeline-item:nth-child(3n):not(:last-child):not(:has(+ .block-list-appender))::before,
+    .tech5-timeline.is-cols-4 .tech5-timeline-item:nth-child(4n):not(:last-child):not(:has(+ .block-list-appender))::before {
+      content: "";
+      position: absolute;
+      top: 31px;
+      left: 84px;
+      right: -20px;
+      bottom: calc(-0.5 * var(--tl-row-gap, 64px));
+      background-image:
+        radial-gradient(circle at 4px 4px, #006767 3.5px, transparent 4px),
+        repeating-linear-gradient(to right, #006767 0 4px, transparent 4px 8px),
+        repeating-linear-gradient(to bottom, #006767 0 4px, transparent 4px 8px);
+      background-size: 100% 8px, calc(100% - 8px) 1.5px, 1.5px calc(100% - 4px);
+      background-position: 0 0, 8px 3.25px, 100% 4px;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    .tech5-timeline.is-cols-3 .tech5-timeline-item:nth-child(3n):not(:last-child):not(:has(+ .block-list-appender))::after {
+      content: "";
+      position: absolute;
+      left: calc(-200% - 2 * var(--tl-col-gap, 48px) + 31px);
+      right: -20px;
+      bottom: calc(-1 * var(--tl-row-gap, 64px) + 10px);
+      height: calc(0.5 * var(--tl-row-gap, 64px) - 10px);
+      background-image:
+        repeating-linear-gradient(to right, #006767 0 4px, transparent 4px 8px),
+        repeating-linear-gradient(to bottom, #006767 0 4px, transparent 4px 8px),
+        radial-gradient(circle at 4px calc(100% - 4px), #006767 3.5px, transparent 4px);
+      background-size: calc(100% - 4px) 1.5px, 1.5px calc(100% - 8px), 8px 100%;
+      background-position: 4px 0, 3.25px 0, 0 0;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    .tech5-timeline.is-cols-4 .tech5-timeline-item:nth-child(4n):not(:last-child):not(:has(+ .block-list-appender))::after {
+      content: "";
+      position: absolute;
+      left: calc(-300% - 3 * var(--tl-col-gap, 40px) + 31px);
+      right: -20px;
+      bottom: calc(-1 * var(--tl-row-gap, 64px) + 10px);
+      height: calc(0.5 * var(--tl-row-gap, 64px) - 10px);
+      background-image:
+        repeating-linear-gradient(to right, #006767 0 4px, transparent 4px 8px),
+        repeating-linear-gradient(to bottom, #006767 0 4px, transparent 4px 8px),
+        radial-gradient(circle at 4px calc(100% - 4px), #006767 3.5px, transparent 4px);
+      background-size: calc(100% - 4px) 1.5px, 1.5px calc(100% - 8px), 8px 100%;
+      background-position: 4px 0, 3.25px 0, 0 0;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+  }
+
+  /* Tech5 Media & Text (native core/media-text refined to Figma 765:11752 & 765:11878) */
+  .wp-block-media-text.is-style-tech5-media-text {
+    gap: 24px;
+    align-items: center;
+  }
+
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__media {
+    border-radius: 16px;
+  }
+
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__content {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__content h1,
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__content h2,
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__content h3 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__content p {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__content .wp-block-buttons {
+    margin: 0;
+  }
+
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__content .wp-block-button__link {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    border-radius: 8px;
+    min-height: 40px;
+    padding: 8px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (min-width: 768px) {
+    .wp-block-media-text.is-style-tech5-media-text {
+      gap: 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wp-block-media-text.is-style-tech5-media-text {
+      gap: 48px;
+    }
+  }
+
+  /* Tech5 Showcase Card (Figma 765:5482 — centered white card with optional text, button, and image) */
+  .tech5-showcase-card {
+    background-color: #ffffff;
+    border-radius: var(--radius-xl);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  .wp-block-tech5-showcase-card > .block-editor-inner-blocks {
+    width: 100%;
+    height: 100%;
+  }
+
+  .wp-block-tech5-showcase-card > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tech5-showcase-card.is-no-text .tech5-showcase-text,
+  .tech5-showcase-card.is-no-text .wp-block[data-type="core/paragraph"]:has(.tech5-showcase-text),
+  .tech5-showcase-card.is-no-button .tech5-showcase-buttons,
+  .tech5-showcase-card.is-no-button .wp-block-buttons,
+  .tech5-showcase-card.is-no-button .wp-block[data-type="core/buttons"],
+  .tech5-showcase-card.is-no-image .tech5-showcase-image,
+  .tech5-showcase-card.is-no-image .wp-block[data-type="core/image"] {
+    display: none !important;
+  }
+
+  .tech5-showcase-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 420px;
+    margin: 0 !important;
+  }
+
+  .tech5-showcase-text {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    max-width: 400px;
+    margin: 0 !important;
+  }
+
+  .tech5-showcase-buttons {
+    margin: 0 !important;
+  }
+
+  .tech5-showcase-button .wp-block-button__link {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    border-radius: 8px;
+    min-height: 40px;
+    min-width: 180px;
+    padding: 8px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tech5-showcase-card figure.wp-block-image.tech5-showcase-image,
+  .wp-block-tech5-showcase-card .wp-block[data-type="core/image"] {
+    margin: auto 0 0 0 !important;
+    width: 100%;
+    max-width: 490px;
+  }
+
+  .tech5-showcase-card figure.wp-block-image.tech5-showcase-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 365px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .tech5-showcase-card {
+      padding: 48px 32px 32px;
+    }
+  }
+
+  /* Tech5 CTA (custom block tech5/cta — Figma 765:8246 desktop, 765:8642 tablet, 765:9060 mobile) */
+  .is-layout-constrained > .wp-block-tech5-cta:not(.alignfull),
+  .editor-styles-wrapper .wp-block-tech5-cta:not(.alignfull) {
+    max-width: var(--wp--style--global--wide-size, 1120px) !important;
+    width: 100% !important;
+  }
+
+  .tech5-cta {
+    border-radius: var(--radius-3xl);
+    background-color: #1b3a6a;
+    background-image: linear-gradient(180deg, rgb(1, 41, 60) 0%, #1b3a6a 100%);
+    padding: 32px 24px;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .editor-styles-wrapper .wp-block-tech5-cta.tech5-cta {
+    display: block !important;
+  }
+
+  .wp-block-tech5-cta > .block-editor-inner-blocks {
+    width: 100%;
+  }
+
+  .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .tech5-cta-title,
+  .wp-block-tech5-cta .wp-block[data-type="core/heading"] {
+    order: 1;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .tech5-cta-title mark,
+  mark.has-inline-color {
+    background-color: transparent !important;
+  }
+
+  .tech5-cta-text,
+  .wp-block-tech5-cta .wp-block[data-type="core/paragraph"] {
+    order: 2;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #ffffff;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .tech5-cta figure.wp-block-image.tech5-cta-image,
+  .wp-block-tech5-cta .wp-block[data-type="core/image"] {
+    order: 3;
+    margin: 8px auto !important;
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .tech5-cta figure.wp-block-image.tech5-cta-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 240px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  .tech5-cta-buttons,
+  .wp-block-tech5-cta .wp-block[data-type="core/buttons"] {
+    order: 4;
+    width: 100%;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .tech5-cta-buttons .wp-block-button {
+    width: 100%;
+  }
+
+  .tech5-cta-button .wp-block-button__link {
+    width: 100%;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    border-radius: 8px;
+    min-height: 48px;
+    padding: 10px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 768px) {
+    .tech5-cta {
+      background-image: linear-gradient(93.45deg, rgb(1, 41, 60) 51.77%, #1b3a6a 102.78%);
+      padding: 36px 32px;
+      min-height: 358px;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 32px;
+      row-gap: 16px;
+      align-content: start;
+      align-items: start;
+    }
+
+    .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 32px;
+      row-gap: 16px;
+      align-content: start;
+      align-items: start;
+    }
+
+    .tech5-cta-title,
+    .wp-block-tech5-cta .wp-block[data-type="core/heading"] {
+      grid-column: 1;
+      grid-row: 1;
+      order: 0;
+      align-self: start;
+    }
+
+    .tech5-cta-text,
+    .wp-block-tech5-cta .wp-block[data-type="core/paragraph"] {
+      grid-column: 1;
+      grid-row: 2;
+      order: 0;
+      max-width: 430px !important;
+      align-self: start;
+    }
+
+    .tech5-cta-buttons,
+    .wp-block-tech5-cta .wp-block[data-type="core/buttons"] {
+      grid-column: 1;
+      grid-row: 3;
+      order: 0;
+      width: auto;
+      align-self: start;
+      margin-top: 8px !important;
+    }
+
+    .tech5-cta-buttons .wp-block-button,
+    .tech5-cta-button .wp-block-button__link {
+      width: auto;
+    }
+
+    .tech5-cta figure.wp-block-image.tech5-cta-image,
+    .wp-block-tech5-cta .wp-block[data-type="core/image"] {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      order: 0;
+      margin: 0 0 0 auto !important;
+      max-width: 100%;
+      justify-self: end;
+      align-self: center;
+    }
+
+    .tech5-cta figure.wp-block-image.tech5-cta-image img {
+      max-height: 310px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tech5-cta {
+      min-height: 366px;
+      padding: 48px 59px;
+      grid-template-columns: minmax(0, 490px) minmax(0, 1fr);
+      column-gap: 48px;
+      row-gap: 16px;
+    }
+
+    .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      grid-template-columns: minmax(0, 490px) minmax(0, 1fr);
+      column-gap: 48px;
+      row-gap: 16px;
+    }
+
+    .tech5-cta-button .wp-block-button__link {
+      min-height: 40px;
+    }
+
+    .tech5-cta figure.wp-block-image.tech5-cta-image img {
+      max-height: 340px;
+    }
+  }
+
+  /* Tech5 Hero Cover (native core/cover refined to Figma 765:7954 without header, centered content) */
+  .wp-block-cover.is-style-tech5-hero-cover {
+    min-height: clamp(500px, 68vh, 712px);
+    padding: 64px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-cover > .wp-block-cover__background {
+    background: linear-gradient(180deg, rgba(2, 15, 21, 0.65) 0%, rgba(2, 15, 21, 0.82) 100%) !important;
+    opacity: 1 !important;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-cover > .wp-block-cover__inner-container {
+    width: 100%;
+    max-width: 680px !important;
+    margin: 0 auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-cover h1,
+  .wp-block-cover.is-style-tech5-hero-cover h2 {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff !important;
+    text-align: center;
+    margin: 0;
+    max-width: 560px;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-cover p {
+    font-family: var(--font-display);
+    font-size: clamp(17px, 1.8vw, 20px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: #ffffff !important;
+    text-align: center;
+    margin: 0;
+    max-width: 600px;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-cover .wp-block-buttons {
+    margin: 0;
+    justify-content: center;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-cover .wp-block-button__link {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    background-color: var(--color-accent-500);
+    color: #ffffff;
+    border-radius: 8px;
+    min-height: 40px;
+    padding: 8px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (min-width: 768px) {
+    .wp-block-cover.is-style-tech5-hero-cover {
+      padding: 80px 40px;
+    }
+  }
+
+  /* Fixed overlaid site header (transparent at top, subtle dark glass on scroll) */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
     background-color: transparent;
-    color: var(--color-secondary-dark);
-    border: 1px solid var(--color-secondary-dark);
-    border-radius: var(--radius-md);
-    font-family: var(--font-button);
-    font-weight: 700;
-    font-size: 16px;
-    padding: 10px 24px;
-    transition: background-color var(--transition-fast);
-  }
-  .wp-block-button.is-style-tech5-outline-navy .wp-block-button__link:hover {
-    background-color: var(--color-surface-tertiary);
+    transition: background-color 0.2s ease, -webkit-backdrop-filter 0.2s ease, backdrop-filter 0.2s ease;
   }
 
-  .wp-block-button.is-style-tech5-white .wp-block-button__link {
-    background-color: var(--color-surface);
-    color: var(--color-secondary-dark);
-    border-radius: var(--radius-md);
-    font-family: var(--font-button);
-    font-weight: 700;
-    font-size: 16px;
-    padding: 10px 24px;
-    transition: background-color var(--transition-fast);
+  .site-header.is-scrolled {
+    background-color: rgba(15, 23, 42, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
-  .wp-block-button.is-style-tech5-white .wp-block-button__link:hover {
-    background-color: var(--color-surface-tertiary);
+
+  .tech5-header-inner {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    min-height: 80px;
+    transition: padding 0.2s ease, min-height 0.2s ease;
+  }
+
+  .site-header.is-scrolled .tech5-header-inner {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    min-height: 60px;
+  }
+
+  @media (min-width: 1280px) {
+    .tech5-header-inner {
+      padding-top: 38px;
+      padding-bottom: 38px;
+      min-height: 120px;
+    }
+
+    .site-header.is-scrolled .tech5-header-inner {
+      padding-top: 14px;
+      padding-bottom: 14px;
+      min-height: 68px;
+    }
+  }
+
+  body.admin-bar .site-header {
+    top: 46px;
+  }
+
+  @media (min-width: 783px) {
+    body.admin-bar .site-header {
+      top: 32px;
+    }
+  }
+
+  /* Tech5 Default Page Hero (Figma 724:4066 — Featured Image + Dark Gradient + Native Page Title) */
+  .tech5-page-hero {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+    padding-top: 80px;
+    background-color: #020f15;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .tech5-page-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .tech5-page-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(-47.87deg, rgba(0, 0, 0, 0) 34.81%, rgb(2, 15, 21) 81.61%);
+    opacity: 0.85;
+    z-index: 2;
+  }
+
+  .tech5-page-hero__inner {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .tech5-page-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff !important;
+    margin: 0;
+    max-width: 644px;
+  }
+
+  @media (min-width: 1280px) {
+    .tech5-page-hero {
+      min-height: 453px;
+      padding-top: 120px;
+    }
+  }
+
+  /* Full-bleed breakout for alignfull blocks inside .tech5-container */
+  html,
+  body,
+  .site-main {
+    overflow-x: clip;
+  }
+
+  .entry-content > .alignfull,
+  .wp-block-group > .alignfull,
+  .wp-block-cover.alignfull.is-style-tech5-hero-banner {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+  }
+
+  /* Generous vertical rhythm between top-level page sections (doubled breathing room) */
+  .entry-content > * + *:not(.tech5-hero-credentials) {
+    margin-top: 48px !important;
+  }
+
+  @media (min-width: 1024px) {
+    .entry-content > * + *:not(.tech5-hero-credentials) {
+      margin-top: 80px !important;
+    }
+  }
+
+  /* Tech5 Hero Banner Cover (Pattern: Hero Banner — 100vw full-bleed left-aligned hero + floating credentials) */
+  .wp-block-cover.is-style-tech5-hero-banner {
+    min-height: 600px !important;
+    padding: 140px 0 100px !important;
+    background-color: #020f15;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner > .wp-block-cover__background {
+    background: linear-gradient(-62.78deg, rgba(0, 0, 0, 0) 34.81%, rgb(2, 15, 21) 81.61%) !important;
+    opacity: 0.88 !important;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner > .wp-block-cover__inner-container {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin-inline: auto !important;
+    padding-inline: 24px !important;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 20px;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner > .wp-block-cover__inner-container > * {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    text-align: left;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner .tech5-hero-banner__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner h1,
+  .wp-block-cover.is-style-tech5-hero-banner h2,
+  .wp-block-cover.is-style-tech5-hero-banner h3,
+  .wp-block-cover.is-style-tech5-hero-banner p,
+  .wp-block-cover.is-style-tech5-hero-banner .wp-block-buttons {
+    width: 100%;
+    margin: 0 !important;
+    text-align: left;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner h1,
+  .wp-block-cover.is-style-tech5-hero-banner h2 {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff !important;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner h3 {
+    font-family: var(--font-display);
+    font-size: clamp(17px, 1.8vw, 20px);
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffffff !important;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner p {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92) !important;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner .wp-block-buttons {
+    margin-top: 8px !important;
+    justify-content: flex-start;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner .wp-block-button__link {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    background-color: var(--color-accent-500);
+    color: #ffffff;
+    border-radius: 8px;
+    min-height: 40px;
+    padding: 8px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-banner + .tech5-hero-credentials {
+    margin-top: -40px;
+  }
+
+  @media (min-width: 768px) {
+    .wp-block-cover.is-style-tech5-hero-banner {
+      padding: 170px 0 130px !important;
+    }
+
+    .wp-block-cover.is-style-tech5-hero-banner > .wp-block-cover__inner-container {
+      padding-inline: 32px !important;
+    }
+
+    .wp-block-cover.is-style-tech5-hero-banner > .wp-block-cover__inner-container > * {
+      max-width: min(58%, 620px) !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wp-block-cover.is-style-tech5-hero-banner {
+      min-height: 780px !important;
+      padding: 200px 0 180px !important;
+    }
+
+    .wp-block-cover.is-style-tech5-hero-banner > .wp-block-cover__inner-container > * {
+      max-width: min(55%, 620px) !important;
+    }
+
+    .wp-block-cover.is-style-tech5-hero-banner + .tech5-hero-credentials {
+      margin-top: -79px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .wp-block-cover.is-style-tech5-hero-banner {
+      min-height: 832px !important;
+      padding: 220px 0 190px !important;
+    }
+
+    .wp-block-cover.is-style-tech5-hero-banner > .wp-block-cover__inner-container {
+      padding-inline: 48px !important;
+    }
+  }
+
+  /* Tech5 Hero Credentials Bar (Figma 765:8256 — Floating 4-col Credential Card Bar) */
+  .is-layout-constrained > .wp-block-tech5-hero-credentials:not(.alignfull),
+  .editor-styles-wrapper .wp-block-tech5-hero-credentials:not(.alignfull) {
+    max-width: 1178px !important;
+    width: 100% !important;
+  }
+
+  .tech5-hero-credentials {
+    position: relative;
+    z-index: 10;
+    background-color: #ffffff;
+    border-radius: var(--radius-3xl);
+    box-shadow: 0 4px 40px 0 rgba(0, 0, 0, 0.08);
+    padding: 16px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wp-block-cover.is-style-tech5-hero-cover + .tech5-hero-credentials {
+    margin-top: -40px;
+  }
+
+  .editor-styles-wrapper .wp-block-tech5-hero-credentials.tech5-hero-credentials {
+    display: block !important;
+  }
+
+  .wp-block-tech5-hero-credentials > .block-editor-inner-blocks {
+    width: 100%;
+  }
+
+  .wp-block-tech5-hero-credentials > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .tech5-hero-credentials .tech5-credential-card,
+  .tech5-hero-credentials .wp-block-tech5-credential-card {
+    background-color: transparent;
+    border-radius: 0;
+    padding: 8px 16px;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  @media (min-width: 640px) {
+    .tech5-hero-credentials,
+    .wp-block-tech5-hero-credentials > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tech5-hero-credentials {
+      padding: 20px 16px;
+    }
+
+    .wp-block-cover.is-style-tech5-hero-cover + .tech5-hero-credentials {
+      margin-top: -79px;
+    }
+
+    .tech5-hero-credentials,
+    .wp-block-tech5-hero-credentials > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .tech5-hero-credentials .tech5-credential-card:not(:last-child):not(:has(+ .block-list-appender)) {
+      border-right: 1px solid var(--color-neutral-300, #dde7f2);
+    }
+  }
+
+  /* Tech5 Scroll Animations: Parallax + Gentle Staggered Fade-Up Reveal */
+  .wp-block-cover.is-style-tech5-hero-banner > img.wp-block-cover__image-background,
+  .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__media {
+    will-change: transform;
+  }
+
+  .tech5-anim-ready .tech5-reveal {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tech5-anim-ready .tech5-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 

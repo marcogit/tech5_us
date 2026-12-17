@@ -1,10 +1,10 @@
 <?php
 /**
- * Modular Native WordPress Block Styles & Block Patterns for Tech5 US.
+ * Native WordPress Block Styles & Block Patterns for Tech5 US.
  *
- * Arquitectura en 2 niveles (100% nativa de WordPress, sin campos personalizados):
- * 1. Componentes reutilizables (categoría `tech5-components`): Icono + Texto, Credencial, Cabecera de Sección.
- * 2. Secciones modulares (categoría `tech5-sections`): compuestas por los componentes anteriores.
+ * Protocol:
+ * - All reusable blocks are registered under the `Tech5` pattern category (`tech5`).
+ * - Typography and styling follow Figma specs directly without custom fields.
  *
  * @package Tech5
  */
@@ -17,65 +17,44 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Register Tech5 block styles on core blocks.
  */
 function tech5_register_block_styles() {
-	// Core Button variants (Montserrat Bold 16px, radius 8px).
 	register_block_style(
-		'core/button',
+		'core/group',
 		array(
-			'name'  => 'tech5-primary',
-			'label' => __( 'Tech5 Primary (Orange)', 'tech5' ),
-		)
-	);
-	register_block_style(
-		'core/button',
-		array(
-			'name'  => 'tech5-secondary',
-			'label' => __( 'Tech5 Secondary (Navy)', 'tech5' ),
-		)
-	);
-	register_block_style(
-		'core/button',
-		array(
-			'name'  => 'tech5-outline-navy',
-			'label' => __( 'Tech5 Outline Navy', 'tech5' ),
-		)
-	);
-	register_block_style(
-		'core/button',
-		array(
-			'name'  => 'tech5-white',
-			'label' => __( 'Tech5 White Solid', 'tech5' ),
+			'name'  => 'tech5-glass-card',
+			'label' => __( 'Tech5 Glass Card', 'tech5' ),
 		)
 	);
 
-	// Core Group card & section surface styles.
 	register_block_style(
-		'core/group',
+		'core/media-text',
 		array(
-			'name'  => 'tech5-card',
-			'label' => __( 'Tech5 Card (White)', 'tech5' ),
+			'name'  => 'tech5-media-text',
+			'label' => __( 'Tech5 Media & Text', 'tech5' ),
 		)
 	);
+
 	register_block_style(
-		'core/group',
+		'core/cover',
 		array(
-			'name'  => 'tech5-card-muted',
-			'label' => __( 'Tech5 Card (Soft Gray)', 'tech5' ),
+			'name'  => 'tech5-hero-cover',
+			'label' => __( 'Tech5 Hero Cover', 'tech5' ),
 		)
 	);
+
 	register_block_style(
-		'core/group',
+		'core/cover',
 		array(
-			'name'  => 'tech5-cta-banner',
-			'label' => __( 'Tech5 CTA Banner (Gradient)', 'tech5' ),
+			'name'  => 'tech5-hero-banner',
+			'label' => __( 'Tech5 Hero Banner', 'tech5' ),
 		)
 	);
 }
 add_action( 'init', 'tech5_register_block_styles' );
 
 /**
- * Helper to return an icon URL from Phase A local assets.
+ * Helper to return an icon URL from local theme assets.
  *
- * @param string $relative_path Path inside assets/icons/ (e.g. 'ui/shield-check.svg').
+ * @param string $relative_path Path inside assets/icons/ (e.g. 'domain/digital-lineup.svg').
  * @return string
  */
 function tech5_get_icon_url( $relative_path ) {
@@ -83,37 +62,34 @@ function tech5_get_icon_url( $relative_path ) {
 }
 
 /**
- * Helper: Reusable Icon + Text native block markup (used inside component pattern & sections).
+ * Helper: Reusable Glass Card native block markup (Figma 07 — Glass Cards / 765:8839).
  *
- * @param string $icon_path   Relative path inside assets/icons/.
- * @param string $title       Card/item heading.
- * @param string $description Card/item description.
- * @param string $card_style  Block style class (e.g. 'is-style-tech5-card' or '').
+ * Typography (Figma):
+ * - Title: Text - 16/auto (B) -> Montserrat Bold (700), 16px, line-height: normal
+ * - Text:  Button/Small - 14/150 (B) -> Montserrat Bold (700), 14px, line-height: 1.5
+ *
+ * @param string $icon_path   Relative path inside assets/icons/ (e.g. 'domain/digital-lineup.svg').
+ * @param string $title       Card heading.
+ * @param string $description Card body text.
  * @return string Gutenberg block markup.
  */
-function tech5_markup_icon_text( $icon_path, $title, $description, $card_style = 'is-style-tech5-card' ) {
-	$icon_url   = tech5_get_icon_url( $icon_path );
-	$class_attr = trim( 'tech5-icon-text ' . $card_style );
+function tech5_markup_glass_card( $icon_path, $title, $description ) {
+	$icon_url = tech5_get_icon_url( $icon_path );
 
 	return sprintf(
-		'<!-- wp:group {"className":"%1$s","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group %1$s">
-	<!-- wp:image {"width":"40px","height":"40px","scale":"contain","sizeSlug":"full","className":"tech5-icon-box shrink-0"} -->
-	<figure class="wp-block-image size-full is-resized tech5-icon-box shrink-0"><img src="%2$s" alt="" style="object-fit:contain;width:40px;height:40px"/></figure>
+		'<!-- wp:group {"className":"tech5-glass-card is-style-tech5-glass-card","style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
+<div class="wp-block-group tech5-glass-card is-style-tech5-glass-card">
+	<!-- wp:image {"height":"65px","scale":"contain","sizeSlug":"full","className":"tech5-glass-card-icon"} -->
+	<figure class="wp-block-image size-full is-resized tech5-glass-card-icon"><img src="%1$s" alt="" style="object-fit:contain;height:65px;width:auto"/></figure>
 	<!-- /wp:image -->
-	<!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"constrained"}} -->
-	<div class="wp-block-group">
-		<!-- wp:heading {"level":4,"style":{"typography":{"fontSize":"18px","fontWeight":"700"}},"textColor":"secondary-dark"} -->
-		<h4 class="wp-block-heading has-secondary-dark-color has-text-color" style="font-size:18px;font-weight:700">%3$s</h4>
-		<!-- /wp:heading -->
-		<!-- wp:paragraph {"style":{"typography":{"fontSize":"16px"}},"textColor":"text-secondary"} -->
-		<p class="has-text-secondary-color has-text-color" style="font-size:16px">%4$s</p>
-		<!-- /wp:paragraph -->
-	</div>
-	<!-- /wp:group -->
+	<!-- wp:heading {"level":4,"className":"tech5-glass-card-title","fontFamily":"display","style":{"typography":{"fontSize":"16px","fontWeight":"700","lineHeight":"normal"}},"textColor":"secondary"} -->
+	<h4 class="wp-block-heading tech5-glass-card-title has-secondary-color has-text-color has-display-font-family" style="font-size:16px;font-weight:700;line-height:normal">%2$s</h4>
+	<!-- /wp:heading -->
+	<!-- wp:paragraph {"className":"tech5-glass-card-text","fontFamily":"utility","style":{"typography":{"fontSize":"14px","fontWeight":"400","lineHeight":"1.5"}},"textColor":"text-secondary"} -->
+	<p class="tech5-glass-card-text has-text-secondary-color has-text-color has-utility-font-family" style="font-size:14px;font-weight:400;line-height:1.5">%3$s</p>
+	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->',
-		esc_attr( $class_attr ),
 		$icon_url,
 		esc_html( $title ),
 		esc_html( $description )
@@ -121,287 +97,95 @@ function tech5_markup_icon_text( $icon_path, $title, $description, $card_style =
 }
 
 /**
- * Helper: Reusable Credential Badge block markup (Platform Credentials 4-up).
- *
- * @param string $icon_path Relative path inside assets/icons/.
- * @param string $title     Badge title.
- * @param string $subtitle  Short supporting copy.
- * @return string
- */
-function tech5_markup_credential_badge( $icon_path, $title, $subtitle ) {
-	$icon_url = tech5_get_icon_url( $icon_path );
-
-	return sprintf(
-		'<!-- wp:group {"className":"tech5-credential-card is-style-tech5-card-muted","style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
-<div class="wp-block-group tech5-credential-card is-style-tech5-card-muted">
-	<!-- wp:image {"width":"32px","height":"32px","scale":"contain","sizeSlug":"full","className":"tech5-icon-box-sm"} -->
-	<figure class="wp-block-image size-full is-resized tech5-icon-box-sm"><img src="%1$s" alt="" style="object-fit:contain;width:32px;height:32px"/></figure>
-	<!-- /wp:image -->
-	<!-- wp:heading {"level":4,"style":{"typography":{"fontSize":"18px","fontWeight":"700"}},"textColor":"secondary-dark"} -->
-	<h4 class="wp-block-heading has-secondary-dark-color has-text-color" style="font-size:18px;font-weight:700">%2$s</h4>
-	<!-- /wp:heading -->
-	<!-- wp:paragraph {"style":{"typography":{"fontSize":"14px"}},"textColor":"text-secondary"} -->
-	<p class="has-text-secondary-color has-text-color" style="font-size:14px">%3$s</p>
-	<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->',
-		$icon_url,
-		esc_html( $title ),
-		esc_html( $subtitle )
-	);
-}
-
-/**
- * Helper: Reusable Section Header block markup.
- *
- * @param string $overline Overline eyebrow text.
- * @param string $heading  Main H2 heading.
- * @param string $lead     Supporting paragraph.
- * @return string
- */
-function tech5_markup_section_header( $overline, $heading, $lead ) {
-	return sprintf(
-		'<!-- wp:group {"className":"tech5-section-header","style":{"spacing":{"blockGap":"12px","margin":{"bottom":"32px"}}},"layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
-<div class="wp-block-group tech5-section-header" style="margin-bottom:32px">
-	<!-- wp:paragraph {"className":"overline","textColor":"accent"} -->
-	<p class="overline has-accent-color has-text-color">%1$s</p>
-	<!-- /wp:paragraph -->
-	<!-- wp:heading {"level":2,"style":{"typography":{"fontSize":"40px","fontWeight":"700","lineHeight":"1.2"}},"textColor":"secondary-dark"} -->
-	<h2 class="wp-block-heading has-secondary-dark-color has-text-color" style="font-size:40px;font-weight:700;line-height:1.2">%2$s</h2>
-	<!-- /wp:heading -->
-	<!-- wp:paragraph {"style":{"typography":{"fontSize":"18px","lineHeight":"1.6"}},"textColor":"text-secondary"} -->
-	<p class="has-text-secondary-color has-text-color" style="font-size:18px;line-height:1.6">%3$s</p>
-	<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->',
-		esc_html( $overline ),
-		esc_html( $heading ),
-		esc_html( $lead )
-	);
-}
-
-/**
- * Register Tech5 pattern categories and modular patterns.
+ * Register the `Tech5` pattern category and the Glass Card block pattern.
  */
 function tech5_register_block_patterns() {
 	register_block_pattern_category(
-		'tech5-components',
-		array( 'label' => __( 'Tech5 · Componentes Reutilizables', 'tech5' ) )
+		'tech5',
+		array( 'label' => __( 'Tech5', 'tech5' ) )
 	);
-
-	register_block_pattern_category(
-		'tech5-sections',
-		array( 'label' => __( 'Tech5 · Secciones Modulares', 'tech5' ) )
-	);
-
-	// =========================================================================
-	// NIVEL 1: COMPONENTES REUTILIZABLES (Átomos / Moléculas)
-	// =========================================================================
 
 	register_block_pattern(
-		'tech5/component-icon-text',
+		'tech5/glass-card',
 		array(
-			'title'       => __( 'Componente: Icono + Texto', 'tech5' ),
-			'description' => __( 'Bloque modular reutilizable de icono SVG + título + descripción. 100% editable de forma nativa.', 'tech5' ),
-			'categories'  => array( 'tech5-components' ),
-			'keywords'    => array( 'icono', 'texto', 'feature', 'capability', 'card' ),
-			'content'     => tech5_markup_icon_text(
-				'ui/fingerprint-pattern.svg',
-				'Multimodal Biometric Capture',
-				'Capture fingerprints, face, and iris seamlessly from any modern browser or mobile device.'
+			'title'       => __( 'Glass Card', 'tech5' ),
+			'description' => __( 'Figma Glass Card (Icon + Montserrat 16px Bold Title + Roboto 14px Regular Text). 100% native editable.', 'tech5' ),
+			'categories'  => array( 'tech5' ),
+			'keywords'    => array( 'tech5', 'glass', 'card', 'icon', 'digital lineup' ),
+			'content'     => tech5_markup_glass_card(
+				'domain/digital-lineup.svg',
+				'Digital Lineup:',
+				'Witnesses can identify or corroborate a person of interest based on facial appearance.'
 			),
 		)
 	);
 
-	register_block_pattern(
-		'tech5/component-credential-badge',
-		array(
-			'title'       => __( 'Componente: Tarjeta de Credencial', 'tech5' ),
-			'description' => __( 'Tarjeta compacta vertical de icono + título + texto corto para credenciales o métricas.', 'tech5' ),
-			'categories'  => array( 'tech5-components' ),
-			'keywords'    => array( 'credencial', 'badge', 'nist', 'metric' ),
-			'content'     => tech5_markup_credential_badge(
-				'ui/shield-check.svg',
-				'NIST Top-Tier',
-				'Independently evaluated top-tier accuracy across face, fingerprint, and iris.'
-			),
-		)
+	$placeholder_img = esc_url( get_template_directory_uri() . '/assets/icons/domain/glass-card-placeholder.svg' );
+
+	$credential_item = function ( $title, $subtitle ) use ( $placeholder_img ) {
+		return sprintf(
+			'<!-- wp:tech5/credential-card -->
+<div class="wp-block-tech5-credential-card tech5-credential-card"><!-- wp:image {"width":"49px","height":"48px","scale":"contain","sizeSlug":"full","className":"tech5-credential-icon"} -->
+<figure class="wp-block-image size-full is-resized tech5-credential-icon"><img src="%1$s" alt="" style="object-fit:contain;width:49px;height:48px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:group {"className":"tech5-credential-copy","style":{"spacing":{"blockGap":"8px"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
+<div class="wp-block-group tech5-credential-copy"><!-- wp:heading {"level":4,"className":"tech5-credential-title","style":{"typography":{"fontSize":"12px","fontWeight":"800","lineHeight":"1.5","letterSpacing":"0.6px","textTransform":"uppercase"}},"textColor":"primary-dark","fontFamily":"display"} -->
+<h4 class="wp-block-heading tech5-credential-title has-primary-dark-color has-text-color has-display-font-family" style="font-size:12px;font-weight:800;letter-spacing:0.6px;line-height:1.5;text-transform:uppercase">%2$s</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"tech5-credential-subtitle","style":{"typography":{"fontSize":"12px","fontWeight":"400","lineHeight":"1.5","letterSpacing":"0.6px"}},"textColor":"text-secondary","fontFamily":"display"} -->
+<p class="tech5-credential-subtitle has-text-secondary-color has-text-color has-display-font-family" style="font-size:12px;font-weight:400;letter-spacing:0.6px;line-height:1.5">%3$s</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:tech5/credential-card -->',
+			$placeholder_img,
+			esc_html( $title ),
+			esc_html( $subtitle )
+		);
+	};
+
+	$hero_pattern_content = sprintf(
+		'<!-- wp:cover {"url":"%1$s","dimRatio":70,"align":"full","className":"is-style-tech5-hero-banner","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover alignfull is-style-tech5-hero-banner"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-70 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="%1$s" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:group {"className":"tech5-hero-banner__copy","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
+<div class="wp-block-group tech5-hero-banner__copy"><!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Simplify the Biometric Applicant Capture Process.</h1>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">High-quality biometric enrollment technology for civil applicant processing — built for accuracy, compliance, and seamless electronic fingerprint submission.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>TECH5 provides the biometric hardware and software behind modern applicant processing workflows. Capture livescan fingerprints, facial images, and biographic data via a guided, browser-based interface.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Contact Sales</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:tech5/hero-credentials {"align":"wide"} -->
+<div class="wp-block-tech5-hero-credentials alignwide tech5-hero-credentials">%2$s%3$s%4$s%5$s</div>
+<!-- /wp:tech5/hero-credentials -->',
+		$placeholder_img,
+		$credential_item( 'Browser-Based', 'Modern. Unified. No Client Application Software.' ),
+		$credential_item( 'AWS GovCloud', 'Mission-critical availability, reliability, and security' ),
+		$credential_item( 'Proven solution', 'Trusted by agencies worldwide with hundreds of deployments' ),
+		$credential_item( 'NIST Top-Tier', 'Fingerprint, Face, Iris, and Tattoo Performance' )
 	);
 
 	register_block_pattern(
-		'tech5/component-section-header',
+		'tech5/hero-banner',
 		array(
-			'title'       => __( 'Componente: Cabecera de Sección', 'tech5' ),
-			'description' => __( 'Overline + Título H2 (40px Bold) + párrafo introductorio.', 'tech5' ),
-			'categories'  => array( 'tech5-components' ),
-			'keywords'    => array( 'cabecera', 'titulo', 'overline', 'header' ),
-			'content'     => tech5_markup_section_header(
-				'Core Capabilities',
-				'Built for Mission-Critical Identification',
-				'Modular, browser-based biometric workflows engineered for speed, accuracy, and scale.'
-			),
-		)
-	);
-
-	// =========================================================================
-	// NIVEL 2: SECCIONES REUTILIZABLES (Compuestas por Componentes)
-	// =========================================================================
-
-	// 1. Platform Credentials Strip (4 columns).
-	$credentials_content = '<!-- wp:group {"className":"tech5-section","style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group tech5-section" style="padding-top:48px;padding-bottom:48px">
-	<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"20px","left":"20px"}}}} -->
-	<div class="wp-block-columns">
-		<!-- wp:column -->
-		<div class="wp-block-column">' . tech5_markup_credential_badge( 'ui/globe.svg', 'Browser-Based', 'Zero client software installation required across agencies.' ) . '</div>
-		<!-- /wp:column -->
-		<!-- wp:column -->
-		<div class="wp-block-column">' . tech5_markup_credential_badge( 'ui/brick-wall-shield.svg', 'AWS GovCloud', 'CJIS-ready cloud infrastructure built for public safety.' ) . '</div>
-		<!-- /wp:column -->
-		<!-- wp:column -->
-		<div class="wp-block-column">' . tech5_markup_credential_badge( 'ui/trophy.svg', 'Proven Solution', 'Deployed globally for high-volume civil and criminal ID.' ) . '</div>
-		<!-- /wp:column -->
-		<!-- wp:column -->
-		<div class="wp-block-column">' . tech5_markup_credential_badge( 'ui/shield-check.svg', 'NIST Top-Tier', 'Top-ranked multimodal biometric matching algorithms.' ) . '</div>
-		<!-- /wp:column -->
-	</div>
-	<!-- /wp:columns -->
-</div>
-<!-- /wp:group -->';
-
-	register_block_pattern(
-		'tech5/section-credentials-grid',
-		array(
-			'title'       => __( 'Sección: Grid de Credenciales (4 columnas)', 'tech5' ),
-			'description' => __( 'Banda de 4 credenciales basada en el componente Tarjeta de Credencial (HOME · Platform credentials).', 'tech5' ),
-			'categories'  => array( 'tech5-sections' ),
-			'keywords'    => array( 'credenciales', 'grid', '4 columnas', 'home' ),
-			'content'     => $credentials_content,
-		)
-	);
-
-	// 2. Capabilities Grid (Section Header + 2x2 Icon + Text components).
-	$capabilities_content = '<!-- wp:group {"className":"tech5-section","style":{"spacing":{"padding":{"top":"64px","bottom":"64px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group tech5-section" style="padding-top:64px;padding-bottom:64px">'
-		. tech5_markup_section_header(
-			'Biometric Capabilities',
-			'One Platform for Every Identification Workflow',
-			'Compose any capabilities grid by duplicating or swapping individual Icon + Text components directly inside WordPress.'
-		)
-		. '<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"24px","left":"24px"},"margin":{"bottom":"24px"}}}} -->
-	<div class="wp-block-columns" style="margin-bottom:24px">
-		<!-- wp:column -->
-		<div class="wp-block-column">' . tech5_markup_icon_text( 'ui/fingerprint-pattern.svg', 'Fast Multimodal Matching', 'Sub-second 1:N search across millions of fingerprint, face, and iris records.' ) . '</div>
-		<!-- /wp:column -->
-		<!-- wp:column -->
-		<div class="wp-block-column">' . tech5_markup_icon_text( 'ui/folder-search.svg', 'Streamlined Case Review', 'Unified investigative workspace with audit trails and side-by-side verification.' ) . '</div>
-		<!-- /wp:column -->
-	</div>
-	<!-- /wp:columns -->
-	<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"24px","left":"24px"}}}} -->
-	<div class="wp-block-columns">
-		<!-- wp:column -->
-		<div class="wp-block-column">' . tech5_markup_icon_text( 'ui/user-group.svg', 'Civil & Applicant Processing', 'High-throughput background checks and deduplication with minimal manual review.' ) . '</div>
-		<!-- /wp:column -->
-		<!-- wp:column -->
-		<div class="wp-block-column">' . tech5_markup_icon_text( 'ui/file-check-corner.svg', 'Standards & Compliance', 'Built to NIST, FBI EBTS, and ISO biometric exchange standards out of the box.' ) . '</div>
-		<!-- /wp:column -->
-	</div>
-	<!-- /wp:columns -->
-</div>
-<!-- /wp:group -->';
-
-	register_block_pattern(
-		'tech5/section-capabilities-grid',
-		array(
-			'title'       => __( 'Sección: Grid de Capacidades (Icono + Texto)', 'tech5' ),
-			'description' => __( 'Cabecera de sección + cuadrícula 2×2 compuesta con el componente reutilizable Icono + Texto.', 'tech5' ),
-			'categories'  => array( 'tech5-sections' ),
-			'keywords'    => array( 'capacidades', 'icono', 'grid', 'features' ),
-			'content'     => $capabilities_content,
-		)
-	);
-
-	// 3. Split Feature Section (2 columns: Content + Stacked Icon+Text list + CTA).
-	$split_content = '<!-- wp:group {"className":"tech5-section","style":{"spacing":{"padding":{"top":"64px","bottom":"64px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group tech5-section" style="padding-top:64px;padding-bottom:64px">
-	<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"top":"32px","left":"48px"}}}} -->
-	<div class="wp-block-columns are-vertically-aligned-center">
-		<!-- wp:column {"verticalAlignment":"center"} -->
-		<div class="wp-block-column is-vertically-aligned-center">
-			<!-- wp:paragraph {"className":"overline","textColor":"accent"} -->
-			<p class="overline has-accent-color has-text-color">Solutions · Law Enforcement</p>
-			<!-- /wp:paragraph -->
-			<!-- wp:heading {"level":2,"style":{"typography":{"fontSize":"40px","fontWeight":"700","lineHeight":"1.2"}},"textColor":"secondary-dark"} -->
-			<h2 class="wp-block-heading has-secondary-dark-color has-text-color" style="font-size:40px;font-weight:700;line-height:1.2">Accelerate Investigations with Precision</h2>
-			<!-- /wp:heading -->
-			<!-- wp:paragraph {"style":{"typography":{"fontSize":"16px","lineHeight":"1.6"}},"textColor":"text-secondary"} -->
-			<p class="has-text-secondary-color has-text-color" style="font-size:16px;line-height:1.6">Empower examiners and investigators with browser-based biometric capture, identification, and latent search tools designed for modern agencies.</p>
-			<!-- /wp:paragraph -->
-			<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"24px"}}}} -->
-			<div class="wp-block-buttons" style="margin-top:24px">
-				<!-- wp:button {"className":"is-style-tech5-primary"} -->
-				<div class="wp-block-button is-style-tech5-primary"><a class="wp-block-button__link wp-element-button" href="#law-enforcement">Learn More</a></div>
-				<!-- /wp:button -->
-			</div>
-			<!-- /wp:buttons -->
-		</div>
-		<!-- /wp:column -->
-		<!-- wp:column {"verticalAlignment":"center"} -->
-		<div class="wp-block-column is-vertically-aligned-center">
-			<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"constrained"}} -->
-			<div class="wp-block-group">'
-		. tech5_markup_icon_text( 'domain/officer.svg', 'Officer-Ready Field Capture', 'Rapid mobile and desktop biometric enrollment without proprietary hardware lock-in.', 'is-style-tech5-card-muted' )
-		. tech5_markup_icon_text( 'domain/investigation.svg', 'Latent & Investigative Search', 'Uncover leads faster with high-accuracy multi-biometric candidate lists.', 'is-style-tech5-card-muted' )
-		. tech5_markup_icon_text( 'domain/database.svg', 'Scalable Agency Databases', 'Deploy on-premise or in AWS GovCloud with full agency data sovereignty.', 'is-style-tech5-card-muted' )
-		. '</div>
-			<!-- /wp:group -->
-		</div>
-		<!-- /wp:column -->
-	</div>
-	<!-- /wp:columns -->
-</div>
-<!-- /wp:group -->';
-
-	register_block_pattern(
-		'tech5/section-split-feature',
-		array(
-			'title'       => __( 'Sección: Split 2 Columnas (Contenido + Lista de Iconos)', 'tech5' ),
-			'description' => __( 'Sección modular de 2 columnas combinando texto/CTA y componentes reutilizables de Icono + Texto.', 'tech5' ),
-			'categories'  => array( 'tech5-sections' ),
-			'keywords'    => array( 'split', 'dos columnas', 'soluciones', 'law enforcement' ),
-			'content'     => $split_content,
-		)
-	);
-
-	// 4. Corporate CTA Banner (exact Figma 765:5483: 1184px max, rounded 24px, #003148 -> #006767 gradient).
-	$cta_content = '<!-- wp:group {"className":"tech5-section","style":{"spacing":{"padding":{"top":"40px","bottom":"40px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group tech5-section" style="padding-top:40px;padding-bottom:40px">
-	<!-- wp:group {"className":"is-style-tech5-cta-banner","layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
-	<div class="wp-block-group is-style-tech5-cta-banner">
-		<!-- wp:heading {"level":2,"className":"h1-extrabold","textColor":"surface"} -->
-		<h2 class="wp-block-heading h1-extrabold has-surface-color has-text-color">Ready to Modernize Your Biometric Workflow?</h2>
-		<!-- /wp:heading -->
-		<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"28px"}}}} -->
-		<div class="wp-block-buttons" style="margin-top:28px">
-			<!-- wp:button {"className":"is-style-tech5-secondary"} -->
-			<div class="wp-block-button is-style-tech5-secondary"><a class="wp-block-button__link wp-element-button" href="#contact-sales">Contact TECH5</a></div>
-			<!-- /wp:button -->
-		</div>
-		<!-- /wp:buttons -->
-	</div>
-	<!-- /wp:group -->
-</div>
-<!-- /wp:group -->';
-
-	register_block_pattern(
-		'tech5/section-cta-banner',
-		array(
-			'title'       => __( 'Sección: Banner CTA Corporativo', 'tech5' ),
-			'description' => __( 'Banner CTA oficial de Figma (765:5483) con gradiente Navy → Teal, bordes 24px y botón editable.', 'tech5' ),
-			'categories'  => array( 'tech5-sections' ),
-			'keywords'    => array( 'cta', 'banner', 'contacto', 'gradiente' ),
-			'content'     => $cta_content,
+			'title'       => __( 'Hero Banner', 'tech5' ),
+			'description' => __( 'Full-bleed Hero Banner (Title, Subtitle, Text, Button & Background Image) + floating 4-Credential Bar.', 'tech5' ),
+			'categories'  => array( 'tech5' ),
+			'keywords'    => array( 'tech5', 'hero', 'banner', 'credentials', 'cover' ),
+			'content'     => $hero_pattern_content,
 		)
 	);
 }

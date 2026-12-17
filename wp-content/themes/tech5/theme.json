@@ -52,6 +52,11 @@
           "fontFamily": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
           "slug": "ui",
           "name": "Inter (UI)"
+        },
+        {
+          "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+          "slug": "utility",
+          "name": "Roboto (Utility)"
         }
       ],
       "fontSizes": [

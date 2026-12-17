@@ -8,12 +8,12 @@
 $theme_uri = get_template_directory_uri();
 
 $default_footer_links = array(
-	array( 'label' => 'Law Enforcement', 'url' => tech5_page_url( 'law-enforcement', '#law-enforcement' ) ),
-	array( 'label' => 'Civil Applicant', 'url' => tech5_page_url( 'civil-applicant', '#civil-applicant' ) ),
-	array( 'label' => 'T5-Capture', 'url' => tech5_page_url( 't5-capture', '#t5-capture' ) ),
-	array( 'label' => 'T5-Identify', 'url' => tech5_page_url( 't5-identify', '#t5-identify' ) ),
-	array( 'label' => 'T5-Investigative', 'url' => tech5_page_url( 't5-investigative', '#t5-investigative' ) ),
-	array( 'label' => 'About Us', 'url' => tech5_page_url( 'about-us', '#about-us' ) ),
+	array( 'label' => 'Law Enforcement', 'url' => tech5_page_url( 'le-solutions', '#law-enforcement' ) ),
+	array( 'label' => 'Civil Applicant', 'url' => tech5_page_url( 'le-civil-applicant', '#civil-applicant' ) ),
+	array( 'label' => 'T5-Capture', 'url' => tech5_page_url( 'le-capture', '#t5-capture' ) ),
+	array( 'label' => 'T5-Identify', 'url' => tech5_page_url( 'le-identify', '#t5-identify' ) ),
+	array( 'label' => 'T5-Investigate', 'url' => tech5_page_url( 'le-investigative', '#t5-investigative' ) ),
+	array( 'label' => 'About Us', 'url' => tech5_page_url( 'about-tech5-usa', '#about-us' ) ),
 );
 
 $social_links = array(
@@ -49,7 +49,7 @@ $social_links = array(
 	<div class="tech5-container-footer py-8 lg:py-16">
 		<!-- Top Row: Logo + Navigation Links -->
 		<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-flex shrink-0 items-center no-underline" aria-label="<?php esc_attr_e( 'TECH5 USA Home', 'tech5' ); ?>">
+			<a href="<?php echo esc_url( tech5_page_url( 'home', home_url( '/' ) ) ); ?>" class="inline-flex shrink-0 items-center no-underline" aria-label="<?php esc_attr_e( 'TECH5 USA Home', 'tech5' ); ?>">
 				<img
 					src="<?php echo esc_url( $theme_uri . '/assets/images/brand/logo-tech5-usa-color.png' ); ?>"
 					alt="TECH5 USA"

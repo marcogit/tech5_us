@@ -1,0 +1,1012 @@
+( function ( blocks, element, blockEditor, components ) {
+	var el = element.createElement;
+	var Fragment = element.Fragment;
+	var useBlockProps = blockEditor.useBlockProps;
+	var InnerBlocks = blockEditor.InnerBlocks;
+	var InspectorControls = blockEditor.InspectorControls;
+	var PanelBody = components.PanelBody;
+	var SelectControl = components.SelectControl;
+	var ToggleControl = components.ToggleControl;
+
+	var themeUri = ( window.tech5BlockData && window.tech5BlockData.themeUri ) ? window.tech5BlockData.themeUri : '';
+
+	var GLASS_CARD_TEMPLATE = [
+		[
+			'core/image',
+			{
+				url: themeUri + '/assets/icons/domain/glass-card-placeholder.svg',
+				alt: '',
+				width: '62px',
+				height: '65px',
+				scale: 'contain',
+				sizeSlug: 'full',
+				className: 'tech5-glass-card-icon'
+			}
+		],
+		[
+			'core/heading',
+			{
+				level: 4,
+				content: 'Digital Lineup:',
+				className: 'tech5-glass-card-title',
+				fontFamily: 'display',
+				textColor: 'secondary',
+				style: {
+					typography: {
+						fontSize: '16px',
+						fontWeight: '700',
+						lineHeight: 'normal'
+					}
+				}
+			}
+		],
+		[
+			'core/paragraph',
+			{
+				content: 'Witnesses can identify or corroborate a person of interest based on facial appearance.',
+				className: 'tech5-glass-card-text',
+				fontFamily: 'utility',
+				textColor: 'text-secondary',
+				style: {
+					typography: {
+						fontSize: '14px',
+						fontWeight: '400',
+						lineHeight: '1.5'
+					}
+				}
+			}
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/glass-card', {
+		apiVersion: 3,
+		title: 'Glass Card',
+		description: 'Figma Glass Card (Icon + Title + Text). 100% editable.',
+		category: 'tech5',
+		icon: 'id',
+		keywords: [ 'tech5', 'glass', 'card', 'icon' ],
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'wp-block-group tech5-glass-card is-style-tech5-glass-card'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					template: GLASS_CARD_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'wp-block-group tech5-glass-card is-style-tech5-glass-card'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var ICON_TEXT_TEMPLATE = [
+		[
+			'core/image',
+			{
+				url: themeUri + '/assets/icons/domain/glass-card-placeholder.svg',
+				alt: '',
+				width: '24px',
+				height: '24px',
+				scale: 'contain',
+				sizeSlug: 'full',
+				className: 'tech5-icon-item-icon'
+			}
+		],
+		[
+			'core/paragraph',
+			{
+				content: 'Electronic fingerprint capture',
+				className: 'tech5-icon-item-text',
+				fontFamily: 'display',
+				textColor: 'text-secondary',
+				style: {
+					typography: {
+						fontSize: '16px',
+						fontWeight: '400',
+						lineHeight: 'normal'
+					}
+				}
+			}
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/icon-text-item', {
+		apiVersion: 3,
+		title: 'Icon + Text Item',
+		description: 'List item with 48x48 (#1b3a6a) icon box and Montserrat 16px text. 100% editable.',
+		category: 'tech5',
+		icon: 'list-view',
+		keywords: [ 'tech5', 'icon', 'list', 'item', 'text' ],
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'tech5-icon-item'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					template: ICON_TEXT_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-icon-item'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var CREDENTIAL_CARD_TEMPLATE = [
+		[
+			'core/image',
+			{
+				url: themeUri + '/assets/icons/domain/glass-card-placeholder.svg',
+				alt: '',
+				width: '49px',
+				height: '48px',
+				scale: 'contain',
+				sizeSlug: 'full',
+				className: 'tech5-credential-icon'
+			}
+		],
+		[
+			'core/group',
+			{
+				className: 'tech5-credential-copy',
+				style: {
+					spacing: {
+						blockGap: '8px'
+					}
+				},
+				layout: {
+					type: 'flex',
+					orientation: 'vertical',
+					justifyContent: 'left'
+				}
+			},
+			[
+				[
+					'core/heading',
+					{
+						level: 4,
+						content: 'BIOMETRIC CAPTURE',
+						className: 'tech5-credential-title',
+						fontFamily: 'display',
+						textColor: 'primary-dark',
+						style: {
+							typography: {
+								fontSize: '12px',
+								fontWeight: '800',
+								lineHeight: '1.5',
+								letterSpacing: '0.6px',
+								textTransform: 'uppercase'
+							}
+						}
+					}
+				],
+				[
+					'core/paragraph',
+					{
+						content: 'Anytime, anywhere',
+						className: 'tech5-credential-subtitle',
+						fontFamily: 'display',
+						textColor: 'text-secondary',
+						style: {
+							typography: {
+								fontSize: '12px',
+								fontWeight: '400',
+								lineHeight: '1.5',
+								letterSpacing: '0.6px'
+							}
+						}
+					}
+				]
+			]
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/credential-card', {
+		apiVersion: 3,
+		title: 'Credential Card',
+		description: 'Responsive credential card (top icon on mobile, left icon on tablet/desktop) with 12px ExtraBold title and 12px Regular subtitle.',
+		category: 'tech5',
+		icon: 'awards',
+		keywords: [ 'tech5', 'credential', 'card', 'biometric', 'responsive' ],
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'tech5-credential-card'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					template: CREDENTIAL_CARD_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-credential-card'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var NUMBERED_TEXT_TEMPLATE = [
+		[
+			'core/paragraph',
+			{
+				content: '1',
+				className: 'tech5-numbered-box',
+				fontFamily: 'display',
+				style: {
+					typography: {
+						fontSize: '18px',
+						fontWeight: '700',
+						lineHeight: 'normal'
+					}
+				}
+			}
+		],
+		[
+			'core/group',
+			{
+				className: 'tech5-numbered-copy',
+				style: {
+					spacing: {
+						blockGap: '0px'
+					}
+				},
+				layout: {
+					type: 'flex',
+					orientation: 'vertical',
+					justifyContent: 'left'
+				}
+			},
+			[
+				[
+					'core/heading',
+					{
+						level: 4,
+						content: 'Consent-Based Data',
+						className: 'tech5-numbered-title',
+						fontFamily: 'display',
+						textColor: 'text-secondary',
+						style: {
+							typography: {
+								fontSize: '16px',
+								fontWeight: '700',
+								lineHeight: 'normal'
+							}
+						}
+					}
+				],
+				[
+					'core/paragraph',
+					{
+						content: 'We train our algorithms on consent-based, depersonalized data.',
+						className: 'tech5-numbered-text',
+						fontFamily: 'display',
+						textColor: 'text-secondary',
+						style: {
+							typography: {
+								fontSize: '16px',
+								fontWeight: '400',
+								lineHeight: 'normal'
+							}
+						}
+					}
+				]
+			]
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/numbered-text-item', {
+		apiVersion: 3,
+		title: 'Numbered + Text Item',
+		description: 'Numbered list item with 48x48 (#1b3a6a) number box, 16px Bold title, and 16px Regular text.',
+		category: 'tech5',
+		icon: 'editor-ol',
+		keywords: [ 'tech5', 'numbered', 'number', 'list', 'item' ],
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'tech5-numbered-item'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					template: NUMBERED_TEXT_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-numbered-item'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var GLASS_CARD_LINK_TEMPLATE = [
+		[
+			'core/heading',
+			{
+				level: 4,
+				content: 'Law enforcement',
+				className: 'tech5-glass-link-title',
+				fontFamily: 'display',
+				textColor: 'secondary',
+				style: {
+					typography: {
+						fontSize: '18px',
+						fontWeight: '700',
+						lineHeight: 'normal'
+					}
+				}
+			}
+		],
+		[
+			'core/paragraph',
+			{
+				content: 'Booking units, identification bureaus, crime labs, and investigative divisions use TECH5 to generate capture-ready biometric records, investigative leads, identify suspects, all in one browser-based workflow.',
+				className: 'tech5-glass-link-text',
+				fontFamily: 'display',
+				textColor: 'text-secondary',
+				style: {
+					typography: {
+						fontSize: '16px',
+						fontWeight: '400',
+						lineHeight: 'normal'
+					}
+				}
+			}
+		],
+		[
+			'core/paragraph',
+			{
+				content: '<a href="#">Explore Law Enforcement Solutions →</a>',
+				className: 'tech5-glass-link-action',
+				fontFamily: 'display',
+				textColor: 'accent',
+				style: {
+					typography: {
+						fontSize: '16px',
+						fontWeight: '700',
+						lineHeight: '1.4'
+					}
+				}
+			}
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/glass-card-link', {
+		apiVersion: 3,
+		title: 'Glass Card + Link',
+		description: 'Glass Card without icon featuring 18px Bold title, 16px Regular text, and 16px Bold accent link.',
+		category: 'tech5',
+		icon: 'admin-links',
+		keywords: [ 'tech5', 'glass', 'card', 'link' ],
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'wp-block-group tech5-glass-card is-style-tech5-glass-card tech5-glass-card-link'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					template: GLASS_CARD_LINK_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'wp-block-group tech5-glass-card is-style-tech5-glass-card tech5-glass-card-link'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var TIMELINE_ITEM_TEMPLATE = [
+		[
+			'core/image',
+			{
+				url: themeUri + '/assets/icons/domain/glass-card-placeholder.svg',
+				alt: '',
+				width: '36px',
+				height: '36px',
+				scale: 'contain',
+				sizeSlug: 'full',
+				className: 'tech5-timeline-icon'
+			}
+		],
+		[
+			'core/paragraph',
+			{
+				content: 'Step 1',
+				className: 'tech5-timeline-pretitle',
+				fontFamily: 'display',
+				textColor: 'accent',
+				style: {
+					typography: {
+						fontSize: '16px',
+						fontWeight: '700',
+						lineHeight: '1.5'
+					}
+				}
+			}
+		],
+		[
+			'core/heading',
+			{
+				level: 4,
+				content: 'Collect Information',
+				className: 'tech5-timeline-title',
+				fontFamily: 'display',
+				textColor: 'primary',
+				style: {
+					typography: {
+						fontSize: '18px',
+						fontWeight: '700',
+						lineHeight: 'normal'
+					}
+				}
+			}
+		],
+		[
+			'core/paragraph',
+			{
+				content: 'Begin the session by entering the applicant’s biographic information and reason for processing.',
+				className: 'tech5-timeline-text',
+				fontFamily: 'display',
+				textColor: 'text-secondary',
+				style: {
+					typography: {
+						fontSize: '16px',
+						fontWeight: '400',
+						lineHeight: 'normal'
+					}
+				}
+			}
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/timeline-item', {
+		apiVersion: 3,
+		title: 'Timeline Item',
+		description: 'Individual Timeline step (70x70 Icon + optional Pretitle + Title + Text).',
+		category: 'tech5',
+		icon: 'marker',
+		keywords: [ 'tech5', 'timeline', 'step', 'item' ],
+		attributes: {
+			showPretitle: {
+				type: 'boolean',
+				default: true
+			}
+		},
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function ( props ) {
+			var showPretitle = props.attributes.showPretitle;
+			var blockProps = useBlockProps( {
+				className: 'tech5-timeline-item' + ( showPretitle ? '' : ' is-no-pretitle' )
+			} );
+
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: 'Step Options', initialOpen: true },
+						el( ToggleControl, {
+							label: 'Show pretitle',
+							checked: !! showPretitle,
+							onChange: function ( val ) {
+								props.setAttributes( { showPretitle: !! val } );
+							}
+						} )
+					)
+				),
+				el(
+					'div',
+					blockProps,
+					el( InnerBlocks, {
+						template: TIMELINE_ITEM_TEMPLATE,
+						templateLock: false
+					} )
+				)
+			);
+		},
+		save: function ( props ) {
+			var showPretitle = props.attributes.showPretitle;
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-timeline-item' + ( showPretitle ? '' : ' is-no-pretitle' )
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var TIMELINE_TEMPLATE = [
+		[ 'tech5/timeline-item', { showPretitle: true } ],
+		[ 'tech5/timeline-item', { showPretitle: true } ],
+		[ 'tech5/timeline-item', { showPretitle: true } ]
+	];
+
+	blocks.registerBlockType( 'tech5/timeline', {
+		apiVersion: 3,
+		title: 'Timeline',
+		description: 'Horizontal timeline with dashed connector lines, automatic row-jump, and responsive grid.',
+		category: 'tech5',
+		icon: 'networking',
+		keywords: [ 'tech5', 'timeline', 'steps', 'workflow' ],
+		attributes: {
+			columns: {
+				type: 'number',
+				default: 3
+			},
+			align: {
+				type: 'string',
+				default: 'wide'
+			}
+		},
+		supports: {
+			html: false,
+			align: [ 'wide', 'full' ]
+		},
+		example: {},
+		edit: function ( props ) {
+			var columns = props.attributes.columns === 4 ? 4 : 3;
+			var blockProps = useBlockProps( {
+				className: 'tech5-timeline is-cols-' + columns
+			} );
+
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: 'Timeline Layout', initialOpen: true },
+						el( SelectControl, {
+							label: 'Desktop columns',
+							value: String( columns ),
+							options: [
+								{ label: '3 columns (with row-jump)', value: '3' },
+								{ label: '4 columns (with row-jump)', value: '4' }
+							],
+							onChange: function ( val ) {
+								props.setAttributes( { columns: parseInt( val, 10 ) === 4 ? 4 : 3 } );
+							}
+						} )
+					)
+				),
+				el(
+					'div',
+					blockProps,
+					el( InnerBlocks, {
+						allowedBlocks: [ 'tech5/timeline-item' ],
+						template: TIMELINE_TEMPLATE,
+						templateLock: false
+					} )
+				)
+			);
+		},
+		save: function ( props ) {
+			var columns = props.attributes.columns === 4 ? 4 : 3;
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-timeline is-cols-' + columns
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var SHOWCASE_CARD_TEMPLATE = [
+		[
+			'core/heading',
+			{
+				level: 3,
+				content: 'Built for Scale',
+				textAlign: 'center',
+				className: 'tech5-showcase-title',
+				fontFamily: 'display',
+				textColor: 'text-primary',
+				style: {
+					typography: {
+						fontSize: '40px',
+						fontWeight: '700',
+						lineHeight: '1.2'
+					}
+				}
+			}
+		],
+		[
+			'core/paragraph',
+			{
+				content: 'Deploy biometric systems on-premises or in the cloud with scalable architecture designed for large biometric databases and high-throughput environments.',
+				align: 'center',
+				className: 'tech5-showcase-text',
+				fontFamily: 'display',
+				textColor: 'text-secondary',
+				style: {
+					typography: {
+						fontSize: '16px',
+						fontWeight: '400',
+						lineHeight: '1.5'
+					}
+				}
+			}
+		],
+		[
+			'core/buttons',
+			{
+				className: 'tech5-showcase-buttons',
+				layout: {
+					type: 'flex',
+					justifyContent: 'center'
+				}
+			},
+			[
+				[
+					'core/button',
+					{
+						text: 'Learn More',
+						backgroundColor: 'accent',
+						textColor: 'white',
+						className: 'tech5-showcase-button'
+					}
+				]
+			]
+		],
+		[
+			'core/image',
+			{
+				url: themeUri + '/assets/icons/domain/glass-card-placeholder.svg',
+				alt: '',
+				align: 'center',
+				scale: 'contain',
+				sizeSlug: 'full',
+				className: 'tech5-showcase-image'
+			}
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/showcase-card', {
+		apiVersion: 3,
+		title: 'Showcase Card',
+		description: 'Centered Showcase Card with 40px Bold title and optional toggles for Text, Button/Link, and Image.',
+		category: 'tech5',
+		icon: 'cover-image',
+		keywords: [ 'tech5', 'showcase', 'card', 'featured', 'use cases' ],
+		attributes: {
+			showText: {
+				type: 'boolean',
+				default: true
+			},
+			showButton: {
+				type: 'boolean',
+				default: true
+			},
+			showImage: {
+				type: 'boolean',
+				default: true
+			}
+		},
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function ( props ) {
+			var attrs = props.attributes;
+			var className = 'tech5-showcase-card' +
+				( attrs.showText ? '' : ' is-no-text' ) +
+				( attrs.showButton ? '' : ' is-no-button' ) +
+				( attrs.showImage ? '' : ' is-no-image' );
+
+			var blockProps = useBlockProps( { className: className } );
+
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: 'Visible Elements', initialOpen: true },
+						el( ToggleControl, {
+							label: 'Show text',
+							checked: !! attrs.showText,
+							onChange: function ( val ) {
+								props.setAttributes( { showText: !! val } );
+							}
+						} ),
+						el( ToggleControl, {
+							label: 'Show button / link',
+							checked: !! attrs.showButton,
+							onChange: function ( val ) {
+								props.setAttributes( { showButton: !! val } );
+							}
+						} ),
+						el( ToggleControl, {
+							label: 'Show image',
+							checked: !! attrs.showImage,
+							onChange: function ( val ) {
+								props.setAttributes( { showImage: !! val } );
+							}
+						} )
+					)
+				),
+				el(
+					'div',
+					blockProps,
+					el( InnerBlocks, {
+						template: SHOWCASE_CARD_TEMPLATE,
+						templateLock: false
+					} )
+				)
+			);
+		},
+		save: function ( props ) {
+			var attrs = props.attributes;
+			var className = 'tech5-showcase-card' +
+				( attrs.showText ? '' : ' is-no-text' ) +
+				( attrs.showButton ? '' : ' is-no-button' ) +
+				( attrs.showImage ? '' : ' is-no-image' );
+
+			var blockProps = useBlockProps.save( { className: className } );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var CTA_TEMPLATE = [
+		[
+			'core/heading',
+			{
+				level: 2,
+				content: 'Ready to <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">Modernize</mark> Your Criminal Justice Solutions?',
+				className: 'tech5-cta-title',
+				fontFamily: 'display',
+				textColor: 'white',
+				style: {
+					typography: {
+						fontSize: '36px',
+						fontWeight: '800',
+						lineHeight: '1.2'
+					}
+				}
+			}
+		],
+		[
+			'core/paragraph',
+			{
+				content: 'Talk to a TECH5 USA specialist about deploying a modern criminal justice platform for your agency',
+				className: 'tech5-cta-text',
+				fontFamily: 'display',
+				textColor: 'white',
+				style: {
+					typography: {
+						fontSize: '16px',
+						fontWeight: '400',
+						lineHeight: '1.5'
+					}
+				}
+			}
+		],
+		[
+			'core/buttons',
+			{
+				className: 'tech5-cta-buttons'
+			},
+			[
+				[
+					'core/button',
+					{
+						text: 'Contact Sales',
+						backgroundColor: 'accent',
+						textColor: 'white',
+						className: 'tech5-cta-button'
+					}
+				]
+			]
+		],
+		[
+			'core/image',
+			{
+				url: themeUri + '/assets/icons/domain/glass-card-placeholder.svg',
+				alt: '',
+				scale: 'contain',
+				sizeSlug: 'full',
+				className: 'tech5-cta-image'
+			}
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/cta', {
+		apiVersion: 3,
+		title: 'CTA',
+		description: 'Dark gradient CTA banner with 36px ExtraBold title, text, button, and responsive image.',
+		category: 'tech5',
+		icon: 'megaphone',
+		keywords: [ 'tech5', 'cta', 'banner', 'contact', 'call to action' ],
+		attributes: {
+			align: {
+				type: 'string',
+				default: 'wide'
+			}
+		},
+		supports: {
+			html: false,
+			align: [ 'wide', 'full' ]
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'tech5-cta'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					template: CTA_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-cta'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var HERO_CREDENTIALS_TEMPLATE = [
+		[ 'tech5/credential-card' ],
+		[ 'tech5/credential-card' ],
+		[ 'tech5/credential-card' ],
+		[ 'tech5/credential-card' ]
+	];
+
+	blocks.registerBlockType( 'tech5/hero-credentials', {
+		apiVersion: 3,
+		title: 'Hero Credentials Bar',
+		description: 'Floating white bar with 4 Credential Cards and vertical dividers overlapping the Hero Banner.',
+		category: 'tech5',
+		icon: 'grid-view',
+		keywords: [ 'tech5', 'hero', 'credentials', 'bar', 'grid' ],
+		attributes: {
+			align: {
+				type: 'string',
+				default: 'wide'
+			}
+		},
+		supports: {
+			html: false,
+			align: [ 'wide', 'full' ]
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'tech5-hero-credentials'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					allowedBlocks: [ 'tech5/credential-card' ],
+					template: HERO_CREDENTIALS_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-hero-credentials'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+} )( window.wp.blocks, window.wp.element, window.wp.blockEditor, window.wp.components );
