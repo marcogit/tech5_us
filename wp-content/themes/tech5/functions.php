@@ -196,7 +196,20 @@ function tech5_page_url( $slug, $fallback = '#' ) {
 	return $fallback;
 }
 
-// Modular native block styles, patterns, private site gate, and Resource page seeders.
+/**
+ * Allow SVG uploads in the WordPress Media Library for Tech5 icons and graphics.
+ *
+ * @param array $mimes Allowed MIME types.
+ * @return array
+ */
+function tech5_allow_svg_uploads( $mimes ) {
+	$mimes['svg']  = 'image/svg+xml';
+	$mimes['svgz'] = 'image/svg+xml';
+	return $mimes;
+}
+add_filter( 'upload_mimes', 'tech5_allow_svg_uploads' );
+
+// Modular native block styles, patterns, and private site gate.
 require_once get_template_directory() . '/inc/private-site.php';
 require_once get_template_directory() . '/inc/blocks.php';
 require_once get_template_directory() . '/inc/block-patterns.php';
