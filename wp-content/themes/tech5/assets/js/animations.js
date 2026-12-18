@@ -15,9 +15,10 @@
   document.documentElement.classList.add('tech5-anim-ready');
 
   // 1 & 2. Gentle GPU-composited Parallax (Hero Banner background + Media & Text images)
-  const heroBg = document.querySelector(
-    '.wp-block-cover.is-style-tech5-hero-banner > img.wp-block-cover__image-background'
-  );
+  const heroCover = document.querySelector('.wp-block-cover.is-style-tech5-hero-banner');
+  const heroBg = heroCover
+    ? heroCover.querySelector(':scope > img.wp-block-cover__image-background')
+    : null;
   const mediaTextBoxes = Array.from(
     document.querySelectorAll('.wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__media')
   );
@@ -30,8 +31,8 @@
     if (heroBg) {
       const heroRect = heroBg.parentElement.getBoundingClientRect();
       if (heroRect.bottom > 0 && heroRect.top < vh) {
-        const offset = Math.max(-40, Math.min(90, -heroRect.top * 0.22));
-        heroBg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
+        const offset = Math.max(-14, Math.min(18, -heroRect.top * 0.08));
+        heroBg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.025)`;
       }
     }
 
@@ -71,6 +72,7 @@
     '.tech5-timeline > .tech5-timeline-item',
     '.tech5-icon-item',
     '.tech5-numbered-item',
+    '.tech5-header-box',
     '.wp-block-media-text__content > *',
     '.tech5-cta',
     '.entry-content > .wp-block-group > p.overline',
@@ -97,15 +99,15 @@
         });
 
       visible.forEach((entry, idx) => {
-        const delay = Math.min(idx * 75, 300);
+        const delay = Math.min(idx * 140, 700);
         entry.target.style.transitionDelay = `${delay}ms`;
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       });
     },
     {
-      threshold: 0.1,
-      rootMargin: '0px 0px -32px 0px',
+      threshold: 0.15,
+      rootMargin: '0px 0px -90px 0px',
     }
   );
 

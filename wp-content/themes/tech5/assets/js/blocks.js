@@ -4,6 +4,7 @@
 	var useBlockProps = blockEditor.useBlockProps;
 	var InnerBlocks = blockEditor.InnerBlocks;
 	var InspectorControls = blockEditor.InspectorControls;
+	var RichText = blockEditor.RichText;
 	var PanelBody = components.PanelBody;
 	var SelectControl = components.SelectControl;
 	var ToggleControl = components.ToggleControl;
@@ -1006,6 +1007,199 @@
 				'div',
 				blockProps,
 				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	var HEADER_BOX_TEMPLATE = [
+		[ 'tech5/icon-text-item' ],
+		[ 'tech5/icon-text-item' ],
+		[ 'tech5/icon-text-item' ]
+	];
+
+	function renderHeaderBoxIcon( iconName ) {
+		if ( iconName === 'alert' ) {
+			return el(
+				'svg',
+				{
+					width: 24,
+					height: 24,
+					viewBox: '0 0 24 24',
+					fill: 'none',
+					xmlns: 'http://www.w3.org/2000/svg',
+					'aria-hidden': 'true'
+				},
+				el( 'path', {
+					d: 'M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z',
+					stroke: '#FFFFFF',
+					strokeWidth: 2,
+					strokeLinecap: 'round',
+					strokeLinejoin: 'round'
+				} )
+			);
+		}
+
+		return el(
+			'svg',
+			{
+				width: 24,
+				height: 24,
+				viewBox: '0 0 24 24',
+				fill: 'none',
+				xmlns: 'http://www.w3.org/2000/svg',
+				'aria-hidden': 'true'
+			},
+			el( 'path', {
+				d: 'M20 6L9 17L4 12',
+				stroke: '#FFFFFF',
+				strokeWidth: 2,
+				strokeLinecap: 'round',
+				strokeLinejoin: 'round'
+			} )
+		);
+	}
+
+	blocks.registerBlockType( 'tech5/header-box', {
+		apiVersion: 3,
+		title: 'Header Box',
+		description: 'Container card with a colored header bar, selectable icon badge, editable title, and inner blocks.',
+		category: 'tech5',
+		icon: 'feedback',
+		keywords: [ 'tech5', 'header', 'box', 'card', 'provides', 'list' ],
+		attributes: {
+			headerColor: {
+				type: 'string',
+				default: 'darkblue'
+			},
+			headerIcon: {
+				type: 'string',
+				default: 'check'
+			},
+			title: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-header-box-title',
+				default: 'What TECH5 Provides'
+			}
+		},
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function ( props ) {
+			var headerColor = props.attributes.headerColor || 'darkblue';
+			var headerIcon = props.attributes.headerIcon || 'check';
+			var title = props.attributes.title;
+
+			var blockProps = useBlockProps( {
+				className: 'tech5-header-box is-header-' + headerColor
+			} );
+
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: 'Header Settings', initialOpen: true },
+						el( SelectControl, {
+							label: 'Header Background Color',
+							value: headerColor,
+							options: [
+								{ label: 'Dark Blue (#1B3A6A)', value: 'darkblue' },
+								{ label: 'Dark Charcoal (#3C3C3B)', value: 'charcoal' },
+								{ label: 'Teal (#006767)', value: 'teal' }
+							],
+							onChange: function ( val ) {
+								props.setAttributes( { headerColor: val || 'darkblue' } );
+							}
+						} ),
+						el( SelectControl, {
+							label: 'Header Icon',
+							value: headerIcon,
+							options: [
+								{ label: 'Checkmark (Provides)', value: 'check' },
+								{ label: 'Alert (Does Not Provide)', value: 'alert' }
+							],
+							onChange: function ( val ) {
+								props.setAttributes( { headerIcon: val || 'check' } );
+							}
+						} )
+					)
+				),
+				el(
+					'div',
+					blockProps,
+					el(
+						'div',
+						{ className: 'tech5-header-box-header' },
+						el(
+							'span',
+							{
+								className: 'tech5-header-box-badge is-icon-' + headerIcon,
+								'aria-hidden': 'true'
+							},
+							renderHeaderBoxIcon( headerIcon )
+						),
+						el( RichText, {
+							tagName: 'h3',
+							className: 'tech5-header-box-title',
+							value: title,
+							allowedFormats: [],
+							placeholder: 'Enter box title...',
+							onChange: function ( val ) {
+								props.setAttributes( { title: val } );
+							}
+						} )
+					),
+					el(
+						'div',
+						{ className: 'tech5-header-box-body' },
+						el( InnerBlocks, {
+							template: HEADER_BOX_TEMPLATE,
+							templateLock: false
+						} )
+					)
+				)
+			);
+		},
+		save: function ( props ) {
+			var headerColor = props.attributes.headerColor || 'darkblue';
+			var headerIcon = props.attributes.headerIcon || 'check';
+			var title = props.attributes.title;
+
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-header-box is-header-' + headerColor
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el(
+					'div',
+					{ className: 'tech5-header-box-header' },
+					el(
+						'span',
+						{
+							className: 'tech5-header-box-badge is-icon-' + headerIcon,
+							'aria-hidden': 'true'
+						},
+						renderHeaderBoxIcon( headerIcon )
+					),
+					el( RichText.Content, {
+						tagName: 'h3',
+						className: 'tech5-header-box-title',
+						value: title
+					} )
+				),
+				el(
+					'div',
+					{ className: 'tech5-header-box-body' },
+					el( InnerBlocks.Content )
+				)
 			);
 		}
 	} );
