@@ -209,6 +209,54 @@ function tech5_allow_svg_uploads( $mimes ) {
 }
 add_filter( 'upload_mimes', 'tech5_allow_svg_uploads' );
 
+/**
+ * Rewrite hardcoded local/staging asset & upload URLs to the active environment's home_url().
+ * Allows the shared remote database to serve images cleanly on both localhost and Railway staging.
+ *
+ * @param string $content Content or URL string.
+ * @return string
+ */
+function tech5_normalize_environment_urls( $content ) {
+	if ( ! is_string( $content ) || '' === $content ) {
+		return $content;
+	}
+
+	$current_base = rtrim( home_url(), '/' );
+	$known_bases  = array(
+		'http://localhost:8080',
+		'https://localhost:8080',
+		'http://127.0.0.1:8080',
+		'https://127.0.0.1:8080',
+		'http://wordpress-staging-a43357b3.up.railway.app',
+		'https://wordpress-staging-a43357b3.up.railway.app',
+	);
+
+	foreach ( $known_bases as $base ) {
+		if ( $base !== $current_base && false !== strpos( $content, $base . '/wp-content/' ) ) {
+			$content = str_replace( $base . '/wp-content/', $current_base . '/wp-content/', $content );
+		}
+	}
+
+	return $content;
+}
+add_filter( 'the_content', 'tech5_normalize_environment_urls', 20 );
+add_filter( 'render_block', 'tech5_normalize_environment_urls', 20 );
+add_filter( 'wp_get_attachment_url', 'tech5_normalize_environment_urls', 20 );
+add_filter(
+	'wp_calculate_image_srcset',
+	function ( $sources ) {
+		if ( is_array( $sources ) ) {
+			foreach ( $sources as &$source ) {
+				if ( isset( $source['url'] ) ) {
+					$source['url'] = tech5_normalize_environment_urls( $source['url'] );
+				}
+			}
+		}
+		return $sources;
+	},
+	20
+);
+
 // Modular native block styles, patterns, and private site gate.
 require_once get_template_directory() . '/inc/private-site.php';
 require_once get_template_directory() . '/inc/blocks.php';

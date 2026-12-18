@@ -11,8 +11,11 @@ PORT="${PORT:-80}"
 sed -i "s/^Listen .*/Listen ${PORT}/g" /etc/apache2/ports.conf
 sed -i "s/<VirtualHost \*:[0-9]*>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
-# Ensure mounted uploads volume is writable by Apache
+# Ensure mounted uploads volume exists, sync repo-bundled assets without overwriting runtime uploads, and fix permissions
 mkdir -p /var/www/html/wp-content/uploads
+if [ -d /usr/src/tech5-uploads ]; then
+  cp -an /usr/src/tech5-uploads/. /var/www/html/wp-content/uploads/ || true
+fi
 chown -R www-data:www-data /var/www/html/wp-content/uploads || true
 
 exec apache2-foreground
