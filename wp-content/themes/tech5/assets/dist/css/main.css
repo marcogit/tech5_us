@@ -1796,11 +1796,11 @@
     line-height: 1.55;
     margin: 0 !important;
   }
-  .tech5-timeline-text {
+  .tech5-timeline-item p:not(.tech5-timeline-pretitle), .tech5-timeline-text {
     font-family: var(--font-display);
     font-size: 16px;
     font-weight: 400;
-    line-height: 1.55;
+    line-height: 1.7 !important;
     margin: 0 !important;
   }
   @media (min-width: 640px) {
@@ -1845,8 +1845,8 @@
       line-height: normal;
       margin-bottom: 16px !important;
     }
-    .tech5-timeline-text {
-      line-height: normal;
+    .tech5-timeline-item p:not(.tech5-timeline-pretitle), .tech5-timeline-text {
+      line-height: 1.7 !important;
     }
   }
   @media (min-width: 1024px) {
