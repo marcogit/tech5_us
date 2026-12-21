@@ -1154,8 +1154,7 @@
 							{
 								className: 'tech5-header-box-badge is-icon-' + headerIcon,
 								'aria-hidden': 'true'
-							},
-							renderHeaderBoxIcon( headerIcon )
+							}
 						),
 						el( RichText, {
 							tagName: 'h3',
@@ -1199,8 +1198,7 @@
 						{
 							className: 'tech5-header-box-badge is-icon-' + headerIcon,
 							'aria-hidden': 'true'
-						},
-						renderHeaderBoxIcon( headerIcon )
+						}
 					),
 					el( RichText.Content, {
 						tagName: 'h3',
