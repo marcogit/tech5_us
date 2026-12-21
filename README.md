@@ -52,7 +52,8 @@ All project documentation is centralized below and also browsable in [`docs/`](d
 
 | Document | Description |
 | :--- | :--- |
-| **[New Pages, Blocks & Features](docs/SITE-PAGES-AND-FEATURES.md)** | Summary of Blog, Events, Certifications, Careers (BambooHR sync), Technical Support (CF7 + Flamingo + WP Mail SMTP), Privacy Policy, Menus, Favicons, and normalized group styles. |
+| **[New Pages, Blocks & Features](docs/SITE-PAGES-AND-FEATURES.md)** | Summary of Blog, Events, Certifications, Careers (BambooHR sync), Technical Support (CF7 + Flamingo + WP Mail SMTP), Privacy Policy, Menus, Favicons, normalized group styles, and Figma SVG module icons. |
+| **[Installed Plugins & Purpose](docs/PLUGINS.md)** | Complete catalog of all `20` active WordPress plugins, installed versions, functional purpose, and PHP 8.2 compatibility notes. |
 | **[Custom Blocks & Hero Banner Guide](BLOCKS-AND-HERO-GUIDE.md)** | Reference for every custom `Tech5` Gutenberg block (`glass-card`, `header-box`, `quote-box`, `certification-card`, `contact-flash`, `timeline`, `cta`, etc.) and Hero Banner management. |
 | **[Media Library Assets Inventory](ASSETS-LIBRARY-INVENTORY.md)** | Complete catalog of all 86 deduplicated Figma assets organized under `wp-content/uploads/tech5-assets/` with WordPress Media Library IDs. |
 | **[Technical Documentation](docs/TECHNICAL-DOCUMENTATION.md)** | Full architecture guide: local setup, theme structure, Tailwind CSS v4 tokens, shared Railway MySQL database, Private Site Mode, and Railway CI/CD. |
