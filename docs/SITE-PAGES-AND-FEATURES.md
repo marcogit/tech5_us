@@ -63,3 +63,22 @@ Available directly in the Gutenberg **Styles** panel:
   - Scroll-reveal (`tech5-reveal`) extended to Blog, Events, Careers cards, Contact Flash, and Quote Box.
   - `CTA` block refactored with `.tech5-cta__copy` inner wrapper (`16px` outer container padding, generous inner copy padding across all viewports).
   - Footer updated to match Figma (removed top border line, updated `T5-Investigative` label, linked Privacy Policy).
+
+---
+
+## 5. Figma SVG Module Icons & Media Library Integration
+
+All module icons across the core marketing and product pages have been extracted from Figma (`Tech5 Website2026`), exported as clean SVGs under `wp-content/uploads/tech5-assets/icons/`, registered in the WordPress Media Library (`wp_insert_attachment`), and linked into each page's `core/image` blocks with matching `id` and `wp-image-<ID>` classes for clean Gutenberg block validation:
+
+| Page | Slug | Icons Replaced | New SVG Prefix / Notes |
+| :--- | :--- | :--- | :--- |
+| **LE-ABOUT TECH5 USA** | `/about-tech5-usa/` | `20` | `icon-about-*.svg` (Credentials, Core Values, Capabilities, Vision/Mission) |
+| **LE-INVESTIGATIVE** | `/le-investigative/` | `33` | `icon-inv-*.svg` (Hero Credentials, Capabilities, Suite, Modalities, Key Steps, Documentation Points, Real-World Workflows) |
+| **LE-IDENTIFY** | `/le-identify/` | `31` | `icon-id-*.svg` (Hero Credentials, Capabilities, Modalities, Key Steps, Performance Points, Real-World Workflows) |
+| **LE-CAPTURE** | `/le-capture/` | `34` | `icon-cap-*.svg` (Hero Credentials, Capabilities, Modalities, Key Steps, Quality Points, Real-World Workflows) |
+| **LE-CIVIL_APPLICANT** | `/le-civil-applicant/` | `45` | `icon-civ-*.svg` (Hero Credentials, Provides/Does Not Provide, Key Steps, Capture Types, Quality Points, Workflows, TECH5 Advantages, Complete Workflow) |
+| **LE-SOLUTIONS** | `/le-solutions/` | `30` | `icon-sol-*.svg` (Hero Credentials, T5-Identify/Investigate/Capture Capabilities & Use Cases, Why TECH5 USA; CTA illustration kept intact) |
+| **HOME** | `/` | `16` | `icon-home-*.svg` (Hero Credentials, Law Enforcement, Applicant Background Check, Industry-Leading Biometric Algorithms) |
+| **Careers at TECH5 USA** | `/careers/` | `5` | `icon-car-*.svg` (*People Behind Innovation* glass cards) |
+
+- **Gutenberg Block Validation Fix**: Added the required `wp-image-<ID>` class to every updated `<img>` tag alongside the block's `"id"` JSON attribute so all `214` icon blocks open cleanly in the WordPress block editor without *"Block contains unexpected or invalid content"* warnings.
