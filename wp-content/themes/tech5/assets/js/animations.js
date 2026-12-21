@@ -14,11 +14,10 @@
 
   document.documentElement.classList.add('tech5-anim-ready');
 
-  // 1 & 2. Gentle GPU-composited Parallax (Hero Banner background + Media & Text images)
-  const heroCover = document.querySelector('.wp-block-cover.is-style-tech5-hero-banner');
-  const heroBg = heroCover
-    ? heroCover.querySelector(':scope > img.wp-block-cover__image-background')
-    : null;
+  // 1 & 2. Gentle GPU-composited Parallax (Hero Banner + Standard Page Hero + Media & Text images)
+  const heroBg = document.querySelector(
+    '.wp-block-cover.is-style-tech5-hero-banner > img.wp-block-cover__image-background, .tech5-page-hero > img.tech5-page-hero__bg'
+  );
   const mediaTextBoxes = Array.from(
     document.querySelectorAll('.wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__media')
   );
@@ -73,6 +72,12 @@
     '.tech5-icon-item',
     '.tech5-numbered-item',
     '.tech5-header-box',
+    '.tech5-contact-flash',
+    '.tech5-quote-box',
+    '.tech5-blog-filters',
+    '.tech5-blog-card',
+    '.tech5-event-card',
+    '.tech5-position-card',
     '.wp-block-media-text__content > *',
     '.tech5-cta',
     '.entry-content > .wp-block-group > p.overline',

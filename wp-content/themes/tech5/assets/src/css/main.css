@@ -1344,7 +1344,7 @@
     border-radius: var(--radius-3xl);
     background-color: #1b3a6a;
     background-image: linear-gradient(180deg, rgb(1, 41, 60) 0%, #1b3a6a 100%);
-    padding: 32px 24px;
+    padding: 16px;
     overflow: hidden;
     box-sizing: border-box;
     display: grid;
@@ -1406,9 +1406,9 @@
   .tech5-cta figure.wp-block-image.tech5-cta-image,
   .wp-block-tech5-cta .wp-block[data-type="core/image"] {
     order: 3;
-    margin: 8px auto !important;
+    margin: 0 auto !important;
     width: 100%;
-    max-width: 260px;
+    max-width: 280px;
   }
 
   .tech5-cta figure.wp-block-image img,
@@ -1451,17 +1451,29 @@
     box-sizing: border-box;
   }
 
+  .tech5-cta__copy {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    margin: 0 !important;
+  }
+
   @media (min-width: 768px) {
     .tech5-cta {
       background-image: linear-gradient(93.45deg, rgb(1, 41, 60) 51.77%, #1b3a6a 102.78%);
-      padding: 36px 32px;
+      padding: 16px;
       min-height: 358px;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       grid-template-rows: auto auto 1fr;
       column-gap: 32px;
       row-gap: 16px;
-      align-content: start;
-      align-items: start;
+      align-content: center;
+      align-items: center;
     }
 
     .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout {
@@ -1469,23 +1481,33 @@
       grid-template-rows: auto auto 1fr;
       column-gap: 32px;
       row-gap: 16px;
-      align-content: start;
-      align-items: start;
+      align-content: center;
+      align-items: center;
     }
 
-    .tech5-cta h2,
-    .tech5-cta h3,
-    .tech5-cta-title,
-    .wp-block-tech5-cta .wp-block[data-type="core/heading"] {
+    .tech5-cta__copy,
+    .wp-block-tech5-cta .wp-block[data-type="core/group"] {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      order: 0;
+      align-self: center;
+      padding: 24px 28px;
+    }
+
+    .tech5-cta > h2,
+    .tech5-cta > h3,
+    .tech5-cta > .tech5-cta-title,
+    .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block[data-type="core/heading"] {
       grid-column: 1;
       grid-row: 1;
       order: 0;
       align-self: start;
+      padding-top: 24px;
     }
 
-    .tech5-cta p,
-    .tech5-cta-text,
-    .wp-block-tech5-cta .wp-block[data-type="core/paragraph"] {
+    .tech5-cta > p,
+    .tech5-cta > .tech5-cta-text,
+    .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block[data-type="core/paragraph"] {
       grid-column: 1;
       grid-row: 2;
       order: 0;
@@ -1493,15 +1515,16 @@
       align-self: start;
     }
 
-    .tech5-cta .wp-block-buttons,
-    .tech5-cta-buttons,
-    .wp-block-tech5-cta .wp-block[data-type="core/buttons"] {
+    .tech5-cta > .wp-block-buttons,
+    .tech5-cta > .tech5-cta-buttons,
+    .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block[data-type="core/buttons"] {
       grid-column: 1;
       grid-row: 3;
       order: 0;
       width: auto;
       align-self: start;
       margin-top: 8px !important;
+      padding-bottom: 24px;
     }
 
     .tech5-cta .wp-block-buttons .wp-block-button,
@@ -1525,23 +1548,42 @@
 
     .tech5-cta figure.wp-block-image img,
     .tech5-cta figure.wp-block-image.tech5-cta-image img {
-      max-height: 310px;
+      max-height: 330px;
     }
   }
 
   @media (min-width: 1024px) {
     .tech5-cta {
       min-height: 366px;
-      padding: 48px 59px;
-      grid-template-columns: minmax(0, 490px) minmax(0, 1fr);
+      padding: 16px;
+      grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+      column-gap: 48px;
+      row-gap: 16px;
+      overflow: hidden;
+    }
+
+    .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout {
+      grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
       column-gap: 48px;
       row-gap: 16px;
     }
 
-    .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout {
-      grid-template-columns: minmax(0, 490px) minmax(0, 1fr);
-      column-gap: 48px;
-      row-gap: 16px;
+    .tech5-cta__copy,
+    .wp-block-tech5-cta .wp-block[data-type="core/group"] {
+      padding: 32px 43px;
+    }
+
+    .tech5-cta > h2,
+    .tech5-cta > h3,
+    .tech5-cta > .tech5-cta-title,
+    .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block[data-type="core/heading"] {
+      padding-top: 32px;
+    }
+
+    .tech5-cta > .wp-block-buttons,
+    .tech5-cta > .tech5-cta-buttons,
+    .wp-block-tech5-cta > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block[data-type="core/buttons"] {
+      padding-bottom: 32px;
     }
 
     .tech5-cta .wp-block-button__link,
@@ -1549,9 +1591,16 @@
       min-height: 40px;
     }
 
+    .tech5-cta figure.wp-block-image,
+    .tech5-cta figure.wp-block-image.tech5-cta-image,
+    .wp-block-tech5-cta .wp-block[data-type="core/image"] {
+      margin: 0 0 0 auto !important;
+      max-width: 100%;
+    }
+
     .tech5-cta figure.wp-block-image img,
     .tech5-cta figure.wp-block-image.tech5-cta-image img {
-      max-height: 340px;
+      max-height: 360px;
     }
   }
 
@@ -1999,6 +2048,7 @@
 
   /* Tech5 Scroll Animations: Parallax + Gentle Staggered Fade-Up Reveal */
   .wp-block-cover.is-style-tech5-hero-banner > img.wp-block-cover__image-background,
+  .tech5-page-hero > img.tech5-page-hero__bg,
   .wp-block-media-text.is-style-tech5-media-text .wp-block-media-text__media {
     will-change: transform;
   }
@@ -2023,7 +2073,8 @@
     }
   }
 
-  .wp-block-cover.is-style-tech5-hero-banner > img.wp-block-cover__image-background {
+  .wp-block-cover.is-style-tech5-hero-banner > img.wp-block-cover__image-background,
+  .tech5-page-hero > img.tech5-page-hero__bg {
     animation: tech5HeroBgFade 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
   }
 
@@ -2031,12 +2082,14 @@
   .wp-block-cover.is-style-tech5-hero-banner .wp-block-cover__inner-container h2,
   .wp-block-cover.is-style-tech5-hero-banner .wp-block-cover__inner-container h3,
   .wp-block-cover.is-style-tech5-hero-banner .wp-block-cover__inner-container p,
-  .wp-block-cover.is-style-tech5-hero-banner .wp-block-cover__inner-container .wp-block-buttons {
+  .wp-block-cover.is-style-tech5-hero-banner .wp-block-cover__inner-container .wp-block-buttons,
+  .tech5-page-hero .tech5-page-hero__title {
     animation: tech5HeroFadeUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .wp-block-cover.is-style-tech5-hero-banner .wp-block-cover__inner-container h1,
-  .wp-block-cover.is-style-tech5-hero-banner .wp-block-cover__inner-container h2 {
+  .wp-block-cover.is-style-tech5-hero-banner .wp-block-cover__inner-container h2,
+  .tech5-page-hero .tech5-page-hero__title {
     animation-delay: 0.15s;
   }
 
@@ -2155,6 +2208,1087 @@
   .tech5-header-box.is-header-charcoal .tech5-icon-item figure.wp-block-image,
   .tech5-header-box.is-header-charcoal .tech5-icon-item figure.wp-block-image.tech5-icon-item-icon {
     background-color: #3c3c3b;
+  }
+
+  /* Tech5 Contact Flash (Figma 738:11036 — #f6f8fa rounded 16px notice box, Roboto Bold 14px) */
+  .tech5-contact-flash {
+    background-color: var(--color-surface-tertiary, #f6f8fa);
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-sizing: border-box;
+  }
+
+  .tech5-contact-flash p,
+  .tech5-contact-flash__text {
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #334155);
+    margin: 0 !important;
+  }
+
+  .tech5-contact-flash a {
+    color: var(--color-accent-500, #ff6a13);
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+
+  @media (min-width: 768px) {
+    .tech5-contact-flash {
+      padding: 40px 56px;
+    }
+  }
+
+  /* Tech5 Blog Feed (Figma 738:11055 category bar + 738:11040 horizontal news cards) */
+  .tech5-blog-feed-editor-preview {
+    background-color: #f6f8fa;
+    border: 1px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: #173a67;
+    font-family: var(--font-display);
+  }
+
+  .tech5-blog-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+  }
+
+  .tech5-blog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 36px;
+  }
+
+  @media (min-width: 768px) {
+    .tech5-blog-filters {
+      gap: 24px 64px;
+    }
+  }
+
+  .tech5-blog-filter {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: normal;
+    color: var(--color-text-secondary, #334155);
+    transition: color 0.2s ease;
+  }
+
+  .tech5-blog-filter:hover {
+    color: #173a67;
+  }
+
+  .tech5-blog-filter.is-active {
+    font-weight: 700;
+    color: #173a67;
+  }
+
+  .tech5-blog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    width: 100%;
+  }
+
+  .tech5-blog-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #ffffff;
+    width: 100%;
+  }
+
+  .tech5-blog-card.is-hidden {
+    display: none;
+  }
+
+  .tech5-blog-card__media {
+    display: block;
+    width: 100%;
+    height: 216px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f1f5f9;
+    flex-shrink: 0;
+  }
+
+  .tech5-blog-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tech5-blog-card__media img.is-placeholder {
+    object-fit: contain;
+    padding: 40px;
+    box-sizing: border-box;
+  }
+
+  .tech5-blog-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  .tech5-blog-card__title {
+    margin: 0 !important;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #173a67;
+  }
+
+  .tech5-blog-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .tech5-blog-card__title a:hover {
+    text-decoration: underline;
+  }
+
+  .tech5-blog-card__date {
+    display: block;
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #000000;
+  }
+
+  .tech5-blog-card__excerpt {
+    margin: 0 !important;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #000000;
+    max-width: 675px;
+  }
+
+  .tech5-blog-card__link {
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    color: var(--color-accent-500, #ff6a13);
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+
+  .tech5-blog-empty {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--color-text-secondary, #334155);
+    margin: 0;
+  }
+
+  /* Tech5 Blog Pagination (Figma 738:11049) */
+  .tech5-blog-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .tech5-page-btn {
+    height: 40px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .tech5-page-btn--nav {
+    min-width: 126px;
+    padding: 0 20px;
+  }
+
+  .tech5-page-btn--num {
+    width: 40px;
+    padding: 0;
+  }
+
+  .tech5-page-btn:hover:not(:disabled) {
+    border-color: #173a67;
+    color: #173a67;
+  }
+
+  .tech5-page-btn.is-active {
+    color: #173a67;
+    border-color: #173a67;
+  }
+
+  .tech5-page-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+    color: #0f172a;
+  }
+
+  @media (min-width: 768px) {
+    .tech5-blog-card {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 40px;
+      min-height: 216px;
+    }
+
+    .tech5-blog-card__media {
+      width: 294px;
+      height: 216px;
+    }
+
+    .tech5-blog-card__body {
+      padding: 12px 0;
+    }
+  }
+
+  /* Tech5 Single Post Template (single.php — Formal, Sober & Readable) */
+  .tech5-single-hero {
+    background: linear-gradient(125deg, #020f15 0%, #0f2744 60%, #1b3a6a 100%);
+    color: #ffffff;
+    padding: 136px 0 56px;
+  }
+
+  .tech5-single-hero__inner {
+    max-width: 900px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .tech5-single-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .tech5-single-back:hover {
+    color: #ffffff;
+  }
+
+  .tech5-single-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tech5-single-cat {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .tech5-single-cat:hover {
+    background-color: var(--color-accent-500, #ff6a13);
+  }
+
+  .tech5-single-title {
+    margin: 0 !important;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 700;
+    line-height: 1.22;
+    color: #ffffff !important;
+  }
+
+  .tech5-single-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .tech5-single-body-wrap {
+    max-width: 900px !important;
+    padding-top: 48px;
+    padding-bottom: 80px;
+  }
+
+  .tech5-single-featured {
+    margin: 0 0 40px !important;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(2, 15, 21, 0.08);
+  }
+
+  .tech5-single-featured img {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+  }
+
+  .tech5-single-content {
+    max-width: 780px;
+    margin-inline: auto;
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--color-text-secondary, #334155);
+  }
+
+  .tech5-single-content > * + * {
+    margin-top: 20px;
+  }
+
+  .tech5-single-footer {
+    max-width: 780px;
+    margin: 56px auto 0;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-neutral-300, #dde7f2);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .tech5-single-nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .tech5-single-nav {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .tech5-single-nav__next {
+      text-align: right;
+    }
+  }
+
+  .tech5-single-nav__label {
+    display: block;
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+
+  .tech5-single-nav a {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: #173a67;
+    text-decoration: none;
+  }
+
+  .tech5-single-nav a:hover {
+    color: var(--color-accent-500, #ff6a13);
+  }
+
+  .tech5-single-footer__cta {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .tech5-single-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    background-color: #173a67;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .tech5-single-back-btn:hover {
+    background-color: var(--color-accent-500, #ff6a13);
+  }
+
+  /* Tech5 Quote Box (Figma 738:10749 — #012336 rounded 16px card with #006767 offset shadow layer behind) */
+  .tech5-quote-box {
+    position: relative;
+    isolation: isolate;
+    background-color: transparent;
+    border-radius: 16px;
+    padding: 40px 28px;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    margin-left: 16px;
+    margin-bottom: 14px;
+  }
+
+  .tech5-quote-box::before {
+    content: "";
+    position: absolute;
+    inset: 14px 0 -14px -16px;
+    background-color: #006767;
+    border-radius: 16px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .tech5-quote-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #012336;
+    border-radius: 16px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .tech5-quote-box > * {
+    position: relative;
+    z-index: 3;
+  }
+
+  .tech5-quote-box p,
+  .tech5-quote-box__text {
+    margin: 0 auto !important;
+    max-width: 420px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .tech5-quote-box {
+      padding: 56px 48px;
+      min-height: 288px;
+    }
+  }
+
+  /* Tech5 Events Feed & Cards (Figma 738:10764) */
+  .tech5-events-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    width: 100%;
+  }
+
+  .tech5-events-section {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .tech5-events-section__heading {
+    margin: 0 !important;
+    color: var(--color-primary-900, #173a67);
+  }
+
+  .tech5-events-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .tech5-events-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tech5-events-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+  }
+
+  .tech5-event-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #e2e2e2;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    height: 100%;
+    box-sizing: border-box;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .tech5-event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(2, 15, 21, 0.08);
+  }
+
+  .tech5-event-card__media {
+    display: block;
+    width: 100%;
+    height: 184px;
+    background-color: #f1f5f9;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .tech5-event-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tech5-event-card__media img.is-placeholder {
+    object-fit: contain;
+    padding: 36px;
+    box-sizing: border-box;
+  }
+
+  .tech5-event-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 18px 24px;
+    flex: 1 1 0%;
+  }
+
+  .tech5-event-card__title {
+    margin: 0 !important;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #173a67;
+  }
+
+  .tech5-event-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .tech5-event-card__title a:hover {
+    text-decoration: underline;
+  }
+
+  .tech5-event-card__date {
+    margin: 0 !important;
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #334155);
+  }
+
+  .tech5-event-card__excerpt {
+    margin: 0 !important;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-text-primary, #0f172a);
+  }
+
+  .tech5-event-card__link {
+    margin-top: auto;
+    padding-top: 4px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    color: var(--color-accent-500, #ff6a13);
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+
+  .tech5-events-empty {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--color-text-secondary, #334155);
+  }
+
+  /* Tech5 Certification Card (Figma 738:10557 — Centered card with Heading, Paragraph, Image, Button) */
+  .wp-block-column:has(> .tech5-certification-card),
+  .wp-block-column:has(> .wp-block-tech5-certification-card) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wp-block-column > .tech5-certification-card,
+  .wp-block-column > .wp-block-tech5-certification-card {
+    flex: 1 1 auto;
+  }
+
+  .tech5-certification-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(221, 231, 242, 0.5);
+    border-radius: 24px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.06);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+    box-sizing: border-box;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .tech5-certification-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .wp-block-tech5-certification-card > .block-editor-inner-blocks {
+    width: 100%;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wp-block-tech5-certification-card > .block-editor-inner-blocks > .block-editor-block-list__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .tech5-certification-card h2,
+  .tech5-certification-card h3,
+  .tech5-certification-card h4 {
+    margin: 0 !important;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-primary-900, #173a67);
+    text-align: center;
+  }
+
+  .tech5-certification-card h2 mark,
+  .tech5-certification-card h3 mark,
+  .tech5-certification-card h4 mark {
+    background-color: transparent !important;
+  }
+
+  .tech5-certification-card p {
+    margin: 0 !important;
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #334155);
+    text-align: center;
+  }
+
+  .tech5-certification-card figure.wp-block-image,
+  .wp-block-tech5-certification-card .wp-block[data-type="core/image"] {
+    margin: 0 auto !important;
+    width: 240px !important;
+    max-width: 100%;
+    height: 220px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tech5-certification-card figure.wp-block-image img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 240px;
+    max-height: 220px;
+    object-fit: contain;
+  }
+
+  .tech5-certification-card .wp-block-buttons,
+  .wp-block-tech5-certification-card .wp-block[data-type="core/buttons"] {
+    margin-top: auto !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tech5-certification-card .wp-block-button__link {
+    min-width: 254px;
+    min-height: 40px;
+    padding: 8px 24px;
+    border-radius: 8px;
+    background-color: var(--color-accent-500, #ff6a13);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  /* Normalized core/group Block Styles */
+  .wp-block-group.is-style-tech5-inset,
+  .is-layout-constrained > .wp-block-group.is-style-tech5-inset {
+    background-color: transparent;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 768px) {
+    .wp-block-group.is-style-tech5-inset,
+    .is-layout-constrained > .wp-block-group.is-style-tech5-inset {
+      padding-left: 48px !important;
+      padding-right: 48px !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wp-block-group.is-style-tech5-inset,
+    .is-layout-constrained > .wp-block-group.is-style-tech5-inset {
+      padding-left: 100px !important;
+      padding-right: 100px !important;
+    }
+  }
+
+  .wp-block-group.is-style-tech5-gray-box,
+  .is-layout-constrained > .wp-block-group.is-style-tech5-gray-box {
+    background-color: #f5f8fc;
+    border-radius: 16px;
+    padding: 16px !important;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 768px) {
+    .wp-block-group.is-style-tech5-gray-box,
+    .is-layout-constrained > .wp-block-group.is-style-tech5-gray-box {
+      padding: 32px 36px !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wp-block-group.is-style-tech5-gray-box,
+    .is-layout-constrained > .wp-block-group.is-style-tech5-gray-box {
+      padding: 32px 48px !important;
+    }
+  }
+
+  /* Tech5 Quote Box when used with left-aligned list items ("We are:", Figma 738:10326) */
+  .tech5-quote-box:has(.tech5-icon-item) {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .tech5-quote-box:has(.tech5-icon-item) h3,
+  .tech5-quote-box:has(.tech5-icon-item) h4 {
+    margin: 0 0 8px !important;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff !important;
+    text-align: left;
+  }
+
+  .tech5-quote-box:has(.tech5-icon-item) .tech5-icon-item figure.wp-block-image,
+  .tech5-quote-box:has(.tech5-icon-item) .tech5-icon-item figure.wp-block-image.tech5-icon-item-icon {
+    background-color: #006767;
+  }
+
+  .tech5-quote-box:has(.tech5-icon-item) .tech5-icon-item p,
+  .tech5-quote-box:has(.tech5-icon-item) .tech5-icon-item-text {
+    color: #ffffff !important;
+    text-align: left;
+    margin: 0 !important;
+  }
+
+  /* Tech5 Open Positions Grid & Cards (Figma 738:10373) */
+  .tech5-positions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .tech5-positions-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tech5-positions-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .tech5-position-card {
+    background-color: var(--color-surface-secondary, #fbfbfd);
+    border: 1px solid rgba(221, 231, 242, 0.5);
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 101px;
+    box-sizing: border-box;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .tech5-position-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(2, 15, 21, 0.06);
+  }
+
+  .tech5-position-card__title {
+    margin: 0 !important;
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #006767;
+  }
+
+  .tech5-position-card__title a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+
+  .tech5-position-card__mode {
+    margin: 0 !important;
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(51, 65, 85, 0.7);
+  }
+
+  .tech5-positions-empty {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--color-text-secondary, #334155);
+  }
+
+  /* Tech5 Elevated Card Group Style (Figma 724:4099) */
+  .wp-block-group.is-style-tech5-elevated-card,
+  .is-layout-constrained > .wp-block-group.is-style-tech5-elevated-card {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0px 4px 16px 0px #c3c3c3;
+    padding: 32px 24px !important;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .wp-block-group.is-style-tech5-elevated-card,
+    .is-layout-constrained > .wp-block-group.is-style-tech5-elevated-card {
+      padding: 36px 32px !important;
+    }
+  }
+
+  /* Tech5 Contact Form 7 Base Styles */
+  .tech5-support-form-header {
+    margin-bottom: 24px;
+  }
+
+  .tech5-support-form-title {
+    margin: 0 0 8px !important;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-primary-900, #173a67);
+  }
+
+  .tech5-support-form-subtitle {
+    margin: 0 !important;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text-tertiary, #64748b);
+  }
+
+  .wpcf7 .wpcf7-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tech5-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 640px) {
+    .tech5-form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
+    }
+  }
+
+  .tech5-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tech5-form-field label {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  .wpcf7 .wpcf7-form-control-wrap {
+    display: block;
+    width: 100%;
+  }
+
+  .wpcf7 input[type="text"],
+  .wpcf7 input[type="email"],
+  .wpcf7 input[type="tel"],
+  .wpcf7 select,
+  .wpcf7 textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #0f172a;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .wpcf7 input::placeholder,
+  .wpcf7 textarea::placeholder {
+    color: #64748b;
+    opacity: 0.9;
+  }
+
+  .wpcf7 input:focus,
+  .wpcf7 select:focus,
+  .wpcf7 textarea:focus {
+    outline: none;
+    border-color: #1f5a5b;
+    box-shadow: 0 0 0 3px rgba(31, 90, 91, 0.12);
+  }
+
+  .wpcf7 textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .tech5-form-acceptance .wpcf7-list-item {
+    margin: 0;
+  }
+
+  .tech5-form-acceptance .wpcf7-list-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 400;
+    color: #334155;
+    cursor: pointer;
+  }
+
+  .tech5-form-acceptance a {
+    color: var(--color-primary-900, #173a67);
+    text-decoration: underline;
+  }
+
+  .tech5-form-submit .wpcf7-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 176px;
+    min-height: 44px;
+    padding: 10px 28px;
+    border: none;
+    border-radius: 8px;
+    background-color: #255b5c;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .tech5-form-submit .wpcf7-submit:hover {
+    background-color: #1a4344;
+  }
+
+  .wpcf7 .wpcf7-not-valid-tip {
+    font-family: var(--font-utility, "Roboto", sans-serif);
+    font-size: 12px;
+    margin-top: 4px;
   }
 }
 

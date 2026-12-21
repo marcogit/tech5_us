@@ -257,7 +257,77 @@ add_filter(
 	20
 );
 
-// Modular native block styles, patterns, and private site gate.
+// Modular native block styles, patterns, blog feed, and private site gate.
 require_once get_template_directory() . '/inc/private-site.php';
 require_once get_template_directory() . '/inc/blocks.php';
 require_once get_template_directory() . '/inc/block-patterns.php';
+require_once get_template_directory() . '/inc/blog.php';
+require_once get_template_directory() . '/inc/events.php';
+require_once get_template_directory() . '/inc/careers.php';
+
+/**
+ * Output TECH5 favicons across frontend, login, and admin screens.
+ */
+function tech5_output_favicons() {
+	$fav_uri = get_template_directory_uri() . '/assets/images/favicon';
+	?>
+	<link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( $fav_uri . '/apple-touch-icon.png' ); ?>">
+	<link rel="icon" type="image/png" sizes="32x32" href="<?php echo esc_url( $fav_uri . '/favicon-32x32.png' ); ?>">
+	<link rel="icon" type="image/png" sizes="16x16" href="<?php echo esc_url( $fav_uri . '/favicon-16x16.png' ); ?>">
+	<link rel="manifest" href="<?php echo esc_url( $fav_uri . '/site.webmanifest' ); ?>">
+	<link rel="mask-icon" href="<?php echo esc_url( $fav_uri . '/safari-pinned-tab.svg' ); ?>" color="#173a67">
+	<link rel="shortcut icon" href="<?php echo esc_url( $fav_uri . '/favicon.ico' ); ?>">
+	<meta name="theme-color" content="#ffffff">
+	<?php
+}
+add_action( 'wp_head', 'tech5_output_favicons', 2 );
+add_action( 'admin_head', 'tech5_output_favicons', 2 );
+add_action( 'login_head', 'tech5_output_favicons', 2 );
+
+/**
+ * Build a 2-level navigation array from a WordPress Menu location, with fallback.
+ *
+ * @param string $location Registered menu location slug ('primary' or 'footer').
+ * @param array  $fallback Fallback array of ['label' => ..., 'url' => ..., 'children' => ...].
+ * @return array
+ */
+function tech5_get_menu_tree( $location, $fallback = array() ) {
+	if ( ! has_nav_menu( $location ) ) {
+		return $fallback;
+	}
+
+	$locations = get_nav_menu_locations();
+	if ( empty( $locations[ $location ] ) ) {
+		return $fallback;
+	}
+
+	$raw_items = wp_get_nav_menu_items( $locations[ $location ] );
+	if ( empty( $raw_items ) || is_wp_error( $raw_items ) ) {
+		return $fallback;
+	}
+
+	$by_id = array();
+	$tree  = array();
+
+	foreach ( $raw_items as $item ) {
+		$by_id[ $item->ID ] = array(
+			'label'    => $item->title,
+			'url'      => $item->url,
+			'target'   => ! empty( $item->target ) ? $item->target : '',
+			'children' => array(),
+			'parent'   => (int) $item->menu_item_parent,
+		);
+	}
+
+	foreach ( $by_id as $id => &$node ) {
+		$parent_id = $node['parent'];
+		if ( $parent_id && isset( $by_id[ $parent_id ] ) ) {
+			$by_id[ $parent_id ]['children'][] = &$node;
+		} else {
+			$tree[] = &$node;
+		}
+	}
+	unset( $node );
+
+	return ! empty( $tree ) ? $tree : $fallback;
+}

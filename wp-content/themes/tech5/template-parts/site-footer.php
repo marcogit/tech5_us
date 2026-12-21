@@ -12,9 +12,11 @@ $default_footer_links = array(
 	array( 'label' => 'Civil Applicant', 'url' => tech5_page_url( 'le-civil-applicant', '#civil-applicant' ) ),
 	array( 'label' => 'T5-Capture', 'url' => tech5_page_url( 'le-capture', '#t5-capture' ) ),
 	array( 'label' => 'T5-Identify', 'url' => tech5_page_url( 'le-identify', '#t5-identify' ) ),
-	array( 'label' => 'T5-Investigate', 'url' => tech5_page_url( 'le-investigative', '#t5-investigative' ) ),
+	array( 'label' => 'T5-Investigative', 'url' => tech5_page_url( 'le-investigative', '#t5-investigative' ) ),
 	array( 'label' => 'About Us', 'url' => tech5_page_url( 'about-tech5-usa', '#about-us' ) ),
 );
+
+$footer_links = tech5_get_menu_tree( 'footer', $default_footer_links );
 
 $social_links = array(
 	array(
@@ -45,8 +47,8 @@ $social_links = array(
 );
 ?>
 
-<footer class="border-t border-border bg-surface">
-	<div class="tech5-container-footer py-8 lg:py-16">
+<footer class="bg-surface">
+	<div class="tech5-container-footer py-10 lg:py-16">
 		<!-- Top Row: Logo + Navigation Links -->
 		<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
 			<a href="<?php echo esc_url( tech5_page_url( 'home', home_url( '/' ) ) ); ?>" class="inline-flex shrink-0 items-center no-underline" aria-label="<?php esc_attr_e( 'TECH5 USA Home', 'tech5' ); ?>">
@@ -60,44 +62,31 @@ $social_links = array(
 			</a>
 
 			<nav aria-label="<?php esc_attr_e( 'Footer Navigation', 'tech5' ); ?>" class="w-full lg:w-auto">
-				<?php
-				if ( has_nav_menu( 'footer' ) ) {
-					wp_nav_menu(
-						array(
-							'theme_location' => 'footer',
-							'container'      => false,
-							'menu_class'     => 'grid grid-cols-2 gap-4 lg:flex lg:flex-wrap lg:items-center lg:gap-x-10 lg:gap-y-3 list-none m-0 p-0',
-							'depth'          => 1,
-						)
-					);
-				} else {
-					?>
-					<ul class="grid grid-cols-2 gap-4 lg:flex lg:flex-wrap lg:items-center lg:gap-x-10 lg:gap-y-3 list-none m-0 p-0">
-						<?php foreach ( $default_footer_links as $link ) : ?>
-							<li>
-								<a
-									href="<?php echo esc_url( $link['url'] ); ?>"
-									class="font-display text-[16px] font-semibold leading-[1.4] text-secondary-dark hover:text-accent transition-colors no-underline"
-								>
-									<?php echo esc_html( $link['label'] ); ?>
-								</a>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				<?php } ?>
+				<ul class="grid grid-cols-2 gap-4 lg:flex lg:flex-wrap lg:items-center lg:gap-x-10 lg:gap-y-3 list-none m-0 p-0">
+					<?php foreach ( $footer_links as $link ) : ?>
+						<li>
+							<a
+								href="<?php echo esc_url( $link['url'] ); ?>"
+								class="font-display text-[16px] font-semibold leading-[1.4] text-secondary-dark hover:text-accent transition-colors no-underline"
+							>
+								<?php echo esc_html( $link['label'] ); ?>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
 			</nav>
 		</div>
 
 		<!-- Divider -->
-		<div class="my-8 lg:my-12 h-px w-full bg-divider" role="separator"></div>
+		<div class="my-8 lg:my-10 h-px w-full bg-divider" role="separator"></div>
 
 		<!-- Bottom Centered Legal + Social Row -->
 		<div class="flex flex-col items-center text-center">
-			<p class="font-display text-[16px] font-normal leading-[1.5] text-text-tertiary">
+			<p class="m-0 font-display text-[16px] font-normal leading-[1.5] text-text-tertiary">
 				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> TECH5&reg;. All Rights Reserved.
 			</p>
 			<a
-				href="#privacy-policy"
+				href="<?php echo esc_url( tech5_page_url( 'privacy-policy', home_url( '/privacy-policy/' ) ) ); ?>"
 				class="mt-0.5 font-display text-[16px] lg:text-[18px] font-bold leading-[1.5] text-secondary-dark hover:text-accent transition-colors no-underline"
 			>
 				TECH5 Privacy and Cookies Policy

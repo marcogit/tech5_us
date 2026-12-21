@@ -852,52 +852,65 @@
 
 	var CTA_TEMPLATE = [
 		[
-			'core/heading',
+			'core/group',
 			{
-				level: 2,
-				content: 'Ready to <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">Modernize</mark> Your Criminal Justice Solutions?',
-				className: 'tech5-cta-title',
-				fontFamily: 'display',
-				textColor: 'white',
-				style: {
-					typography: {
-						fontSize: '36px',
-						fontWeight: '800',
-						lineHeight: '1.2'
-					}
+				className: 'tech5-cta__copy',
+				layout: {
+					type: 'flex',
+					orientation: 'vertical',
+					justifyContent: 'left'
 				}
-			}
-		],
-		[
-			'core/paragraph',
-			{
-				content: 'Talk to a TECH5 USA specialist about deploying a modern criminal justice platform for your agency',
-				className: 'tech5-cta-text',
-				fontFamily: 'display',
-				textColor: 'white',
-				style: {
-					typography: {
-						fontSize: '16px',
-						fontWeight: '400',
-						lineHeight: '1.5'
-					}
-				}
-			}
-		],
-		[
-			'core/buttons',
-			{
-				className: 'tech5-cta-buttons'
 			},
 			[
 				[
-					'core/button',
+					'core/heading',
 					{
-						text: 'Contact Sales',
-						backgroundColor: 'accent',
+						level: 2,
+						content: 'Ready to <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">Modernize</mark> Your Criminal Justice Solutions?',
+						className: 'tech5-cta-title',
+						fontFamily: 'display',
 						textColor: 'white',
-						className: 'tech5-cta-button'
+						style: {
+							typography: {
+								fontSize: '36px',
+								fontWeight: '800',
+								lineHeight: '1.2'
+							}
+						}
 					}
+				],
+				[
+					'core/paragraph',
+					{
+						content: 'Talk to a TECH5 USA specialist about deploying a modern criminal justice platform for your agency',
+						className: 'tech5-cta-text',
+						fontFamily: 'display',
+						textColor: 'white',
+						style: {
+							typography: {
+								fontSize: '16px',
+								fontWeight: '400',
+								lineHeight: '1.5'
+							}
+						}
+					}
+				],
+				[
+					'core/buttons',
+					{
+						className: 'tech5-cta-buttons'
+					},
+					[
+						[
+							'core/button',
+							{
+								text: 'Contact Sales',
+								backgroundColor: 'accent',
+								textColor: 'white',
+								className: 'tech5-cta-button'
+							}
+						]
+					]
 				]
 			]
 		],
@@ -1201,6 +1214,346 @@
 					el( InnerBlocks.Content )
 				)
 			);
+		}
+	} );
+
+	var CONTACT_FLASH_TEMPLATE = [
+		[
+			'core/paragraph',
+			{
+				content: 'If you are a media representative or would like to learn more about TECH5, subscribe to our news, or request information, please contact us via <a href="mailto:communications@tech5-sa.com?subject=Contact%20from%20TECH5%20USA">communications@tech5-sa.com</a>',
+				className: 'tech5-contact-flash__text'
+			}
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/contact-flash', {
+		apiVersion: 3,
+		title: 'Contact Flash',
+		description: 'Light gray rounded notice box with editable press/contact text and accent link (Figma 738:11036).',
+		category: 'tech5',
+		icon: 'megaphone',
+		keywords: [ 'tech5', 'contact', 'flash', 'press', 'media', 'blog' ],
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'tech5-contact-flash'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					template: CONTACT_FLASH_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-contact-flash'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	blocks.registerBlockType( 'tech5/blog-feed', {
+		apiVersion: 3,
+		title: 'Blog Feed',
+		description: 'Dynamic blog category filter bar and horizontal news card list ([tech5_blog]).',
+		category: 'tech5',
+		icon: 'list-view',
+		keywords: [ 'tech5', 'blog', 'posts', 'news', 'categories' ],
+		attributes: {
+			postsPerPage: {
+				type: 'number',
+				default: 12
+			},
+			showFilters: {
+				type: 'boolean',
+				default: true
+			}
+		},
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function ( props ) {
+			var showFilters = props.attributes.showFilters !== false;
+			var blockProps = useBlockProps( {
+				className: 'tech5-blog-feed-editor-preview'
+			} );
+
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: 'Blog Feed Settings', initialOpen: true },
+						el( ToggleControl, {
+							label: 'Show category filter bar',
+							checked: showFilters,
+							onChange: function ( val ) {
+								props.setAttributes( { showFilters: !!val } );
+							}
+						} )
+					)
+				),
+				el(
+					'div',
+					blockProps,
+					el( 'strong', null, 'Tech5 Blog Feed' ),
+					el(
+						'p',
+						{ style: { margin: '6px 0 0', fontSize: '13px', opacity: 0.8 } },
+						'Renders the horizontal category filter bar and published blog posts dynamically on the frontend (equivalent to [tech5_blog]).'
+					)
+				)
+			);
+		},
+		save: function () {
+			return null;
+		}
+	} );
+
+	var QUOTE_BOX_TEMPLATE = [
+		[
+			'core/paragraph',
+			{
+				content: 'Don\'t miss the chance to be part of this dynamic experience – mark your calendars and join us on this exciting venture into the realms of innovation. Fill out the form on the event page to arrange a meeting with our team!',
+				className: 'tech5-quote-box__text'
+			}
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/quote-box', {
+		apiVersion: 3,
+		title: 'Quote Box',
+		description: 'Dark navy rounded quote/callout card with teal offset accent layer (Figma 738:10749).',
+		category: 'tech5',
+		icon: 'format-quote',
+		keywords: [ 'tech5', 'quote', 'callout', 'events', 'box' ],
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'tech5-quote-box'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					template: QUOTE_BOX_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-quote-box'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	blocks.registerBlockType( 'tech5/events-feed', {
+		apiVersion: 3,
+		title: 'Events Feed',
+		description: 'Dynamic Upcoming Events and Past Events grid ([tech5_events]).',
+		category: 'tech5',
+		icon: 'calendar-alt',
+		keywords: [ 'tech5', 'events', 'upcoming', 'past', 'calendar' ],
+		attributes: {
+			showPast: {
+				type: 'boolean',
+				default: true
+			}
+		},
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function ( props ) {
+			var showPast = props.attributes.showPast !== false;
+			var blockProps = useBlockProps( {
+				className: 'tech5-blog-feed-editor-preview'
+			} );
+
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: 'Events Feed Settings', initialOpen: true },
+						el( ToggleControl, {
+							label: 'Show Past Events section',
+							checked: showPast,
+							onChange: function ( val ) {
+								props.setAttributes( { showPast: !!val } );
+							}
+						} )
+					)
+				),
+				el(
+					'div',
+					blockProps,
+					el( 'strong', null, 'Tech5 Events Feed' ),
+					el(
+						'p',
+						{ style: { margin: '6px 0 0', fontSize: '13px', opacity: 0.8 } },
+						'Renders Upcoming Events and Past Events grids dynamically on the frontend (equivalent to [tech5_events]).'
+					)
+				)
+			);
+		},
+		save: function () {
+			return null;
+		}
+	} );
+
+	var CERTIFICATION_CARD_TEMPLATE = [
+		[
+			'core/heading',
+			{
+				level: 3,
+				content: '<mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-secondary-color">Independent Service</mark><br>Auditor’s Report SOC 3 at a Service Organization Relevant to Security',
+				textAlign: 'center'
+			}
+		],
+		[
+			'core/paragraph',
+			{
+				content: 'TECH5 USA is SOC 2 compliant, with an independent SOC 3 report verifying our commitment to safeguarding your data. Download the report to see how we protect the systems that power our biometric and digital identity solutions.',
+				align: 'center'
+			}
+		],
+		[
+			'core/image',
+			{
+				url: themeUri + '/assets/icons/domain/glass-card-placeholder.svg',
+				alt: '',
+				width: '240px',
+				height: '220px',
+				scale: 'contain',
+				sizeSlug: 'full'
+			}
+		],
+		[
+			'core/buttons',
+			{
+				layout: {
+					type: 'flex',
+					justifyContent: 'center'
+				}
+			},
+			[
+				[
+					'core/button',
+					{
+						text: 'Read the Report',
+						backgroundColor: 'accent',
+						textColor: 'white'
+					}
+				]
+			]
+		]
+	];
+
+	blocks.registerBlockType( 'tech5/certification-card', {
+		apiVersion: 3,
+		title: 'Certification Card',
+		description: 'Centered certification card with Heading, Paragraph, Image, and Button (Figma 738:10557).',
+		category: 'tech5',
+		icon: 'awards',
+		keywords: [ 'tech5', 'certification', 'award', 'soc', 'report', 'card' ],
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'tech5-certification-card'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks, {
+					template: CERTIFICATION_CARD_TEMPLATE,
+					templateLock: false
+				} )
+			);
+		},
+		save: function () {
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-certification-card'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( InnerBlocks.Content )
+			);
+		}
+	} );
+
+	blocks.registerBlockType( 'tech5/positions-feed', {
+		apiVersion: 3,
+		title: 'Open Positions Feed',
+		description: 'Dynamic 4-column grid of Open Positions ([tech5_positions]).',
+		category: 'tech5',
+		icon: 'businessman',
+		keywords: [ 'tech5', 'careers', 'positions', 'jobs', 'open' ],
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function () {
+			var blockProps = useBlockProps( {
+				className: 'tech5-blog-feed-editor-preview'
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el( 'strong', null, 'Tech5 Open Positions Feed' ),
+				el(
+					'p',
+					{ style: { margin: '6px 0 0', fontSize: '13px', opacity: 0.8 } },
+					'Renders the Open Positions 4-column grid dynamically on the frontend (equivalent to [tech5_positions]).'
+				)
+			);
+		},
+		save: function () {
+			return null;
 		}
 	} );
 } )( window.wp.blocks, window.wp.element, window.wp.blockEditor, window.wp.components );

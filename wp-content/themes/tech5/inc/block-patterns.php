@@ -26,6 +26,30 @@ function tech5_register_block_styles() {
 	);
 
 	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'tech5-inset',
+			'label' => __( 'Tech5 Side Padding', 'tech5' ),
+		)
+	);
+
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'tech5-gray-box',
+			'label' => __( 'Tech5 Gray Box', 'tech5' ),
+		)
+	);
+
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'tech5-elevated-card',
+			'label' => __( 'Tech5 Elevated Card', 'tech5' ),
+		)
+	);
+
+	register_block_style(
 		'core/media-text',
 		array(
 			'name'  => 'tech5-media-text',

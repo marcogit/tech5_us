@@ -47,14 +47,16 @@ $default_nav_items = array(
 		'label'    => 'Company',
 		'url'      => '#company',
 		'children' => array(
-			array( 'label' => 'About TECH5 USA', 'url' => '#about' ),
-			array( 'label' => 'Certifications', 'url' => '#certifications' ),
-			array( 'label' => 'Careers', 'url' => '#careers' ),
-			array( 'label' => 'Events', 'url' => '#events' ),
-			array( 'label' => 'Blog', 'url' => '#blog' ),
+			array( 'label' => 'About TECH5 USA', 'url' => tech5_page_url( 'about-tech5-usa', '#about' ) ),
+			array( 'label' => 'Certifications', 'url' => tech5_page_url( 'certifications', home_url( '/certifications/' ) ) ),
+			array( 'label' => 'Careers', 'url' => tech5_page_url( 'careers', home_url( '/careers/' ) ) ),
+			array( 'label' => 'Events', 'url' => tech5_page_url( 'events', home_url( '/events/' ) ) ),
+			array( 'label' => 'Blog', 'url' => tech5_page_url( 'blog', home_url( '/blog/' ) ) ),
 		),
 	),
 );
+
+$nav_items = tech5_get_menu_tree( 'primary', $default_nav_items );
 ?>
 
 <header id="masthead" class="site-header fixed top-0 left-0 right-0 z-40 text-text-inverse">
@@ -77,59 +79,48 @@ $default_nav_items = array(
 		<!-- Desktop Navigation -->
 		<nav aria-label="<?php esc_attr_e( 'Primary Navigation', 'tech5' ); ?>" class="hidden xl:flex items-center gap-[18px] ml-auto whitespace-nowrap">
 			<?php
-			if ( has_nav_menu( 'primary' ) ) {
-				wp_nav_menu(
-					array(
-						'theme_location' => 'primary',
-						'container'      => false,
-						'menu_class'     => 'flex items-center gap-[18px] list-none m-0 p-0',
-						'depth'          => 2,
-					)
-				);
-			} else {
-				foreach ( $default_nav_items as $index => $item ) :
-					if ( ! empty( $item['children'] ) ) :
-						$panel_id = 'tech5-dropdown-' . $index;
-						?>
-						<div class="relative" data-tech5-dropdown>
-							<button
-								type="button"
-								class="nav-link-inverse inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0"
-								aria-expanded="false"
-								aria-controls="<?php echo esc_attr( $panel_id ); ?>"
-								data-tech5-dropdown-trigger
-							>
-								<span><?php echo esc_html( $item['label'] ); ?></span>
-								<?php echo tech5_icon( 'ui/chevron-down', 'w-3.5 h-3.5 text-white' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</button>
-							<div
-								id="<?php echo esc_attr( $panel_id ); ?>"
-								class="hidden absolute left-0 top-full mt-3 min-w-[210px] rounded-md border border-border bg-surface p-2 shadow-md"
-							>
-								<?php foreach ( $item['children'] as $child ) : ?>
-									<a
-										href="<?php echo esc_url( $child['url'] ); ?>"
-										class="block rounded-sm px-3 py-2 font-display text-[14px] font-semibold text-secondary-dark hover:bg-surface-tertiary hover:text-primary transition-colors no-underline"
-									>
-										<?php echo esc_html( $child['label'] ); ?>
-									</a>
-								<?php endforeach; ?>
-							</div>
+			foreach ( $nav_items as $index => $item ) :
+				if ( ! empty( $item['children'] ) ) :
+					$panel_id = 'tech5-dropdown-' . $index;
+					?>
+					<div class="relative" data-tech5-dropdown>
+						<button
+							type="button"
+							class="nav-link-inverse inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0"
+							aria-expanded="false"
+							aria-controls="<?php echo esc_attr( $panel_id ); ?>"
+							data-tech5-dropdown-trigger
+						>
+							<span><?php echo esc_html( $item['label'] ); ?></span>
+							<?php echo tech5_icon( 'ui/chevron-down', 'w-3.5 h-3.5 text-white' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</button>
+						<div
+							id="<?php echo esc_attr( $panel_id ); ?>"
+							class="hidden absolute left-0 top-full mt-3 min-w-[210px] rounded-md border border-border bg-surface p-2 shadow-md"
+						>
+							<?php foreach ( $item['children'] as $child ) : ?>
+								<a
+									href="<?php echo esc_url( $child['url'] ); ?>"
+									class="block rounded-sm px-3 py-2 font-display text-[14px] font-semibold text-secondary-dark hover:bg-surface-tertiary hover:text-primary transition-colors no-underline"
+								>
+									<?php echo esc_html( $child['label'] ); ?>
+								</a>
+							<?php endforeach; ?>
 						</div>
-					<?php else : ?>
-						<a href="<?php echo esc_url( $item['url'] ); ?>" class="nav-link-inverse">
-							<?php echo esc_html( $item['label'] ); ?>
-						</a>
-					<?php endif;
-				endforeach;
-			}
+					</div>
+				<?php else : ?>
+					<a href="<?php echo esc_url( $item['url'] ); ?>" class="nav-link-inverse">
+						<?php echo esc_html( $item['label'] ); ?>
+					</a>
+				<?php endif;
+			endforeach;
 			?>
 		</nav>
 
 		<!-- Desktop Actions (Outline White Buttons + Search Icon, matching Figma 724:4072) -->
 		<div class="hidden xl:flex shrink-0 items-center gap-3">
 			<a href="#contact-sales" class="btn btn-header-outline min-w-[145px]">Contact Sales</a>
-			<a href="#contact-support" class="btn btn-header-outline min-w-[145px]">Contact Support</a>
+			<a href="<?php echo esc_url( tech5_page_url( 'technical-support', home_url( '/technical-support/' ) ) ); ?>" class="btn btn-header-outline min-w-[145px]">Contact Support</a>
 			<button
 				type="button"
 				class="inline-flex h-10 w-10 items-center justify-center rounded-md text-white hover:bg-white/10 transition-colors cursor-pointer bg-transparent border-0"
@@ -164,7 +155,7 @@ $default_nav_items = array(
 	<div id="tech5-mobile-drawer" data-tech5-mobile-menu class="hidden xl:hidden border-t border-white/15 bg-primary-dark shadow-md">
 		<div class="tech5-container py-6 space-y-6">
 			<nav aria-label="<?php esc_attr_e( 'Mobile Navigation', 'tech5' ); ?>" class="flex flex-col gap-4">
-				<?php foreach ( $default_nav_items as $index => $item ) : ?>
+				<?php foreach ( $nav_items as $index => $item ) : ?>
 					<?php if ( ! empty( $item['children'] ) ) : ?>
 						<?php $mobile_panel_id = 'tech5-mobile-dropdown-' . $index; ?>
 						<div data-tech5-dropdown>
@@ -196,7 +187,7 @@ $default_nav_items = array(
 
 			<div class="flex flex-col sm:flex-row gap-3 border-t border-white/15 pt-5">
 				<a href="#contact-sales" class="btn btn-header-outline w-full sm:w-auto">Contact Sales</a>
-				<a href="#contact-support" class="btn btn-header-outline w-full sm:w-auto">Contact Support</a>
+				<a href="<?php echo esc_url( tech5_page_url( 'technical-support', home_url( '/technical-support/' ) ) ); ?>" class="btn btn-header-outline w-full sm:w-auto">Contact Support</a>
 			</div>
 		</div>
 	</div>
