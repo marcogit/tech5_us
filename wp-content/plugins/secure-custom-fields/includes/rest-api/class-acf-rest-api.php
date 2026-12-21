@@ -43,6 +43,7 @@ class ACF_Rest_Api {
 		// Priority 9 runs before rest_handle_options_request (priority 10).
 		add_filter( 'rest_pre_dispatch', array( $this, 'initialize' ), 9, 3 );
 		add_action( 'rest_api_init', array( $this, 'register_field' ) );
+		add_filter( 'rest_dispatch_request', array( $this, 'validate_rest_fields' ), 10, 2 );
 		add_filter( 'rest_endpoints', array( $this, 'enrich_options_endpoint_args' ) );
 	}
 
@@ -376,8 +377,7 @@ class ACF_Rest_Api {
 	}
 
 	/**
-	 * Validate the request args. Mostly a wrapper for `rest_validate_request_arg()`, but also
-	 * fires off a filter, so we can add some custom validation for specific fields.
+	 * Validate the request args against the schema, with `rest_validate_request_arg()`.
 	 *
 	 * This will likely no longer be needed once WordPress implements something like `validate_callback`
 	 * and `sanitize_callback` for nested schema properties, see:
@@ -390,14 +390,28 @@ class ACF_Rest_Api {
 	 * @return boolean|WP_Error
 	 */
 	public function validate_rest_arg( $value, $request, $param ) {
-		// Validate all fields with default WordPress validation first.
-		$valid = rest_validate_request_arg( $value, $request, $param );
+		// WordPress validates arguments before the route's permission check, so the field validators run later, in validate_rest_fields().
+		return rest_validate_request_arg( $value, $request, $param );
+	}
 
-		if ( true !== $valid ) {
-			return $valid;
+	/**
+	 * Runs the field validators on the `acf` argument after the route's permission check.
+	 *
+	 * @since SCF 6.9.12
+	 *
+	 * @param mixed           $result  The dispatch result, or null to let the route handle the request.
+	 * @param WP_REST_Request $request The request.
+	 * @return mixed The unchanged result, or a 400 error if a value isn't valid.
+	 */
+	public function validate_rest_fields( $result, $request ) {
+		$args  = $request->get_attributes()['args'] ?? array();
+		$value = $request->get_param( 'acf' );
+
+		if ( null !== $result || null === $value || array( $this, 'validate_rest_arg' ) !== ( $args['acf']['validate_callback'] ?? null ) ) {
+			return $result;
 		}
 
-		foreach ( $value as $field_name => $field_value ) {
+		foreach ( (array) $value as $field_name => $field_value ) {
 			$field = acf_get_field( $field_name );
 
 			if ( ! $field ) {
@@ -415,12 +429,27 @@ class ACF_Rest_Api {
 			 */
 			$valid = apply_filters( 'acf/validate_rest_value/type=' . $field['type'], true, $field_value, $field );
 
-			if ( true !== $valid ) {
-				return $valid;
+			if ( true === $valid ) {
+				continue;
 			}
+
+			// Same response WordPress gives when an argument's validate_callback fails.
+			$params  = array( 'acf' => is_wp_error( $valid ) ? implode( ' ', $valid->get_error_messages() ) : __( 'Invalid parameter.', 'secure-custom-fields' ) );
+			$details = is_wp_error( $valid ) ? array( 'acf' => rest_convert_error_to_response( $valid )->get_data() ) : array();
+
+			return new WP_Error(
+				'rest_invalid_param',
+				/* translators: %s: List of invalid parameters. */
+				sprintf( __( 'Invalid parameter(s): %s', 'secure-custom-fields' ), 'acf' ),
+				array(
+					'status'  => 400,
+					'params'  => $params,
+					'details' => $details,
+				)
+			);
 		}
 
-		return true;
+		return $result;
 	}
 
 	/**
@@ -601,21 +630,48 @@ class ACF_Rest_Api {
 				$data = wp_kses_post_deep( $data );
 			}
 
+			// Find the field matching each incoming field name. validate_rest_arg() looks fields up by name only, so
+			// validate each value again against the field it is saved to, such as a mapped key or a seamless clone.
+			$updates = array();
+			foreach ( $data as $param => $value ) {
+				$field_name = $param;
+
+				// If the field name has a key explicitly mapped to it, use the field key to find the field.
+				if ( isset( $field_key_map[ $field_name ] ) ) {
+					$field_name = $field_key_map[ $field_name ];
+				}
+
+				$field = acf_search_fields( $field_name, $all_fields );
+				if ( ! $field ) {
+					continue;
+				}
+
+				// The request schema only checked values sent under the field's own name.
+				if ( $param !== $field['name'] ) {
+					$valid = rest_validate_value_from_schema( $value, acf_get_field_rest_schema( $field ), $param );
+					if ( is_wp_error( $valid ) ) {
+						$valid->add_data( array( 'status' => 400 ) );
+						return $valid;
+					}
+				}
+
+				/** This filter is documented in includes/rest-api/class-acf-rest-api.php */
+				$valid = apply_filters( 'acf/validate_rest_value/type=' . $field['type'], true, $value, $field );
+				if ( true !== $valid ) {
+					/* translators: %s: field name */
+					$message = is_wp_error( $valid ) ? $valid->get_error_message() : sprintf( __( '%s is not valid.', 'secure-custom-fields' ), $param );
+
+					// Field validators don't set a status, so the REST server would answer 500.
+					return new WP_Error( 'rest_invalid_param', $message, array( 'status' => 400 ) );
+				}
+
+				$updates[] = array( $value, $field );
+			}
+
 			_acf_save_submitted_values(
-				function () use ( $data, $field_key_map, $all_fields, $post_id ) {
-					// Loop through the inbound data payload, find the field matching the incoming field name, and
-					// update the field.
-					foreach ( $data as $field_name => $value ) {
-
-						// If the field name has a key explicitly mapped to it, use the field key to find the field.
-						if ( isset( $field_key_map[ $field_name ] ) ) {
-							$field_name = $field_key_map[ $field_name ];
-						}
-
-						$field = acf_search_fields( $field_name, $all_fields );
-						if ( $field ) {
-							acf_update_value( $value, $post_id, $field );
-						}
+				function () use ( $updates, $post_id ) {
+					foreach ( $updates as list( $value, $field ) ) {
+						acf_update_value( $value, $post_id, $field );
 					}
 				}
 			);

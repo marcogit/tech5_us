@@ -211,6 +211,12 @@ if ( ! class_exists( 'acf_field_wysiwyg' ) ) :
 				$field['media_upload'] = 0;
 			}
 
+			// The Visual editor turns its own placeholders back into markup when it saves, so a value that holds one only gets the Text editor.
+			if ( is_string( $field['value'] ) && preg_match( '/mce:protected|data-(?:mce-|wp-preserve|wp-media|wpview-)/i', html_entity_decode( $field['value'], ENT_QUOTES | ENT_HTML5 ) ) ) {
+				$default_editor = 'html';
+				$show_tabs      = false;
+			}
+
 			// mode
 			$switch_class = ( $default_editor === 'html' ) ? 'html-active' : 'tmce-active';
 
@@ -225,6 +231,8 @@ if ( ! class_exists( 'acf_field_wysiwyg' ) ) :
 				'id'           => 'wp-' . $id . '-wrap',
 				'class'        => 'acf-editor-wrap wp-core-ui wp-editor-wrap ' . $switch_class,
 				'data-toolbar' => $field['toolbar'],
+				// The script only starts editors with this attribute. kses strips attributes that don't start with "data-", so values and posts can't add it.
+				'scf-editor'   => '',
 			);
 
 			// delay
@@ -386,9 +394,14 @@ if ( ! class_exists( 'acf_field_wysiwyg' ) ) :
 		 * @return mixed   $value       The modified value
 		 */
 		public function format_value( $value, $post_id, $field, $escape_html ) {
-			// Bail early if no value or not a string.
-			if ( empty( $value ) || ! is_string( $value ) ) {
+			// Bail early if no value.
+			if ( empty( $value ) ) {
 				return $value;
+			}
+
+			// A non-string value can't run through acf_the_content (where escaping is hooked), so escape it directly.
+			if ( ! is_string( $value ) ) {
+				return $escape_html ? map_deep( $value, 'acf_esc_html' ) : $value;
 			}
 
 			if ( $escape_html ) {

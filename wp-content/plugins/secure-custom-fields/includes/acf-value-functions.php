@@ -4,6 +4,26 @@
 acf_register_store( 'values' )->prop( 'multisite', true );
 
 /**
+ * Returns the key a value is cached under in the "values" store.
+ *
+ * Escapes ":" so a field named "link:escaped" can't share a key with the escaped value of "link".
+ *
+ * @since SCF 6.9.12
+ *
+ * @param integer|string $post_id    The post id.
+ * @param string         $field_name The field name.
+ * @param string         $format     Optional. Empty for the raw value, or "formatted" or "escaped".
+ * @return string The cache key.
+ */
+function scf_get_value_cache_key( $post_id, $field_name, $format = '' ) {
+	$search  = array( '%', ':' );
+	$replace = array( '%25', '%3A' );
+	$key     = str_replace( $search, $replace, (string) $post_id ) . ':' . str_replace( $search, $replace, (string) $field_name );
+
+	return '' === $format ? $key : "$key:$format";
+}
+
+/**
  * acf_get_reference
  *
  * Retrieves the field key for a given field name and post_id.
@@ -54,6 +74,26 @@ function acf_get_reference( $field_name, $post_id ) {
 	 * @param   (int|string) $post_id The post ID where meta is stored.
 	 */
 	return apply_filters( 'acf/load_reference', $reference, $field_name, $post_id );
+}
+
+/**
+ * Checks that the value stored under a field's name was saved by this field.
+ *
+ * Values are stored by field name, so fields of the same name share one meta key. A field selected by key
+ * is found whatever the post_id is, and the stored reference says which field key saved the value.
+ *
+ * @since SCF 6.9.11
+ *
+ * @param array $field   The field array.
+ * @param mixed $post_id The post_id of which the value is saved against.
+ * @return boolean False if the stored reference names another field.
+ */
+function scf_field_owns_stored_value( $field, $post_id ) {
+	$reference = acf_get_reference( $field['name'], $post_id );
+	$key       = isset( $field['__key'] ) ? $field['__key'] : $field['key'];
+
+	// A seamless clone references its own key followed by the key of the field it clones.
+	return ! $reference || $reference === $key || str_ends_with( $reference, '_' . $key );
 }
 
 /**
@@ -108,12 +148,13 @@ function acf_get_value( $post_id, $field ) {
 	}
 
 	// Load Store.
-	$store = acf_get_store( 'values' );
+	$store      = acf_get_store( 'values' );
+	$cache_name = scf_get_value_cache_key( $post_id, $field_name );
 
 	// If we're allowing load, check the store or load value from database.
 	if ( $allow_load ) {
-		if ( $store->has( "$post_id:$field_name" ) ) {
-			return $store->get( "$post_id:$field_name" );
+		if ( $store->has( $cache_name ) ) {
+			return $store->get( $cache_name );
 		}
 
 		$value = acf_get_metadata_by_field( $post_id, $field );
@@ -138,7 +179,7 @@ function acf_get_value( $post_id, $field ) {
 
 	// Update store if we allowed the value load.
 	if ( $allow_load ) {
-		$store->set( "$post_id:$field_name", $value );
+		$store->set( $cache_name, $value );
 	}
 
 	// Return value.
@@ -170,7 +211,7 @@ function acf_format_value( $value, $post_id, $field, $escape_html = false ) {
 
 	// Get field name.
 	$field_name = $field['name'];
-	$cache_name = $escape_html ? "$post_id:$field_name:escaped" : "$post_id:$field_name:formatted";
+	$cache_name = scf_get_value_cache_key( $post_id, $field_name, $escape_html ? 'escaped' : 'formatted' );
 
 	// Check store.
 	$store = acf_get_store( 'values' );
@@ -296,9 +337,9 @@ function acf_flush_value_cache( $post_id = 0, $field_name = '' ) {
 
 	// Delete stored data.
 	acf_get_store( 'values' )
-		->remove( "$post_id:$field_name" )
-		->remove( "$post_id:$field_name:formatted" )
-		->remove( "$post_id:$field_name:escaped" );
+		->remove( scf_get_value_cache_key( $post_id, $field_name ) )
+		->remove( scf_get_value_cache_key( $post_id, $field_name, 'formatted' ) )
+		->remove( scf_get_value_cache_key( $post_id, $field_name, 'escaped' ) );
 }
 
 /**

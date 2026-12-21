@@ -169,6 +169,9 @@ if ( ! class_exists( 'acf_field_clone' ) ) :
 				// replace this clone field with sub fields
 				--$i;
 				array_splice( $fields, $i, 1, $field['sub_fields'] );
+
+				// The splice changes the list length, so update the loop bound.
+				$count = count( $fields );
 			}
 
 			// return
@@ -1191,6 +1194,11 @@ if ( ! class_exists( 'acf_field_clone' ) ) :
 				// get sub field
 				$sub_field = $field['sub_fields'][ $i ];
 				$k         = $sub_field['key'];
+
+				// accept the same inputs as update_value: key, then name
+				if ( ! isset( $value[ $k ] ) && isset( $value[ $sub_field['_name'] ] ) ) {
+					$k = $sub_field['_name'];
+				}
 
 				// bail early if value not set (conditional logic?)
 				if ( ! isset( $value[ $k ] ) ) {

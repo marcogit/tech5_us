@@ -2,7 +2,7 @@
 /*!********************************************!*\
   !*** ./assets/src/js/pro/acf-datastore.js ***!
   \********************************************/
-/* global acf, ajaxurl, jQuery */
+/* global acf, jQuery */
 (() => {
   'use strict';
 
@@ -473,7 +473,7 @@
     const fieldType = field.get('type');
     const fieldKey = field.get('key');
     const nonce = field.get('nonce');
-    if (!fieldType || !fieldKey || !nonce || !window.ajaxurl) {
+    if (!fieldType || !fieldKey || !nonce || !acf.get('ajaxurl')) {
       return null;
     }
     const body = new FormData();
@@ -482,7 +482,7 @@
     body.append('nonce', nonce);
     body.append('include', String(value));
     try {
-      const response = await fetch(ajaxurl, {
+      const response = await fetch(acf.get('ajaxurl'), {
         method: 'POST',
         credentials: 'same-origin',
         body
@@ -800,6 +800,19 @@
       },
       listenToDOM() {
         acf.addAction('change_field', this.onFieldChange, 10, this);
+        // Nothing fires change_field, so listen for input changes
+        // directly, skipping fields the store doesn't track (blocks).
+        jQuery(document).on('change', event => {
+          const $field = acf.findClosestField(jQuery(event.target));
+          if (!$field.length) {
+            return;
+          }
+          const field = acf.getField($field);
+          const store = wp.data.select(STORE_NAME);
+          if (store.getField(getTopLevelFieldKey(field))) {
+            this.onFieldChange(field);
+          }
+        });
         acf.addAction('append_field', this.onFieldStructureChange, 10, this);
         acf.addAction('remove_field', this.onFieldStructureChange, 10, this);
         acf.addAction('sortstop_field', this.onFieldStructureChange, 10, this);
