@@ -46,10 +46,18 @@ npm run theme:build
 
 ---
 
-## Documentation Index
+## Documentation
 
-- **[Technical Documentation](docs/TECHNICAL-DOCUMENTATION.md)** — Full architecture guide: local setup, theme structure, Tailwind CSS v4 tokens, Gutenberg & SCF workflows, shared database management, migration commands, Private Site Mode, and Railway CI/CD.
-- **[Figma Design System Tokens](docs/FIGMA-DESIGN-SYSTEM.md)** — Color palette, typography scale, buttons, spacing, radii, and elevation tokens.
-- **[Figma Design Audit & Discrepancies](docs/FIGMA-AUDIT-INCONSISTENCIES.md)** — Audit comparing Figma documentation frames vs. production screens.
-- **[Assets Inventory](docs/ASSETS-INVENTORY.md)** — Organized SVG/PNG catalog (`Phase A` UI/domain/social icons, `Phase B` vector biometrics/hero/backgrounds/infographics, `Phase C` page visuals).
-- **Internal Credentials (Local Only):** `docs/INTERNAL-ACCESS.local.md` *(excluded from Git via `*.local.md` in `.gitignore`)*.
+All project documentation is centralized below and also browsable in [`docs/`](docs/README.md):
+
+| Document | Description |
+| :--- | :--- |
+| **[New Pages, Blocks & Features](docs/SITE-PAGES-AND-FEATURES.md)** | Summary of Blog, Events, Certifications, Careers (BambooHR sync), Technical Support (CF7 + Flamingo + WP Mail SMTP), Privacy Policy, Menus, Favicons, and normalized group styles. |
+| **[Custom Blocks & Hero Banner Guide](BLOCKS-AND-HERO-GUIDE.md)** | Reference for every custom `Tech5` Gutenberg block (`glass-card`, `header-box`, `quote-box`, `certification-card`, `contact-flash`, `timeline`, `cta`, etc.) and Hero Banner management. |
+| **[Media Library Assets Inventory](ASSETS-LIBRARY-INVENTORY.md)** | Complete catalog of all 86 deduplicated Figma assets organized under `wp-content/uploads/tech5-assets/` with WordPress Media Library IDs. |
+| **[Technical Documentation](docs/TECHNICAL-DOCUMENTATION.md)** | Full architecture guide: local setup, theme structure, Tailwind CSS v4 tokens, shared Railway MySQL database, Private Site Mode, and Railway CI/CD. |
+| **[Figma Design System Tokens](docs/FIGMA-DESIGN-SYSTEM.md)** | Color palette, typography scale, buttons, spacing, radii, and elevation tokens. |
+| **[Figma Design Audit & Discrepancies](docs/FIGMA-AUDIT-INCONSISTENCIES.md)** | Audit comparing Figma documentation frames vs. production screens. |
+| **[Theme Assets Inventory](docs/ASSETS-INVENTORY.md)** | Organized theme SVG/PNG icon and graphic catalog. |
+
+> **Internal Credentials (Local Only):** `docs/INTERNAL-ACCESS.local.md` *(excluded from Git via `*.local.md` in `.gitignore`)*.

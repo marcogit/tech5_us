@@ -1,0 +1,16 @@
+# TECH5 USA — Project Documentation Hub
+
+Single-entry index to all technical, design, block, and asset documentation in this repository.
+
+## Core Guides
+
+- **[New Pages, Blocks & Features](SITE-PAGES-AND-FEATURES.md)** — Latest implementation guide covering `Blog`, `Events`, `Certifications`, `Careers` (BambooHR auto-sync), `Technical Support` (Contact Form 7 + Flamingo + WP Mail SMTP + reCAPTCHA v2), `Privacy Policy`, WordPress native Menus, Favicons, and normalized `core/group` styles.
+- **[Custom Blocks & Hero Banner Guide](../BLOCKS-AND-HERO-GUIDE.md)** — Detailed usage guide for every custom `Tech5` Gutenberg block and Hero Banner pattern.
+- **[Technical Documentation](TECHNICAL-DOCUMENTATION.md)** — Local environment setup, theme architecture, Tailwind CSS v4 build, shared Railway MySQL database, Private Site Mode, and Railway deployment.
+
+## Design System & Assets
+
+- **[Media Library Assets Inventory](../ASSETS-LIBRARY-INVENTORY.md)** — Full inventory of the 86 Figma assets registered in the WordPress Media Library (`wp-content/uploads/tech5-assets/`).
+- **[Figma Design System Tokens](FIGMA-DESIGN-SYSTEM.md)** — Color palette, typography scale, buttons, spacing, radii, and elevation tokens.
+- **[Figma Design Audit & Discrepancies](FIGMA-AUDIT-INCONSISTENCIES.md)** — Audit of Figma documentation frames vs. production screens.
+- **[Theme Assets Inventory](ASSETS-INVENTORY.md)** — Theme SVG icons, graphics, and brand assets catalog.
