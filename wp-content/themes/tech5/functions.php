@@ -331,3 +331,5 @@ function tech5_get_menu_tree( $location, $fallback = array() ) {
 
 	return ! empty( $tree ) ? $tree : $fallback;
 }
+
+require_once get_template_directory() . '/inc/customizer.php';

@@ -18,30 +18,39 @@ $default_footer_links = array(
 
 $footer_links = tech5_get_menu_tree( 'footer', $default_footer_links );
 
+$footer_copyright = get_theme_mod( 'tech5_footer_copyright', '© {year} TECH5®. All Rights Reserved.' );
+$footer_copyright = str_replace( '{year}', gmdate( 'Y' ), $footer_copyright );
+
+$footer_privacy_label = get_theme_mod( 'tech5_footer_privacy_label', 'TECH5 Privacy and Cookies Policy' );
+$footer_privacy_url   = get_theme_mod( 'tech5_footer_privacy_url', '' );
+if ( '' === trim( (string) $footer_privacy_url ) ) {
+	$footer_privacy_url = tech5_page_url( 'privacy-policy', home_url( '/privacy-policy/' ) );
+}
+
 $social_links = array(
 	array(
 		'label' => 'TECH5 Updates & Alerts',
-		'url'   => '#alerts',
+		'url'   => get_theme_mod( 'tech5_footer_social_alerts', '#alerts' ),
 		'icon'  => 'bell.svg',
 	),
 	array(
 		'label' => 'TECH5 on YouTube',
-		'url'   => 'https://www.youtube.com/',
+		'url'   => get_theme_mod( 'tech5_footer_social_youtube', 'https://www.youtube.com/' ),
 		'icon'  => 'youtube.svg',
 	),
 	array(
 		'label' => 'TECH5 on LinkedIn',
-		'url'   => 'https://www.linkedin.com/',
+		'url'   => get_theme_mod( 'tech5_footer_social_linkedin', 'https://www.linkedin.com/' ),
 		'icon'  => 'linkedin.svg',
 	),
 	array(
 		'label' => 'TECH5 on X',
-		'url'   => 'https://x.com/',
+		'url'   => get_theme_mod( 'tech5_footer_social_x', 'https://x.com/' ),
 		'icon'  => 'x.svg',
 	),
 	array(
 		'label' => 'TECH5 on Facebook',
-		'url'   => 'https://www.facebook.com/',
+		'url'   => get_theme_mod( 'tech5_footer_social_facebook', 'https://www.facebook.com/' ),
 		'icon'  => 'facebook.svg',
 	),
 );
@@ -82,18 +91,23 @@ $social_links = array(
 
 		<!-- Bottom Centered Legal + Social Row -->
 		<div class="flex flex-col items-center text-center">
-			<p class="m-0 font-display text-[16px] font-normal leading-[1.5] text-text-tertiary">
-				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> TECH5&reg;. All Rights Reserved.
-			</p>
-			<a
-				href="<?php echo esc_url( tech5_page_url( 'privacy-policy', home_url( '/privacy-policy/' ) ) ); ?>"
-				class="mt-0.5 font-display text-[16px] lg:text-[18px] font-bold leading-[1.5] text-secondary-dark hover:text-accent transition-colors no-underline"
-			>
-				TECH5 Privacy and Cookies Policy
-			</a>
+			<?php if ( '' !== trim( (string) $footer_copyright ) ) : ?>
+				<p class="m-0 font-display text-[16px] font-normal leading-[1.5] text-text-tertiary">
+					<?php echo esc_html( $footer_copyright ); ?>
+				</p>
+			<?php endif; ?>
+			<?php if ( '' !== trim( (string) $footer_privacy_label ) ) : ?>
+				<a
+					href="<?php echo esc_url( $footer_privacy_url ); ?>"
+					class="mt-0.5 font-display text-[16px] lg:text-[18px] font-bold leading-[1.5] text-secondary-dark hover:text-accent transition-colors no-underline"
+				>
+					<?php echo esc_html( $footer_privacy_label ); ?>
+				</a>
+			<?php endif; ?>
 
 			<div class="mt-6 flex items-center justify-center gap-4">
 				<?php foreach ( $social_links as $social ) : ?>
+					<?php if ( '' === trim( (string) $social['url'] ) ) : continue; endif; ?>
 					<a
 						href="<?php echo esc_url( $social['url'] ); ?>"
 						aria-label="<?php echo esc_attr( $social['label'] ); ?>"
