@@ -1,6 +1,6 @@
 # TECH5 US — New Pages, Blocks & Functionalities Documentation
 
-Last updated: December 21, 2026
+Last updated: December 22, 2026
 
 ## 1. New Pages Created
 
@@ -51,6 +51,12 @@ Available directly in the Gutenberg **Styles** panel:
 
 ## 4. Menus, Support Form, Favicons & Visual Polish
 
+- **Footer Settings (`inc/customizer.php`, `template-parts/site-footer.php`)**:
+  - Editable in WP Admin under **Appearance → Customize → `Footer Settings`**:
+    - **Copyright Text** (`tech5_footer_copyright`, supports `{year}` placeholder for dynamic current year; default `© {year} TECH5®. All Rights Reserved.`).
+    - **Privacy Link Text** (`tech5_footer_privacy_label`, default `TECH5 Privacy and Cookies Policy`).
+    - **Privacy Link URL** (`tech5_footer_privacy_url`, optional override; defaults to `/privacy-policy/`).
+    - **Social Media URLs** (`tech5_footer_social_alerts`, `youtube`, `linkedin`, `x`, `facebook` — leaving any URL blank hides its icon).
 - **WordPress Native Menus (`functions.php`, `site-header.php`, `site-footer.php`)**:
   - `tech5_get_menu_tree()` reads `Primary Navigation` and `Footer Navigation` from **Appearance → Menus** while preserving the exact Figma markup, dropdowns, and mobile drawer.
 - **Support Form (`Technical Support`)**:
