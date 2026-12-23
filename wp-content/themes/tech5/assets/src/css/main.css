@@ -3308,6 +3308,90 @@
     font-size: 12px;
     margin-top: 4px;
   }
+
+  /* Special Block 01 — T5-Capture Dynamic Overlay Graphic */
+  .tech5-special-block-01 {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 1 / 1;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: #ffffff;
+  }
+
+  .tech5-special-block-01__bg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .tech5-special-stat {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(221, 231, 242, 0.75);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    box-sizing: border-box;
+    z-index: 2;
+  }
+
+  .tech5-special-stat.is-pos-1 {
+    left: 3.75%;
+    top: 5.47%;
+    width: 28.28%;
+    min-height: 14.22%;
+  }
+
+  .tech5-special-stat.is-pos-2 {
+    left: 63.9%;
+    top: 22.97%;
+    width: 27.34%;
+    min-height: 14.22%;
+  }
+
+  .tech5-special-stat.is-pos-3 {
+    left: 70%;
+    top: 54.53%;
+    width: 27.34%;
+    min-height: 14.22%;
+  }
+
+  p.tech5-special-stat__value,
+  .tech5-special-stat__value {
+    margin: 0 !important;
+    font-family: "Inter", "Montserrat", sans-serif;
+    font-size: clamp(18px, 3.2vw, 32px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-secondary-default, #006767);
+    white-space: nowrap;
+  }
+
+  p.tech5-special-stat__label,
+  .tech5-special-stat__label {
+    margin: 4px 0 0 !important;
+    font-family: "Inter", "Montserrat", sans-serif;
+    font-size: clamp(9px, 1.3vw, 14px);
+    font-weight: 400;
+    line-height: 1.25;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

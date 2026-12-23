@@ -1554,4 +1554,211 @@
 			return null;
 		}
 	} );
+
+	var SPECIAL_01_DEFAULT_BG = '/wp-content/uploads/tech5-assets/sections/special-block-01-t5-capture-bg.png';
+
+	blocks.registerBlockType( 'tech5/special-block-01-t5-capture', {
+		apiVersion: 3,
+		title: 'Special Block 01 — T5-Capture',
+		description: 'Interactive T5-Capture graphic with editable stat badges overlaid on the background image.',
+		category: 'tech5',
+		icon: 'chart-bar',
+		keywords: [ 'tech5', 'special', 'capture', 'stats', 'graphic', 'overlay' ],
+		attributes: {
+			bgUrl: {
+				type: 'string',
+				default: SPECIAL_01_DEFAULT_BG
+			},
+			bgId: {
+				type: 'number',
+				default: 510
+			},
+			stat1Value: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat.is-pos-1 .tech5-special-stat__value',
+				default: '+50%'
+			},
+			stat1Label: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat.is-pos-1 .tech5-special-stat__label',
+				default: 'FASTER PROCESSING'
+			},
+			stat2Value: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat.is-pos-2 .tech5-special-stat__value',
+				default: '99%'
+			},
+			stat2Label: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat.is-pos-2 .tech5-special-stat__label',
+				default: 'HIGHER ACCURACY'
+			},
+			stat3Value: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat.is-pos-3 .tech5-special-stat__value',
+				default: '100%'
+			},
+			stat3Label: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat.is-pos-3 .tech5-special-stat__label',
+				default: 'COMPLIANCE'
+			}
+		},
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function ( props ) {
+			var a = props.attributes;
+			var bgUrl = a.bgUrl || SPECIAL_01_DEFAULT_BG;
+			var MediaUpload = wp.blockEditor.MediaUpload;
+			var MediaUploadCheck = wp.blockEditor.MediaUploadCheck;
+
+			var blockProps = useBlockProps( {
+				className: 'tech5-special-block-01'
+			} );
+
+			function renderEditableBadge( posClass, valKey, labelKey, valPlaceholder, labelPlaceholder ) {
+				return el(
+					'div',
+					{ className: 'tech5-special-stat ' + posClass },
+					el( RichText, {
+						tagName: 'p',
+						className: 'tech5-special-stat__value',
+						value: a[ valKey ],
+						allowedFormats: [],
+						placeholder: valPlaceholder,
+						onChange: function ( val ) {
+							var patch = {};
+							patch[ valKey ] = val;
+							props.setAttributes( patch );
+						}
+					} ),
+					el( RichText, {
+						tagName: 'p',
+						className: 'tech5-special-stat__label',
+						value: a[ labelKey ],
+						allowedFormats: [],
+						placeholder: labelPlaceholder,
+						onChange: function ( val ) {
+							var patch = {};
+							patch[ labelKey ] = val;
+							props.setAttributes( patch );
+						}
+					} )
+				);
+			}
+
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: 'Background Graphic', initialOpen: true },
+						el(
+							MediaUploadCheck,
+							null,
+							el( MediaUpload, {
+								onSelect: function ( media ) {
+									if ( media && media.url ) {
+										props.setAttributes( {
+											bgUrl: media.url,
+											bgId: media.id || 0
+										} );
+									}
+								},
+								allowedTypes: [ 'image' ],
+								value: a.bgId,
+								render: function ( obj ) {
+									return el(
+										Button,
+										{
+											variant: 'secondary',
+											onClick: obj.open,
+											style: { marginRight: '8px' }
+										},
+										'Change Background Image'
+									);
+								}
+							} )
+						),
+						el(
+							Button,
+							{
+								variant: 'tertiary',
+								isDestructive: true,
+								onClick: function () {
+									props.setAttributes( {
+										bgUrl: SPECIAL_01_DEFAULT_BG,
+										bgId: 510
+									} );
+								}
+							},
+							'Reset'
+						)
+					)
+				),
+				el(
+					'div',
+					blockProps,
+					el( 'img', {
+						src: bgUrl,
+						alt: 'T5-Capture biometric enrollment metrics',
+						className: 'tech5-special-block-01__bg'
+					} ),
+					renderEditableBadge( 'is-pos-1', 'stat1Value', 'stat1Label', '+50%', 'FASTER PROCESSING' ),
+					renderEditableBadge( 'is-pos-2', 'stat2Value', 'stat2Label', '99%', 'HIGHER ACCURACY' ),
+					renderEditableBadge( 'is-pos-3', 'stat3Value', 'stat3Label', '100%', 'COMPLIANCE' )
+				)
+			);
+		},
+		save: function ( props ) {
+			var a = props.attributes;
+			var bgUrl = a.bgUrl || SPECIAL_01_DEFAULT_BG;
+
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-special-block-01'
+			} );
+
+			function renderSavedBadge( posClass, valValue, labelValue ) {
+				return el(
+					'div',
+					{ className: 'tech5-special-stat ' + posClass },
+					el( RichText.Content, {
+						tagName: 'p',
+						className: 'tech5-special-stat__value',
+						value: valValue
+					} ),
+					el( RichText.Content, {
+						tagName: 'p',
+						className: 'tech5-special-stat__label',
+						value: labelValue
+					} )
+				);
+			}
+
+			return el(
+				'div',
+				blockProps,
+				el( 'img', {
+					src: bgUrl,
+					alt: 'T5-Capture biometric enrollment metrics',
+					className: 'tech5-special-block-01__bg'
+				} ),
+				renderSavedBadge( 'is-pos-1', a.stat1Value, a.stat1Label ),
+				renderSavedBadge( 'is-pos-2', a.stat2Value, a.stat2Label ),
+				renderSavedBadge( 'is-pos-3', a.stat3Value, a.stat3Label )
+			);
+		}
+	} );
 } )( window.wp.blocks, window.wp.element, window.wp.blockEditor, window.wp.components );
