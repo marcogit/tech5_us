@@ -1762,4 +1762,234 @@
 			);
 		}
 	} );
+
+	var SPECIAL_02_DEFAULT_BG = '/wp-content/uploads/tech5-assets/sections/special-block-02-t5-investigative-bg.png';
+	var SPECIAL_02_ICONS = {
+		records: '/wp-content/uploads/tech5-assets/icons/icon-sb02-folder-open.svg',
+		candidates: '/wp-content/uploads/tech5-assets/icons/icon-sb02-user-group.svg',
+		evidences: '/wp-content/uploads/tech5-assets/icons/icon-sb02-photograph.svg'
+	};
+
+	blocks.registerBlockType( 'tech5/special-block-02-t5-investigative', {
+		apiVersion: 3,
+		title: 'Special Block 02 — T5-Investigative',
+		description: 'Interactive T5-Investigative graphic with editable stat cards (Related Records, Candidates, Evidences).',
+		category: 'tech5',
+		icon: 'chart-bar',
+		keywords: [ 'tech5', 'special', 'investigative', 'investigate', 'stats', 'records' ],
+		attributes: {
+			bgUrl: {
+				type: 'string',
+				default: SPECIAL_02_DEFAULT_BG
+			},
+			bgId: {
+				type: 'number',
+				default: 517
+			},
+			stat1Value: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat-card.is-sb02-pos-1 .tech5-special-stat__value',
+				default: '5'
+			},
+			stat1Label: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat-card.is-sb02-pos-1 .tech5-special-stat-card__label',
+				default: 'Related Records'
+			},
+			stat2Value: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat-card.is-sb02-pos-2 .tech5-special-stat__value',
+				default: '12'
+			},
+			stat2Label: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat-card.is-sb02-pos-2 .tech5-special-stat-card__label',
+				default: 'Candidates'
+			},
+			stat3Value: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat-card.is-sb02-pos-3 .tech5-special-stat__value',
+				default: '3'
+			},
+			stat3Label: {
+				type: 'string',
+				source: 'html',
+				selector: '.tech5-special-stat-card.is-sb02-pos-3 .tech5-special-stat-card__label',
+				default: 'Evidences'
+			}
+		},
+		supports: {
+			html: false,
+			align: false
+		},
+		example: {},
+		edit: function ( props ) {
+			var a = props.attributes;
+			var bgUrl = a.bgUrl || SPECIAL_02_DEFAULT_BG;
+
+			var blockProps = useBlockProps( {
+				className: 'tech5-special-block-02'
+			} );
+
+			function renderEditableCard( posClass, iconUrl, valKey, labelKey, valPlaceholder, labelPlaceholder ) {
+				return el(
+					'div',
+					{ className: 'tech5-special-stat-card ' + posClass },
+					el(
+						'div',
+						{ className: 'tech5-special-stat-card__top' },
+						el( 'img', {
+							src: iconUrl,
+							alt: '',
+							className: 'tech5-special-stat-card__icon',
+							'aria-hidden': 'true'
+						} ),
+						el( RichText, {
+							tagName: 'p',
+							className: 'tech5-special-stat__value',
+							value: a[ valKey ],
+							allowedFormats: [],
+							placeholder: valPlaceholder,
+							onChange: function ( val ) {
+								var patch = {};
+								patch[ valKey ] = val;
+								props.setAttributes( patch );
+							}
+						} )
+					),
+					el( RichText, {
+						tagName: 'p',
+						className: 'tech5-special-stat-card__label',
+						value: a[ labelKey ],
+						allowedFormats: [],
+						placeholder: labelPlaceholder,
+						onChange: function ( val ) {
+							var patch = {};
+							patch[ labelKey ] = val;
+							props.setAttributes( patch );
+						}
+					} )
+				);
+			}
+
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: 'Background Graphic', initialOpen: true },
+						MediaUploadCheck && MediaUpload && el(
+							MediaUploadCheck,
+							null,
+							el( MediaUpload, {
+								onSelect: function ( media ) {
+									if ( media && media.url ) {
+										props.setAttributes( {
+											bgUrl: media.url,
+											bgId: media.id || 0
+										} );
+									}
+								},
+								allowedTypes: [ 'image' ],
+								value: a.bgId,
+								render: function ( obj ) {
+									return el(
+										Button,
+										{
+											variant: 'secondary',
+											onClick: obj.open,
+											style: { marginRight: '8px' }
+										},
+										'Change Background Image'
+									);
+								}
+							} )
+						),
+						Button && el(
+							Button,
+							{
+								variant: 'tertiary',
+								isDestructive: true,
+								onClick: function () {
+									props.setAttributes( {
+										bgUrl: SPECIAL_02_DEFAULT_BG,
+										bgId: 517
+									} );
+								}
+							},
+							'Reset'
+						)
+					)
+				),
+				el(
+					'div',
+					blockProps,
+					el( 'img', {
+						src: bgUrl,
+						alt: 'T5-Investigate biometric investigation workflow',
+						className: 'tech5-special-block-02__bg'
+					} ),
+					renderEditableCard( 'is-sb02-pos-1', SPECIAL_02_ICONS.records, 'stat1Value', 'stat1Label', '5', 'Related Records' ),
+					renderEditableCard( 'is-sb02-pos-2', SPECIAL_02_ICONS.candidates, 'stat2Value', 'stat2Label', '12', 'Candidates' ),
+					renderEditableCard( 'is-sb02-pos-3', SPECIAL_02_ICONS.evidences, 'stat3Value', 'stat3Label', '3', 'Evidences' )
+				)
+			);
+		},
+		save: function ( props ) {
+			var a = props.attributes;
+			var bgUrl = a.bgUrl || SPECIAL_02_DEFAULT_BG;
+
+			var blockProps = useBlockProps.save( {
+				className: 'tech5-special-block-02'
+			} );
+
+			function renderSavedCard( posClass, iconUrl, valValue, labelValue ) {
+				return el(
+					'div',
+					{ className: 'tech5-special-stat-card ' + posClass },
+					el(
+						'div',
+						{ className: 'tech5-special-stat-card__top' },
+						el( 'img', {
+							src: iconUrl,
+							alt: '',
+							className: 'tech5-special-stat-card__icon',
+							'aria-hidden': 'true'
+						} ),
+						el( RichText.Content, {
+							tagName: 'p',
+							className: 'tech5-special-stat__value',
+							value: valValue
+						} )
+					),
+					el( RichText.Content, {
+						tagName: 'p',
+						className: 'tech5-special-stat-card__label',
+						value: labelValue
+					} )
+				);
+			}
+
+			return el(
+				'div',
+				blockProps,
+				el( 'img', {
+					src: bgUrl,
+					alt: 'T5-Investigate biometric investigation workflow',
+					className: 'tech5-special-block-02__bg'
+				} ),
+				renderSavedCard( 'is-sb02-pos-1', SPECIAL_02_ICONS.records, a.stat1Value, a.stat1Label ),
+				renderSavedCard( 'is-sb02-pos-2', SPECIAL_02_ICONS.candidates, a.stat2Value, a.stat2Label ),
+				renderSavedCard( 'is-sb02-pos-3', SPECIAL_02_ICONS.evidences, a.stat3Value, a.stat3Label )
+			);
+		}
+	} );
 } )( window.wp.blocks, window.wp.element, window.wp.blockEditor, window.wp.components );

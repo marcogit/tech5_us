@@ -169,5 +169,13 @@ function tech5_register_custom_blocks() {
 			'editor_script' => 'tech5-blocks-editor',
 		)
 	);
+
+	register_block_type(
+		'tech5/special-block-02-t5-investigative',
+		array(
+			'api_version'   => 3,
+			'editor_script' => 'tech5-blocks-editor',
+		)
+	);
 }
 add_action( 'init', 'tech5_register_custom_blocks' );

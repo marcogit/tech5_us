@@ -122,7 +122,7 @@
 /* Animated number counters for Special Blocks (0 -> target on scroll) */
 (() => {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const blocks = Array.from(document.querySelectorAll('.tech5-special-block-01'));
+  const blocks = Array.from(document.querySelectorAll('.tech5-special-block-01, .tech5-special-block-02'));
   if (!blocks.length || prefersReduced || !('IntersectionObserver' in window)) {
     return;
   }

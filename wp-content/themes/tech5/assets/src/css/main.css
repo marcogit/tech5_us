@@ -3392,6 +3392,95 @@
     text-transform: uppercase;
     letter-spacing: 0.02em;
   }
+
+  /* Special Block 02 — T5-Investigative Dynamic Overlay Graphic */
+  .tech5-special-block-02 {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 1 / 1;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: #ffffff;
+  }
+
+  .tech5-special-block-02__bg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .tech5-special-stat-card {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    border: 1px solid #e2e2e2;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    box-sizing: border-box;
+    z-index: 2;
+  }
+
+  .tech5-special-stat-card.is-sb02-pos-1 {
+    left: 1.875%;
+    top: 43.44%;
+    width: 22%;
+    min-height: 14.22%;
+  }
+
+  .tech5-special-stat-card.is-sb02-pos-2 {
+    left: 77.5%;
+    top: 43.44%;
+    width: 20.5%;
+    min-height: 14.22%;
+  }
+
+  .tech5-special-stat-card.is-sb02-pos-3 {
+    left: 72%;
+    top: 72.5%;
+    width: 21%;
+    min-height: 14.22%;
+  }
+
+  .tech5-special-stat-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .tech5-special-stat-card__icon {
+    width: clamp(16px, 2.6vw, 28px);
+    height: clamp(16px, 2.6vw, 28px);
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .tech5-special-stat-card .tech5-special-stat__value {
+    font-size: clamp(18px, 3.4vw, 34px);
+    line-height: 1;
+  }
+
+  p.tech5-special-stat-card__label,
+  .tech5-special-stat-card__label {
+    margin: 6px 0 0 !important;
+    font-family: "Inter", "Montserrat", sans-serif;
+    font-size: clamp(9px, 1.35vw, 15px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #0f172a;
+    white-space: nowrap;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
