@@ -8,6 +8,9 @@
 	var PanelBody = components.PanelBody;
 	var SelectControl = components.SelectControl;
 	var ToggleControl = components.ToggleControl;
+	var Button = components.Button;
+	var MediaUpload = blockEditor.MediaUpload;
+	var MediaUploadCheck = blockEditor.MediaUploadCheck;
 
 	var themeUri = ( window.tech5BlockData && window.tech5BlockData.themeUri ) ? window.tech5BlockData.themeUri : '';
 
@@ -1618,8 +1621,6 @@
 		edit: function ( props ) {
 			var a = props.attributes;
 			var bgUrl = a.bgUrl || SPECIAL_01_DEFAULT_BG;
-			var MediaUpload = wp.blockEditor.MediaUpload;
-			var MediaUploadCheck = wp.blockEditor.MediaUploadCheck;
 
 			var blockProps = useBlockProps( {
 				className: 'tech5-special-block-01'
@@ -1665,7 +1666,7 @@
 					el(
 						PanelBody,
 						{ title: 'Background Graphic', initialOpen: true },
-						el(
+						MediaUploadCheck && MediaUpload && el(
 							MediaUploadCheck,
 							null,
 							el( MediaUpload, {
@@ -1692,7 +1693,7 @@
 								}
 							} )
 						),
-						el(
+						Button && el(
 							Button,
 							{
 								variant: 'tertiary',
