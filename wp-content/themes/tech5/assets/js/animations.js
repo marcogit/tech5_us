@@ -118,3 +118,84 @@
 
   targets.forEach((el) => observer.observe(el));
 })();
+
+/* Animated number counters for Special Blocks (0 -> target on scroll) */
+(() => {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const blocks = Array.from(document.querySelectorAll('.tech5-special-block-01'));
+  if (!blocks.length || prefersReduced || !('IntersectionObserver' in window)) {
+    return;
+  }
+
+  function parseCounter(text) {
+    const match = String(text).trim().match(/^([^0-9.-]*)(-?\d+(?:\.\d+)?)(.*)$/);
+    if (!match) return null;
+    const rawNum = match[2];
+    const decimals = rawNum.includes('.') ? rawNum.split('.')[1].length : 0;
+    return {
+      prefix: match[1] || '',
+      target: parseFloat(rawNum),
+      decimals,
+      suffix: match[3] || '',
+    };
+  }
+
+  function animateValue(el, parsed, delayMs) {
+    const duration = 1400;
+    const startAfter = performance.now() + delayMs;
+
+    function tick(now) {
+      if (now < startAfter) {
+        requestAnimationFrame(tick);
+        return;
+      }
+      const elapsed = Math.min((now - startAfter) / duration, 1);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      const current = parsed.target * eased;
+      const formatted = parsed.decimals > 0
+        ? current.toFixed(parsed.decimals)
+        : String(Math.round(current));
+      el.textContent = parsed.prefix + formatted + parsed.suffix;
+
+      if (elapsed < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        const finalFormatted = parsed.decimals > 0
+          ? parsed.target.toFixed(parsed.decimals)
+          : String(parsed.target);
+        el.textContent = parsed.prefix + finalFormatted + parsed.suffix;
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  blocks.forEach((block) => {
+    const valueEls = Array.from(block.querySelectorAll('.tech5-special-stat__value'));
+    const items = [];
+    valueEls.forEach((el) => {
+      const parsed = parseCounter(el.textContent);
+      if (parsed) {
+        items.push({ el, parsed });
+        el.textContent = parsed.prefix + (parsed.decimals > 0 ? (0).toFixed(parsed.decimals) : '0') + parsed.suffix;
+      }
+    });
+
+    if (!items.length) return;
+
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          items.forEach((item, idx) => {
+            animateValue(item.el, item.parsed, idx * 140);
+          });
+          counterObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    counterObserver.observe(block);
+  });
+})();
