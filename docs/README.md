@@ -5,6 +5,7 @@ Single-entry index to all technical, design, block, and asset documentation in t
 ## Core Guides
 
 - **[New Pages, Blocks & Features](SITE-PAGES-AND-FEATURES.md)** — Latest implementation guide covering `Blog`, `Events`, `Certifications`, `Careers` (BambooHR auto-sync), `Technical Support` (Contact Form 7 + Flamingo + WP Mail SMTP + reCAPTCHA v2), `Privacy Policy`, WordPress native Menus, Favicons, normalized `core/group` styles, and Figma SVG module icons across all 8 core pages.
+- **[Tech5 Team Hub — User Guide](TEAM-HUB-USER-GUIDE.md)** — Step-by-step guide on using the internal **Team Hub** plugin (`wp-admin > Team Hub`): team chat, `@` user mentions, `/` task references, automatic Gutenberg block-note task capture, traffic-light statuses, and the Project Board.
 - **[Installed Plugins & Purpose](PLUGINS.md)** — Complete catalog of all `20` active WordPress plugins, their versions, functional purpose, and PHP 8.2 compatibility notes.
 - **[Cookies & External Services](COOKIES-AND-EXTERNAL-SERVICES.md)** — Inventory of browser cookies, local storage, and external services for Cookie Policy drafting ([PDF version](COOKIES-AND-EXTERNAL-SERVICES.pdf)).
 - **[Custom Blocks & Hero Banner Guide](../BLOCKS-AND-HERO-GUIDE.md)** — Detailed usage guide for every custom `Tech5` Gutenberg block and Hero Banner pattern.

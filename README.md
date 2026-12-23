@@ -53,6 +53,7 @@ All project documentation is centralized below and also browsable in [`docs/`](d
 | Document | Description |
 | :--- | :--- |
 | **[New Pages, Blocks & Features](docs/SITE-PAGES-AND-FEATURES.md)** | Summary of Blog, Events, Certifications, Careers (BambooHR sync), Technical Support (CF7 + Flamingo + WP Mail SMTP), Privacy Policy, Menus, Favicons, normalized group styles, and Figma SVG module icons. |
+| **[Tech5 Team Hub — User Guide](docs/TEAM-HUB-USER-GUIDE.md)** | How to use the internal Team Hub plugin: team chat (`@` mentions, `/` task references, keyword search), page-note task tracking with traffic-light statuses, and the shared Project Board. |
 | **[Installed Plugins & Purpose](docs/PLUGINS.md)** | Complete catalog of all `20` active WordPress plugins, installed versions, functional purpose, and PHP 8.2 compatibility notes. |
 | **[Cookies & External Services](docs/COOKIES-AND-EXTERNAL-SERVICES.md)** | Inventory of browser cookies, local storage, and external services (GDPR banner, Google Fonts, reCAPTCHA v2, BambooHR, WP Mail SMTP) for Cookie Policy drafting ([PDF](docs/COOKIES-AND-EXTERNAL-SERVICES.pdf)). |
 | **[Custom Blocks & Hero Banner Guide](BLOCKS-AND-HERO-GUIDE.md)** | Reference for every custom `Tech5` Gutenberg block (`glass-card`, `header-box`, `quote-box`, `certification-card`, `contact-flash`, `timeline`, `cta`, etc.) and Hero Banner management. |
